@@ -19,6 +19,8 @@ interface Props {
 }
 
 const { titolo, descrizione, jsonLd, senzaBarra = false, noindex = false } = Astro.props;
+// JSON dentro <script>: "<" diventa \u003c, così un testo del Foglio non può chiudere il tag.
+const jsonSicuro = (dati: unknown) => JSON.stringify(dati).replace(/</g, '\\u003c');
 const titoloCompleto = titolo === associazione.nome ? titolo : `${titolo} | ${associazione.nome}`;
 const canonico = new URL(Astro.url.pathname, SITO_URL).href;
 const immagineSocial = new URL('/img/condivisione.jpg', SITO_URL).href;
@@ -58,7 +60,7 @@ const organizzazione = {
     <meta property="og:url" content={canonico} />
     <meta property="og:image" content={immagineSocial} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? organizzazione)} />
+    <script type="application/ld+json" set:html={jsonSicuro(jsonLd ?? organizzazione)} />
   </head>
   <body class:list={[{ 'con-barra': !senzaBarra }]}>
     <a class="salta" href="#contenuto">Vai al contenuto</a>

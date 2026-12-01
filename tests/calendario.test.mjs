@@ -7,6 +7,7 @@ import {
   eventiDaFoglio,
   dividiPerData,
   intervallo,
+  linkSicuro,
 } from '../scripts/lib/calendario.mjs';
 import { calendarioICS, piega } from '../scripts/lib/ics.mjs';
 import { parseCsv } from '../scripts/lib/csv.mjs';
@@ -114,4 +115,11 @@ test('parseCsv gestisce virgolette e a capo nelle celle', () => {
     ['Data', 'Luogo'],
     ['1/1/2027', 'Sala "Soci", Coop'],
   ]);
+});
+
+test('dal Foglio passano solo link http e https', () => {
+  assert.equal(linkSicuro('https://example.org/evento'), 'https://example.org/evento');
+  assert.equal(linkSicuro('javascript:alert(1)'), null);
+  assert.equal(linkSicuro('www.senza-schema.it'), null);
+  assert.equal(linkSicuro(''), null);
 });

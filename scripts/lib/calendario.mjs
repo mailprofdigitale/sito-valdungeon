@@ -33,6 +33,16 @@ export function slugify(testo) {
     .replace(/^-+|-+$/g, '');
 }
 
+/** Solo link http(s) assoluti: niente javascript: o altri schemi dal Foglio. */
+export function linkSicuro(testo) {
+  try {
+    const url = new URL(testo);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 /** "20/2/2026" o "09/02/2024" → "2026-02-20"; null se non è una data valida. */
 export function parseData(testo) {
   const m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(testo ?? '');
@@ -135,7 +145,7 @@ export function normalizzaRiga(riga, indici, sedi) {
     orario: parseOrario(cella(riga, indici, 'orario')),
     tipi,
     descrizione: [vip ? 'Serata VIP' : '', specifica].filter(Boolean).join('. '),
-    link: cella(riga, indici, 'link') || null,
+    link: linkSicuro(cella(riga, indici, 'link')),
     annullato: SI.test(cella(riga, indici, 'annullato')),
     progetto: progettoDa(luogo),
   };
