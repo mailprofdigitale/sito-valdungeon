@@ -48,7 +48,7 @@ const jsonLd = {
 
 <Base titolo={titolo} descrizione={descrizione} jsonLd={jsonLd} senzaBarra noindex={passato}>
   <article>
-    <header class="scheda-testa">
+    <header class="scheda-testa trama">
       <div class="contenitore scheda-testa__griglia">
         <time class="scheda-data" datetime={evento.data}>
           <span>{fmt.settimana(evento.data)}</span>
@@ -154,8 +154,8 @@ const jsonLd = {
 <style>
   .scheda-testa {
     padding-block: var(--s-5);
-    background: var(--color-prugna);
-    color: var(--color-su-prugna);
+    background: var(--color-scuro);
+    color: var(--color-su-scuro);
   }
 
   .scheda-testa__griglia {
@@ -172,7 +172,7 @@ const jsonLd = {
     padding: var(--s-2) var(--s-3);
     border-radius: var(--raggio);
     background: var(--color-arancio);
-    color: var(--color-prugna-notte);
+    color: var(--color-notte);
     font-weight: 700;
     text-align: center;
     line-height: 1.2;
@@ -186,7 +186,7 @@ const jsonLd = {
 
   .scheda-testa__tipo,
   .scheda-testa__dove {
-    color: var(--color-su-prugna-morbido);
+    color: var(--color-su-scuro-morbido);
   }
 
   .scheda-testa__dove {
@@ -199,7 +199,7 @@ const jsonLd = {
     margin-block-start: var(--s-2);
     padding: 0.3rem 0.8rem;
     border-radius: var(--raggio-piccolo);
-    background: var(--color-prugna-notte);
+    background: var(--color-notte);
     font-weight: 700;
   }
 

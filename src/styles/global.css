@@ -24,12 +24,12 @@ body {
   font-size: var(--fs-corpo);
   line-height: 1.6;
   accent-color: var(--color-arancio);
-  scrollbar-color: var(--color-prugna) var(--color-pietra);
+  scrollbar-color: var(--color-scuro) var(--color-pietra);
 }
 
 ::selection {
   background: var(--color-arancio);
-  color: var(--color-prugna-notte);
+  color: var(--color-notte);
 }
 
 img,
@@ -134,12 +134,12 @@ a:hover {
   background: var(--color-pietra);
 }
 
-.sezione--prugna {
-  background: var(--color-prugna);
-  color: var(--color-su-prugna);
+.sezione--scura {
+  background: var(--color-scuro);
+  color: var(--color-su-scuro);
 }
 
-.sezione--prugna a:not(.bottone) {
+.sezione--scura a:not(.bottone) {
   color: var(--color-arancio-chiaro);
 }
 
@@ -163,7 +163,7 @@ a:hover {
   border: 2px solid transparent;
   border-radius: var(--raggio-piccolo);
   background: var(--color-arancio);
-  color: var(--color-prugna-notte);
+  color: var(--color-notte);
   font: inherit;
   font-weight: 700;
   line-height: 1.2;
@@ -324,4 +324,22 @@ a:hover {
     border-block-end: 0;
     padding-block-end: 0;
   }
+}
+
+/* Trama a tema gioco da tavolo sulle sezioni scure: maschera SVG colorata dal token. */
+.trama,
+.sezione--scura {
+  position: relative;
+  isolation: isolate;
+}
+
+.trama::before,
+.sezione--scura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-trama-scura);
+  mask: url('/img/trama-giochi.svg') 0 0 / 15rem 15rem repeat;
+  pointer-events: none;
 }

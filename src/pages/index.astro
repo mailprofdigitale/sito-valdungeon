@@ -33,7 +33,7 @@ const passi = [
   titolo={associazione.nome}
   descrizione="Serate di giochi da tavolo, di ruolo e di carte in tutto il Valdarno Superiore, aperte a tutti. Il calendario, i progetti e come diventare soci di ValDungeon APS."
 >
-  <section class="eroe" aria-labelledby="eroe-titolo">
+  <section class="eroe trama" aria-labelledby="eroe-titolo">
     <div class="contenitore eroe__griglia">
       <div class="eroe__testo">
         <h1 id="eroe-titolo">Un posto al tavolo c’è sempre</h1>
@@ -143,7 +143,7 @@ const passi = [
     </div>
   </section>
 
-  <section class="sezione sezione--prugna citazione" aria-label="Le parole del Presidente">
+  <section class="sezione sezione--scura citazione" aria-label="Le parole del Presidente">
     <figure class="contenitore citazione__figura">
       <blockquote>
         <p>{associazione.citazione}</p>
@@ -200,8 +200,8 @@ const passi = [
   .eroe {
     position: relative;
     padding-block: var(--s-5) 0;
-    background: var(--color-prugna);
-    color: var(--color-su-prugna);
+    background: var(--color-scuro);
+    color: var(--color-su-scuro);
   }
 
   .eroe__griglia {
@@ -222,7 +222,7 @@ const passi = [
 
   .eroe .attacco {
     margin-block-start: var(--s-3);
-    color: var(--color-su-prugna-morbido);
+    color: var(--color-su-scuro-morbido);
   }
 
   .eroe__azioni {
@@ -343,11 +343,11 @@ const passi = [
 
   .come__passo {
     padding-block: var(--s-3);
-    border-block-start: 2px solid var(--color-prugna);
+    border-block-start: 2px solid var(--color-scuro);
   }
 
   .come__passo:last-child {
-    border-block-end: 2px solid var(--color-prugna);
+    border-block-end: 2px solid var(--color-scuro);
   }
 
   .come__passo dt {
@@ -385,7 +385,7 @@ const passi = [
   }
 
   .serate__tutte {
-    color: var(--color-prugna);
+    color: var(--color-scuro);
   }
 
   /* ----- Progetti ----- */
@@ -513,7 +513,7 @@ const passi = [
 
   .citazione figcaption {
     margin-block-start: var(--s-3);
-    color: var(--color-su-prugna-morbido);
+    color: var(--color-su-scuro-morbido);
   }
 
   /* ----- Rete ----- */

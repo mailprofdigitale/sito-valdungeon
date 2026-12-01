@@ -21,7 +21,7 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
 
 <Base titolo={p.titolo} descrizione={`${p.titolo} (${p.anni}): ${p.perche} ${p.obiettivo}`}>
   <article>
-    <header class="copertina">
+    <header class="copertina trama">
       <div class="contenitore copertina__griglia">
         <div>
           <h1>{p.titolo}</h1>
@@ -147,8 +147,8 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
 <style>
   .copertina {
     padding-block: var(--s-5);
-    background: var(--color-prugna);
-    color: var(--color-su-prugna);
+    background: var(--color-scuro);
+    color: var(--color-su-scuro);
   }
 
   .copertina__griglia {
@@ -167,7 +167,7 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
 
   .copertina__meta {
     margin-block-start: var(--s-2);
-    color: var(--color-su-prugna-morbido);
+    color: var(--color-su-scuro-morbido);
   }
 
   .copertina__link {
@@ -176,7 +176,7 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
 
   .copertina__foto {
     min-block-size: 20rem;
-    border-color: var(--color-su-prugna-morbido);
+    border-color: var(--color-su-scuro-morbido);
   }
 
   .copertina :global(.copertina__mascotte) {

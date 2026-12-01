@@ -4,9 +4,9 @@
 
 :root {
   /* Colori del marchio */
-  --color-prugna: #543442;
-  --color-prugna-scuro: #3a2430;
-  --color-prugna-notte: #2b1c23;
+  --color-scuro: #543442;
+  --color-scuro-2: #3a2430;
+  --color-notte: #2b1c23;
   --color-arancio: #d57648;
   --color-arancio-chiaro: #f0a77f;
   --color-arancio-testo: #9c4a24;
@@ -18,12 +18,13 @@
   --color-linea: #d6c9cf;
   --color-testo: #2b1c23;
   --color-testo-morbido: #6f5a63;
-  --color-su-prugna: #f6eef0;
-  --color-su-prugna-morbido: #cdb9c1;
+  --color-su-scuro: #f6eef0;
+  --color-su-scuro-morbido: #cdb9c1;
   --color-focus: #d57648;
   --color-arancio-hover: #e08a5f;
   --color-avviso: #fbe3d6;
   --color-trama: rgb(84 52 66 / 0.04);
+  --color-trama-scura: rgb(255 255 255 / 0.06);
   --color-velo-chiaro: rgb(255 255 255 / 0.08);
   --color-linea-notte: rgb(205 185 193 / 0.25);
 

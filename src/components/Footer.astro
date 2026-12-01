@@ -6,7 +6,7 @@ const { social, podcast } = associazione;
 const anno = new Date().getFullYear();
 ---
 
-<footer class="piede">
+<footer class="piede trama">
   <div class="contenitore piede__griglia">
     <div class="piede__ente">
       <img src="/img/valdungeon-scritta-chiara.svg" alt="ValDungeon" width="1374" height="302" class="piede__scritta" loading="lazy" />
@@ -60,14 +60,14 @@ const anno = new Date().getFullYear();
 
 <style>
   .piede {
-    background: var(--color-prugna-notte);
-    color: var(--color-su-prugna-morbido);
+    background: var(--color-notte);
+    color: var(--color-su-scuro-morbido);
     padding-block: var(--s-5) var(--s-3);
     font-size: var(--fs-piccolo);
   }
 
   .piede a {
-    color: var(--color-su-prugna);
+    color: var(--color-su-scuro);
   }
 
   .piede__griglia {
@@ -82,7 +82,7 @@ const anno = new Date().getFullYear();
   }
 
   .piede__nome {
-    color: var(--color-su-prugna);
+    color: var(--color-su-scuro);
     font-weight: 700;
   }
 
@@ -92,7 +92,7 @@ const anno = new Date().getFullYear();
 
   .piede__titolo {
     margin-block-end: var(--s-1);
-    color: var(--color-su-prugna);
+    color: var(--color-su-scuro);
     font-size: 1.35rem;
   }
 
@@ -119,7 +119,7 @@ const anno = new Date().getFullYear();
   }
 
   .piede .da-completare {
-    background: var(--color-prugna);
+    background: var(--color-scuro);
     color: var(--color-arancio-chiaro);
   }
 </style>

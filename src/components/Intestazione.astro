@@ -9,7 +9,7 @@ interface Props {
 const { titolo, posa } = Astro.props;
 ---
 
-<header class:list={['intestazione', { 'intestazione--mascotte': posa }]}>
+<header class:list={['intestazione', 'trama', { 'intestazione--mascotte': posa }]}>
   <div class="contenitore intestazione__griglia">
     <div class="intestazione__testo">
       <h1>{titolo}</h1>
@@ -22,8 +22,8 @@ const { titolo, posa } = Astro.props;
 <style>
   .intestazione {
     padding-block: var(--s-5) var(--s-4);
-    background: var(--color-prugna);
-    color: var(--color-su-prugna);
+    background: var(--color-scuro);
+    color: var(--color-su-scuro);
   }
 
   .intestazione--mascotte {
@@ -51,7 +51,7 @@ const { titolo, posa } = Astro.props;
 
   .intestazione__attacco {
     margin-block-start: var(--s-3);
-    color: var(--color-su-prugna-morbido);
+    color: var(--color-su-scuro-morbido);
     max-inline-size: 46ch;
   }
 
