@@ -1,0 +1,595 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascotte from '../components/Mascotte.astro';
+import CartaSerata from '../components/CartaSerata.astro';
+import EventoRiga from '../components/EventoRiga.astro';
+import Icona from '../components/Icona.astro';
+import { prossimo, prossimi } from '../lib/eventi';
+import { progetti } from '../data/progetti';
+import { associazione } from '../data/associazione';
+
+const inArrivo = prossimi.filter((e) => e.id !== prossimo?.id).slice(0, 4);
+const [principale, ...altri] = progetti;
+const passi = [
+  {
+    titolo: 'Non serve saper giocare',
+    testo: 'Un volontario ti spiega le regole in cinque o dieci minuti, poi si parte.',
+  },
+  {
+    titolo: 'Non serve un gruppo',
+    testo: 'Vieni anche da solo: ti troviamo un tavolo con persone del tuo livello.',
+  },
+  {
+    titolo: 'Quasi sempre è gratis',
+    testo: 'Gli eventi pubblici sono aperti anche a chi non è socio.',
+  },
+];
+---
+
+<Base
+  titolo={associazione.nome}
+  descrizione="Serate di giochi da tavolo, di ruolo e di carte in tutto il Valdarno Superiore, aperte a tutti. Il calendario, i progetti e come diventare soci di ValDungeon APS."
+>
+  <section class="eroe" aria-labelledby="eroe-titolo">
+    <div class="contenitore eroe__griglia">
+      <div class="eroe__testo">
+        <h1 id="eroe-titolo">Un posto al tavolo c’è sempre</h1>
+        <p class="attacco">Giochi da tavolo, di ruolo e di carte in tutto il Valdarno Superiore.</p>
+        <div class="eroe__azioni">
+          <a class="bottone" href="/gioca-con-noi/">Come funziona una serata</a>
+          <a class="bottone bottone--contorno" href="/calendario/">Tutto il calendario</a>
+        </div>
+      </div>
+      <div class="eroe__scena">
+        <Mascotte posa="benvenuto" larghezza={340} sizes="(width < 48rem) 9rem, 21rem" priorita class="eroe__mascotte" />
+        {
+          prossimo ? (
+            <div class="eroe__carta">
+              <CartaSerata evento={prossimo} />
+            </div>
+          ) : (
+            <p class="eroe__vuoto">Le prossime serate arrivano a breve: seguici sui social.</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione come" aria-labelledby="come-titolo">
+    <div class="contenitore come__griglia">
+      <div>
+        <h2 id="come-titolo">Ti siedi, ascolti, giochi</h2>
+        <p class="come__intro">
+          Una serata ValDungeon è una sala piena di tavoli, ognuno con un gioco già pronto e qualcuno che lo sa spiegare.
+        </p>
+        <a class="come__link" href="/gioca-con-noi/">Le domande di chi viene la prima volta</a>
+      </div>
+      <dl class="come__passi">
+        {
+          passi.map((p) => (
+            <div class="come__passo">
+              <dt>{p.titolo}</dt>
+              <dd>{p.testo}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="sezione sezione--pietra" aria-labelledby="serate-titolo">
+    <div class="contenitore serate">
+      <div class="serate__testa">
+        <h2 id="serate-titolo">Le serate dopo</h2>
+        <a class="bottone bottone--contorno serate__tutte" href="/calendario/">
+          Calendario completo <Icona nome="freccia" />
+        </a>
+      </div>
+      {
+        inArrivo.length > 0 ? (
+          <div class="serate__lista">
+            {inArrivo.map((e) => (
+              <EventoRiga evento={e} />
+            ))}
+          </div>
+        ) : (
+          <p>Stiamo preparando le prossime date.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="progetti-titolo">
+    <div class="contenitore">
+      <h2 id="progetti-titolo" class="progetti__h">Cinque biblioteche, un podcast, una scuola di facilitatori</h2>
+      <div class="progetti">
+        <article class="progetto progetto--grande">
+          <div class="foto-attesa progetto__foto">
+            <strong>Foto in arrivo</strong>
+            <span>{principale.fotoAttesa}</span>
+          </div>
+          <div class="progetto__testo">
+            <p class="progetto__anni">{principale.anni}</p>
+            <h3><a href={`/progetti/${principale.slug}/`}>{principale.titolo}</a></h3>
+            <p>{principale.perche}</p>
+            <dl class="progetto__numeri">
+              {
+                principale.numeri.map((n) => (
+                  <div>
+                    <dt>{n.etichetta}</dt>
+                    <dd>{n.valore}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </article>
+        {
+          altri.map((p) => (
+            <article class="progetto">
+              <p class="progetto__anni">{p.anni}</p>
+              <h3>
+                <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
+              </h3>
+              <p>{p.perche}</p>
+            </article>
+          ))
+        }
+      </div>
+      <a class="progetti__tutti" href="/progetti/">Tutti i progetti, le rassegne e i festival</a>
+    </div>
+  </section>
+
+  <section class="sezione sezione--prugna citazione" aria-label="Le parole del Presidente">
+    <figure class="contenitore citazione__figura">
+      <blockquote>
+        <p>{associazione.citazione}</p>
+      </blockquote>
+      <figcaption>{associazione.presidente}, Presidente di ValDungeon</figcaption>
+    </figure>
+  </section>
+
+  <section class="sezione" aria-labelledby="rete-titolo">
+    <div class="contenitore rete">
+      <div>
+        <h2 id="rete-titolo">Giochiamo in rete</h2>
+        <p class="rete__intro">
+          Siamo affiliati a Federludo e lavoriamo con i Comuni, le biblioteche e le associazioni della vallata.
+        </p>
+      </div>
+      <div class="rete__colonne">
+        <div>
+          <h3>Con chi</h3>
+          <ul class="lista-pulita rete__lista">
+            {associazione.partner.map((p) => <li>{p.nome}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>Dove</h3>
+          <ul class="lista-pulita rete__lista">
+            {associazione.comuni.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--pietra socio" aria-labelledby="socio-titolo">
+    <div class="contenitore socio__griglia">
+      <Mascotte posa="regalo" larghezza={300} sizes="(width < 48rem) 12rem, 18rem" class="socio__mascotte" />
+      <div>
+        <h2 id="socio-titolo">Il gioco resta aperto se qualcuno lo tiene aperto</h2>
+        <p class="socio__testo">
+          Con la tessera sostieni l’associazione e partecipi a tutte le sue attività, anche quelle riservate ai soci.
+        </p>
+        <div class="socio__azioni">
+          <a class="bottone" href="/diventa-socio/">Diventa socio</a>
+          <a href="/diventa-socio/#volontari">Oppure dai una mano come dimostratore</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ----- Eroe ----- */
+  .eroe {
+    position: relative;
+    padding-block: var(--s-5) 0;
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .eroe__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+    gap: var(--s-4);
+  }
+
+  .eroe__testo {
+    align-self: center;
+    padding-block-end: var(--s-5);
+  }
+
+  .eroe h1 {
+    max-inline-size: 11ch;
+  }
+
+  .eroe .attacco {
+    margin-block-start: var(--s-3);
+    color: var(--color-su-prugna-morbido);
+  }
+
+  .eroe__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-block-start: var(--s-4);
+  }
+
+  .eroe__scena {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: end;
+  }
+
+  .eroe :global(.eroe__mascotte) {
+    position: relative;
+    z-index: 1;
+    margin-block-end: -3rem;
+    filter: var(--ombra-mascotte);
+  }
+
+  .eroe :global(.eroe__mascotte img) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .eroe__carta {
+    position: relative;
+    z-index: 2;
+    margin-inline-start: -1.5rem;
+    margin-block-end: var(--s-5);
+    animation: carta-entra 700ms var(--curva) 150ms both;
+  }
+
+  @keyframes carta-entra {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) rotate(-1.5deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eroe__carta {
+      animation: none;
+    }
+  }
+
+  .eroe__vuoto {
+    margin-block-end: var(--s-5);
+  }
+
+  @media (width < 60rem) {
+    .eroe__griglia {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .eroe__testo {
+      padding-block-end: var(--s-4);
+    }
+
+    .eroe__scena {
+      grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    }
+
+    .eroe :global(.eroe__mascotte) {
+      margin-block-end: -1.5rem;
+    }
+
+    .eroe__carta {
+      margin-block-end: var(--s-4);
+    }
+  }
+
+  @media (width < 36rem) {
+    .eroe__scena {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eroe :global(.eroe__mascotte) {
+      order: 2;
+      justify-self: end;
+      inline-size: 8rem;
+      margin-block: -2.5rem -1.5rem;
+    }
+
+    .eroe__carta {
+      margin-inline-start: 0;
+      margin-block-end: 0;
+    }
+  }
+
+  /* ----- Come funziona ----- */
+  .come {
+    padding-block-start: calc(var(--s-6) + 1rem);
+  }
+
+  .come__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-5);
+  }
+
+  .come__intro {
+    margin-block: var(--s-3);
+    max-inline-size: 36ch;
+    font-size: 1.15rem;
+  }
+
+  .come__link {
+    font-weight: 600;
+  }
+
+  .come__passi {
+    margin: 0;
+  }
+
+  .come__passo {
+    padding-block: var(--s-3);
+    border-block-start: 2px solid var(--color-prugna);
+  }
+
+  .come__passo:last-child {
+    border-block-end: 2px solid var(--color-prugna);
+  }
+
+  .come__passo dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .come__passo dd {
+    margin: 0.4rem 0 0;
+    color: var(--color-testo-morbido);
+  }
+
+  @media (width < 52rem) {
+    .come__griglia {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-4);
+    }
+  }
+
+  /* ----- Serate ----- */
+  .serate__testa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-2);
+    margin-block-end: var(--s-3);
+  }
+
+  .serate__lista {
+    display: grid;
+    gap: var(--s-1);
+  }
+
+  .serate__tutte {
+    color: var(--color-prugna);
+  }
+
+  /* ----- Progetti ----- */
+  .progetti__h {
+    max-inline-size: 18ch;
+    margin-block-end: var(--s-4);
+  }
+
+  .progetti {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+
+  .progetto {
+    display: grid;
+    align-content: start;
+    gap: var(--s-1);
+    padding: var(--s-3);
+    border-radius: var(--raggio);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-linea);
+  }
+
+  .progetto--grande {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: center;
+  }
+
+  .progetto--grande h3 {
+    font-size: var(--fs-h2);
+  }
+
+  .progetto__foto {
+    min-block-size: 20rem;
+  }
+
+  .progetto__testo {
+    display: grid;
+    gap: var(--s-1);
+  }
+
+  .progetto h3 a {
+    color: var(--color-testo);
+    text-decoration-color: var(--color-arancio);
+  }
+
+  .progetto__anni {
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+  }
+
+  .progetto__numeri {
+    display: flex;
+    gap: var(--s-4);
+    margin: var(--s-2) 0 0;
+  }
+
+  .progetto__numeri div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .progetto__numeri dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-gigante);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--color-arancio-testo);
+  }
+
+  .progetto__numeri dt {
+    max-inline-size: 12ch;
+    font-size: var(--fs-piccolo);
+    line-height: 1.3;
+  }
+
+  .progetti__tutti {
+    display: inline-block;
+    margin-block-start: var(--s-3);
+    font-weight: 600;
+  }
+
+  @media (width < 52rem) {
+    .progetti,
+    .progetto--grande {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .progetto__foto {
+      min-block-size: 12rem;
+    }
+  }
+
+  /* ----- Citazione ----- */
+  .citazione__figura {
+    margin-block: 0;
+  }
+
+  .citazione blockquote {
+    margin: 0;
+  }
+
+  .citazione blockquote p {
+    max-inline-size: 28ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .citazione blockquote p::before {
+    content: '“';
+    color: var(--color-arancio);
+  }
+
+  .citazione blockquote p::after {
+    content: '”';
+    color: var(--color-arancio);
+  }
+
+  .citazione figcaption {
+    margin-block-start: var(--s-3);
+    color: var(--color-su-prugna-morbido);
+  }
+
+  /* ----- Rete ----- */
+  .rete {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-5);
+  }
+
+  .rete__intro {
+    margin-block-start: var(--s-3);
+    max-inline-size: 38ch;
+  }
+
+  .rete__colonne {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+
+  .rete__lista {
+    margin-block-start: var(--s-2);
+  }
+
+  .rete__lista li {
+    padding-block: 0.6rem;
+    border-block-end: 1px solid var(--color-linea);
+    font-weight: 600;
+  }
+
+  @media (width < 52rem) {
+    .rete {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-4);
+    }
+  }
+
+  @media (width < 30rem) {
+    .rete__colonne {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ----- Socio ----- */
+  .socio__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .socio h2 {
+    max-inline-size: 18ch;
+  }
+
+  .socio__testo {
+    margin-block: var(--s-3);
+    max-inline-size: 46ch;
+    font-size: 1.15rem;
+  }
+
+  .socio__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+  }
+
+  .socio__azioni a:not(.bottone) {
+    font-weight: 600;
+  }
+
+  @media (width < 48rem) {
+    .socio__griglia {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-3);
+    }
+
+    .socio :global(.socio__mascotte) {
+      inline-size: 11rem;
+    }
+  }
+</style>

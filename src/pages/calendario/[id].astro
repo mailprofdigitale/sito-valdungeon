@@ -1,0 +1,296 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icona from '../../components/Icona.astro';
+import EventoRiga from '../../components/EventoRiga.astro';
+import type { Evento } from '../../lib/eventi';
+import { tutti, fmt, orarioTesto, dove, linkMappa, TIPI, oggi, prossimi } from '../../lib/eventi';
+import { intervallo } from '../../../scripts/lib/calendario.mjs';
+import { progetti, ricorrenti } from '../../data/progetti';
+import { SITO_URL } from '../../data/associazione';
+
+export function getStaticPaths() {
+  return tutti.map((evento) => ({ params: { id: evento.id }, props: { evento } }));
+}
+
+interface Props {
+  evento: Evento;
+}
+const { evento } = Astro.props;
+const passato = evento.data < oggi;
+const mappa = linkMappa(evento);
+const progetto = evento.progetto
+  ? (progetti.find((p) => p.slug === evento.progetto) ?? ricorrenti.find((r) => r.slug === evento.progetto))
+  : undefined;
+const linkProgetto = progetto && 'perche' in progetto ? `/progetti/${progetto.slug}/` : `/progetti/#${progetto?.slug}`;
+const altre = prossimi.filter((e) => e.id !== evento.id).slice(0, 3);
+const tempo = intervallo(evento);
+
+const titolo = `${evento.titolo}, ${fmt.giorno(evento.data)} ${fmt.mese(evento.data)} ${fmt.anno(evento.data)}`;
+const descrizione = `${evento.titolo} con ValDungeon: ${fmt.estesa(evento.data).toLowerCase()}, ${dove(evento)}. ${orarioTesto(evento)}.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: evento.titolo,
+  startDate: tempo.tuttoIlGiorno ? tempo.inizio : `${tempo.inizio}:00`,
+  endDate: tempo.tuttoIlGiorno ? evento.data : `${tempo.fine}:00`,
+  eventStatus: evento.annullato ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: evento.sede.nome || evento.sede.comune,
+    address: { '@type': 'PostalAddress', streetAddress: evento.sede.indirizzo || undefined, addressLocality: evento.sede.comune, addressCountry: 'IT' },
+  },
+  organizer: { '@type': 'Organization', name: 'ValDungeon APS', url: SITO_URL },
+  description: evento.descrizione || descrizione,
+};
+---
+
+<Base titolo={titolo} descrizione={descrizione} jsonLd={jsonLd} senzaBarra noindex={passato}>
+  <article>
+    <header class="scheda-testa">
+      <div class="contenitore scheda-testa__griglia">
+        <time class="scheda-data" datetime={evento.data}>
+          <span>{fmt.settimana(evento.data)}</span>
+          <span class="scheda-data__giorno">{fmt.giorno(evento.data)}</span>
+          <span>{fmt.mese(evento.data)} {fmt.anno(evento.data)}</span>
+        </time>
+        <div>
+          <h1>{evento.titolo}</h1>
+          {evento.annullato && <p class="scheda-annullata">Questa serata è annullata.</p>}
+          <p class="scheda-testa__dove">{dove(evento)}</p>
+          <p class="scheda-testa__tipo">
+            {evento.tipi.map((t) => TIPI[t]).join(', ')}
+            {passato && ', serata già passata'}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="sezione">
+      <div class="contenitore scheda">
+        <dl class="scheda__fatti">
+          <div>
+            <dt><Icona nome="orologio" />Orario</dt>
+            <dd>{orarioTesto(evento)}</dd>
+          </div>
+          <div>
+            <dt><Icona nome="luogo" />Dove</dt>
+            <dd>
+              {evento.sede.nome && <span>{evento.sede.nome}</span>}
+              {evento.sede.indirizzo ? <span>{evento.sede.indirizzo}</span> : <span class="da-completare">indirizzo da aggiungere nel foglio Sedi</span>}
+              {evento.sede.comune && <span>{evento.sede.comune}</span>}
+              {
+                mappa && (
+                  <a href={mappa} target="_blank" rel="noopener">
+                    Apri la mappa<span class="sr-only"> (OpenStreetMap, nuova scheda)</span>
+                  </a>
+                )
+              }
+            </dd>
+          </div>
+          <div>
+            <dt><Icona nome="dado" />Ingresso</dt>
+            <dd>
+              Aperto anche a chi non è socio. <span class="da-completare">prenotazione e costo: colonna da aggiungere</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="scheda__testo">
+          {evento.descrizione && <p class="scheda__descrizione">{evento.descrizione}</p>}
+          <p>
+            I volontari preparano i tavoli e spiegano le regole: puoi venire da solo e senza saper giocare.{' '}
+            <a href="/gioca-con-noi/">Come funziona una serata</a>.
+          </p>
+          {
+            progetto && (
+              <p>
+                Fa parte di <a href={linkProgetto}>{progetto.titolo}</a>.
+              </p>
+            )
+          }
+          {
+            evento.link && (
+              <p>
+                <a href={evento.link} target="_blank" rel="noopener">
+                  Pagina dell’evento<span class="sr-only"> (nuova scheda)</span>
+                </a>
+              </p>
+            )
+          }
+          {
+            !passato && (
+              <div class="scheda__azioni">
+                <a class="bottone" href={`/calendario/${evento.id}.ics`} download>
+                  <Icona nome="calendario" />
+                  Aggiungi al calendario
+                </a>
+                <a href="/calendario/">Tutte le date</a>
+              </div>
+            )
+          }
+          <div class="foto-attesa scheda__foto">
+            <strong>Foto della serata</strong>
+            <span>Dopo l’evento qui vanno due o tre foto scelte a mano, senza minori riconoscibili.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    altre.length > 0 && (
+      <section class="sezione sezione--pietra" aria-labelledby="altre-titolo">
+        <div class="contenitore">
+          <h2 id="altre-titolo">Le prossime date</h2>
+          <div class="altre">
+            {altre.map((e) => (
+              <EventoRiga evento={e} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .scheda-testa {
+    padding-block: var(--s-5);
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .scheda-testa__griglia {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .scheda-data {
+    display: grid;
+    justify-items: center;
+    min-inline-size: 9rem;
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--raggio);
+    background: var(--color-arancio);
+    color: var(--color-prugna-notte);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .scheda-data__giorno {
+    font-family: var(--font-display);
+    font-size: var(--fs-gigante);
+    line-height: 0.95;
+  }
+
+  .scheda-testa__tipo,
+  .scheda-testa__dove {
+    color: var(--color-su-prugna-morbido);
+  }
+
+  .scheda-testa__dove {
+    margin-block-start: var(--s-2);
+    font-size: 1.2rem;
+  }
+
+  .scheda-annullata {
+    display: inline-block;
+    margin-block-start: var(--s-2);
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--raggio-piccolo);
+    background: var(--color-prugna-notte);
+    font-weight: 700;
+  }
+
+  .scheda {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-5);
+  }
+
+  .scheda__fatti {
+    margin: 0;
+  }
+
+  .scheda__fatti > div {
+    padding-block: var(--s-2);
+    border-block-start: 1px solid var(--color-linea);
+  }
+
+  .scheda__fatti dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+
+  .scheda__fatti dt :global(svg) {
+    inline-size: 1.15rem;
+    color: var(--color-arancio-testo);
+  }
+
+  .scheda__fatti dd {
+    display: grid;
+    justify-items: start;
+    gap: 0.2rem;
+    margin: 0.35rem 0 0 1.65rem;
+  }
+
+  .scheda__testo {
+    max-inline-size: var(--misura);
+  }
+
+  .scheda__descrizione {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .scheda__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    margin-block: var(--s-4);
+  }
+
+  .scheda__azioni a:not(.bottone) {
+    font-weight: 600;
+  }
+
+  .scheda__foto {
+    margin-block-start: var(--s-4);
+  }
+
+  .altre {
+    display: grid;
+    gap: 0.25rem;
+    margin-block-start: var(--s-3);
+  }
+
+  @media (width < 48rem) {
+    .scheda-testa__griglia,
+    .scheda {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-3);
+    }
+
+    .scheda-data {
+      grid-auto-flow: column;
+      justify-content: start;
+      align-items: baseline;
+      gap: 0.6rem;
+      min-inline-size: 0;
+    }
+
+    .scheda-data__giorno {
+      font-size: 3.5rem;
+    }
+  }
+</style>

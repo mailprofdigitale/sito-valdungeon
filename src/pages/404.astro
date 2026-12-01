@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascotte from '../components/Mascotte.astro';
+---
+
+<Base titolo="Pagina non trovata" descrizione="Questa pagina non esiste." noindex>
+  <section class="vuota">
+    <div class="contenitore vuota__griglia">
+      <Mascotte posa="stupito" larghezza={300} sizes="(width < 48rem) 10rem, 18rem" priorita class="vuota__mascotte" />
+      <div>
+        <h1>Questa stanza del dungeon è vuota</h1>
+        <p class="attacco">La pagina che cerchi non c’è, o è stata spostata.</p>
+        <div class="vuota__azioni">
+          <a class="bottone" href="/calendario/">Vai al calendario</a>
+          <a href="/">Torna alla home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vuota {
+    padding-block: var(--s-6);
+  }
+
+  .vuota__griglia {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .vuota :global(.vuota__mascotte) {
+    inline-size: 18rem;
+  }
+
+  .vuota .attacco {
+    margin-block: var(--s-3);
+  }
+
+  .vuota__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    font-weight: 600;
+  }
+
+  @media (width < 48rem) {
+    .vuota__griglia {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-3);
+    }
+
+    .vuota :global(.vuota__mascotte) {
+      inline-size: 10rem;
+    }
+  }
+</style>

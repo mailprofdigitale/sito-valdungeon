@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import { associazione } from '../data/associazione';
+---
+
+<Base titolo="Accessibilità" descrizione="Dichiarazione di accessibilità volontaria del sito di ValDungeon APS e come segnalare un problema.">
+  <Intestazione titolo="Accessibilità">Vogliamo che il sito si usi bene da chiunque, come i nostri tavoli.</Intestazione>
+
+  <div class="sezione">
+    <div class="contenitore prosa">
+      <h2>Il nostro impegno</h2>
+      <p>
+        ValDungeon non è tenuta per legge a pubblicare una dichiarazione di accessibilità, ma il sito è costruito per rispettare le
+        WCAG 2.1 di livello AA: testi ingranditi fino al 200%, navigazione completa da tastiera, contrasti adeguati, immagini con
+        testo alternativo e un carattere progettato per la leggibilità (Atkinson Hyperlegible).
+      </p>
+
+      <h2>Stato</h2>
+      <p>
+        Il sito è in costruzione. <span class="da-completare">verifica completa prima della pubblicazione</span>
+      </p>
+
+      <h2>Segnala un problema</h2>
+      <p>
+        Se qualcosa non funziona o è difficile da usare, scrivici a{' '}
+        <a href={`mailto:${associazione.email}?subject=Accessibilit%C3%A0%20del%20sito`}>{associazione.email}</a>: proviamo a
+        sistemarlo e ti rispondiamo.
+      </p>
+    </div>
+  </div>
+</Base>

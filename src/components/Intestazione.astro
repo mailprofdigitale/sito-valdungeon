@@ -1,0 +1,87 @@
+---
+// Testata delle pagine interne: titolo, una frase e la posa della mascotte.
+import Mascotte from './Mascotte.astro';
+
+interface Props {
+  titolo: string;
+  posa?: Parameters<typeof Mascotte>[0]['posa'];
+}
+const { titolo, posa } = Astro.props;
+---
+
+<header class:list={['intestazione', { 'intestazione--mascotte': posa }]}>
+  <div class="contenitore intestazione__griglia">
+    <div class="intestazione__testo">
+      <h1>{titolo}</h1>
+      <div class="attacco intestazione__attacco"><slot /></div>
+    </div>
+    {posa && <Mascotte posa={posa} larghezza={280} sizes="(width < 48rem) 8rem, 17.5rem" priorita class="intestazione__mascotte" />}
+  </div>
+</header>
+
+<style>
+  .intestazione {
+    padding-block: var(--s-5) var(--s-4);
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .intestazione--mascotte {
+    padding-block-end: 0;
+  }
+
+  .intestazione__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-3);
+  }
+
+  .intestazione__testo {
+    padding-block-end: var(--s-4);
+  }
+
+  .intestazione--mascotte .intestazione__testo {
+    padding-block-end: var(--s-5);
+  }
+
+  .intestazione h1 {
+    max-inline-size: 16ch;
+  }
+
+  .intestazione__attacco {
+    margin-block-start: var(--s-3);
+    color: var(--color-su-prugna-morbido);
+    max-inline-size: 46ch;
+  }
+
+  .intestazione__attacco :global(a) {
+    color: var(--color-arancio-chiaro);
+  }
+
+  .intestazione :global(.intestazione__mascotte) {
+    inline-size: 17.5rem;
+    margin-block-end: -2rem;
+    filter: var(--ombra-mascotte);
+  }
+
+  .intestazione :global(.intestazione__mascotte img) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .intestazione--mascotte + :global(*) {
+    padding-block-start: calc(var(--s-6) + 1rem);
+  }
+
+  @media (width < 48rem) {
+    .intestazione :global(.intestazione__mascotte) {
+      inline-size: 7rem;
+      margin-block-end: -1rem;
+    }
+
+    .intestazione--mascotte .intestazione__testo {
+      padding-block-end: var(--s-4);
+    }
+  }
+</style>

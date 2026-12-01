@@ -1,0 +1,55 @@
+// Dati dell'associazione, in un posto solo. I campi a null sono ancora da
+// ricevere: il sito mostra "da completare" invece di inventarli.
+
+export const associazione = {
+  nome: 'ValDungeon APS',
+  denominazioneLegale: 'ValDungeon APS – ETS',
+  motto: 'Appassionati Giochi da Tavolo Valdarno Superiore',
+  sedeLegale: 'Piazza dell’Incontro, Cavriglia (AR)',
+  codiceFiscale: null as string | null,
+  pec: null as string | null,
+  email: 'valdungeon@gmail.com',
+  runts: {
+    decreto: 'Decreto n. 26226 del 13/12/2023',
+    numeroRepertorio: null as string | null,
+  },
+  statutoUrl:
+    'https://docs.google.com/document/d/e/2PACX-1vSzO4zfnF8NIDbSQ1qwsygtdbw_a6SKstQxG_BNE7RCB34LUFZVWHg17sMkT79oyLQdZXRoeSxMOV4I/pub',
+  tesseramentoUrl: 'https://valdungeon.s2.yapla.com/it/area-membri/adhesion/',
+  social: {
+    facebook: null as string | null,
+    instagram: null as string | null,
+  },
+  podcast: {
+    nome: 'Dice Tales, storie di giochi',
+    url: 'https://radioanimati.it/shows/dice-tales/',
+  },
+  federazione: 'Federludo, Federazione Italiana delle Associazioni Ludiche',
+  presidente: 'Michelangelo “Magichellone” Raimondi',
+  citazione:
+    'Lo scopo di ValDungeon è quello di diffondere il gioco intelligente. L’unico modo per farlo è intavolare un gioco ed invitare quante più persone a giocare. Molte di loro sono appassionate quanto noi, solo che ancora non lo sanno.',
+  direttivo: [
+    { ruolo: 'Presidente', nome: 'Michelangelo “Magichellone” Raimondi' },
+    { ruolo: 'Vicepresidente', nome: 'Alessandro Bencivenni' },
+    { ruolo: 'Segretario', nome: 'Riccardo Rossi' },
+    { ruolo: 'Tesoriere', nome: 'Emanuele Del Cucina' },
+    { ruolo: 'Consigliera', nome: 'Elisa Pasquini' },
+    { ruolo: 'Consigliere', nome: 'Gianmario Marrelli' },
+  ],
+  partner: [
+    { nome: 'Conkarma APS', nota: 'Playducators e le game night di Montevarchi' },
+    { nome: 'From Beyond APS', nota: 'Biblioteche in Gioco, GamIN’ Palomar' },
+    { nome: 'Kraken APS', nota: 'Biblioteche in Gioco, GamIN’ Palomar' },
+    { nome: 'LiberiLibri&LiberiScacchi', nota: 'GamIN’ Palomar' },
+  ],
+  comuni: [
+    'San Giovanni Valdarno',
+    'Montevarchi',
+    'Terranuova Bracciolini',
+    'Cavriglia',
+    'Figline e Incisa Valdarno',
+    'Castelfranco Piandiscò',
+  ],
+} as const;
+
+export const SITO_URL = 'https://valdungeon.org';

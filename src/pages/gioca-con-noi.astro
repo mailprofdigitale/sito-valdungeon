@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import Mascotte from '../components/Mascotte.astro';
+
+const serata = [
+  { quando: 'Arrivi', testo: 'Da solo, in coppia o con amici. Non serve prenotare, salvo dove la scheda della serata dice il contrario.' },
+  { quando: 'Scegli un tavolo', testo: 'Ci sono decine di giochi già pronti: dai party game veloci alle strategie più profonde.' },
+  { quando: 'Ascolti le regole', testo: 'Un volontario te le spiega in cinque o dieci minuti, adattando il gioco all’età e all’esperienza.' },
+  { quando: 'Giochi', testo: 'Se il gioco ti piace ne provi un altro, se no cambi tavolo. Nessuno si offende.' },
+];
+
+const domande = [
+  {
+    d: 'Devo essere socio per venire?',
+    r: 'No. Gli eventi pubblici sono aperti a tutti: puoi provare quante volte vuoi prima di decidere se associarti.',
+  },
+  {
+    d: 'Quanto costa?',
+    r: 'La maggior parte degli eventi pubblici, in biblioteca o ai festival, è gratuita. Per le serate nei locali dei partner trovi le indicazioni nella scheda della serata.',
+  },
+  {
+    d: 'Non conosco nessuno. È un problema?',
+    r: 'Per niente: gli organizzatori ti inseriscono in un tavolo con persone del tuo stesso livello.',
+  },
+  {
+    d: 'Posso portare i bambini?',
+    r: 'Molti eventi, soprattutto in biblioteca e ai festival, sono pensati per tutte le età. Per le serate tardive controlla la scheda dell’evento.',
+  },
+];
+---
+
+<Base
+  titolo="Gioca con noi"
+  descrizione="Come si svolge una serata di giochi da tavolo con ValDungeon, che cos'è un gioco di ruolo, le domande frequenti e la ludoteca dell'associazione."
+>
+  <Intestazione titolo="Mai giocato? Perfetto" posa="ludoteca">
+    Non devi conoscere nessuna regola e non devi portare niente. Ti spieghiamo tutto noi, al tavolo.
+  </Intestazione>
+
+  <section class="sezione" aria-labelledby="serata-titolo">
+    <div class="contenitore">
+      <h2 id="serata-titolo">Com’è una serata</h2>
+      <ol class="lista-pulita serata">
+        {
+          serata.map((s) => (
+            <li class="serata__passo">
+              <h3>{s.quando}</h3>
+              <p>{s.testo}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sezione sezione--prugna" aria-labelledby="gdr-titolo">
+    <div class="contenitore gdr">
+      <div>
+        <h2 id="gdr-titolo">E il gioco di ruolo?</h2>
+        <p class="gdr__testo">
+          Un gruppo di giocatori crea dei personaggi e vive un’avventura guidata da un Master, il narratore. Servono solo
+          fantasia, una scheda del personaggio e qualche dado.
+        </p>
+        <p class="gdr__testo">
+          Organizziamo avventure che finiscono in una sera, le one-shot, pensate apposta per chi non ha mai provato.
+        </p>
+        <a class="bottone" href="/calendario/">Cerca una data di gioco di ruolo</a>
+      </div>
+      <Mascotte posa="stupito" larghezza={240} sizes="(width < 48rem) 9rem, 15rem" class="gdr__mascotte" />
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="domande-titolo">
+    <div class="contenitore domande">
+      <h2 id="domande-titolo">Domande di chi viene la prima volta</h2>
+      <div class="domande__lista">
+        {
+          domande.map((q) => (
+            <details class="domanda">
+              <summary>{q.d}</summary>
+              <p>{q.r}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--pietra" aria-labelledby="ludoteca-titolo">
+    <div class="contenitore ludoteca">
+      <h2 id="ludoteca-titolo">La ludoteca</h2>
+      <div class="prosa">
+        <p>
+          Centinaia di scatole che nessuno potrebbe comprare o provare tutte da solo: è la ludoteca dell’associazione, e viaggia
+          con noi a ogni serata.
+        </p>
+        <p class="ludoteca__presto">
+          <span class="da-completare">in seguito</span> qui l’elenco consultabile dei giochi, per sapere prima che cosa trovi al tavolo.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .serata {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--s-4) var(--s-3);
+    margin-block-start: var(--s-4);
+  }
+
+  .serata__passo {
+    padding-block-start: var(--s-2);
+    border-block-start: 2px solid var(--color-prugna);
+  }
+
+  .serata__passo h3 {
+    font-size: 1.9rem;
+  }
+
+  .serata__passo p {
+    margin-block-start: var(--s-1);
+  }
+
+  .gdr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .gdr__testo {
+    max-inline-size: 52ch;
+    margin-block: var(--s-3);
+    font-size: 1.15rem;
+  }
+
+  .gdr :global(.gdr__mascotte) {
+    inline-size: 15rem;
+  }
+
+  .domande {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-4);
+  }
+
+  .domanda {
+    border-block-end: 1px solid var(--color-linea);
+  }
+
+  .domanda:first-child {
+    border-block-start: 1px solid var(--color-linea);
+  }
+
+  .domanda summary {
+    padding-block: var(--s-2);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .domanda summary::marker {
+    color: var(--color-arancio-testo);
+  }
+
+  .domanda p {
+    padding-block-end: var(--s-2);
+    max-inline-size: var(--misura);
+  }
+
+  .ludoteca {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-4);
+  }
+
+  .ludoteca__presto {
+    color: var(--color-testo-morbido);
+  }
+
+  @media (width < 52rem) {
+    .gdr,
+    .domande,
+    .ludoteca {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gdr :global(.gdr__mascotte) {
+      inline-size: 9rem;
+    }
+  }
+</style>

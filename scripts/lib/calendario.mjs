@@ -1,0 +1,204 @@
+// Trasforma le righe del Google Foglio "Calendario impegni ValDungeon" negli
+// eventi del sito. Funzioni pure: nessun accesso a rete o disco, così i test
+// le provano direttamente e lo stesso codice gira nel build di Astro.
+
+export const TIPI = Object.freeze({
+  'game-night': 'Game night',
+  gdr: 'Gioco di ruolo',
+  biblioteca: 'Biblioteca',
+  festival: 'Festival e fiere',
+  scuola: 'Scuola e formazione',
+  privato: 'Evento privato',
+});
+
+// Nomi del menu a tendina "Tipo" proposto per il Foglio.
+const TIPO_DA_ETICHETTA = Object.freeze({
+  'game night': 'game-night',
+  'gioco di ruolo': 'gdr',
+  'festival o fiera': 'festival',
+  biblioteca: 'biblioteca',
+  'scuola o formazione': 'scuola',
+  'evento privato': 'privato',
+});
+
+const VUOTI = /^[\s\-*?]*$/;
+const SI = /^(true|vero|s[iì]|x|1)$/i;
+
+export function slugify(testo) {
+  return testo
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** "20/2/2026" o "09/02/2024" → "2026-02-20"; null se non è una data valida. */
+export function parseData(testo) {
+  const m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(testo ?? '');
+  if (!m) return null;
+  const [giorno, mese, anno] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const d = new Date(Date.UTC(anno, mese - 1, giorno));
+  if (d.getUTCFullYear() !== anno || d.getUTCMonth() !== mese - 1 || d.getUTCDate() !== giorno) {
+    return null;
+  }
+  return d.toISOString().slice(0, 10);
+}
+
+/** "21:00 - 00:30" → { testo, inizio: "21:00", fine: "00:30" }; testo libero altrimenti. */
+export function parseOrario(testo) {
+  const pulito = (testo ?? '').trim();
+  if (VUOTI.test(pulito)) return null;
+  const m = /^(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})$/.exec(pulito);
+  if (!m) return { testo: pulito, inizio: null, fine: null };
+  const ora = (h, min) => `${h.padStart(2, '0')}:${min}`;
+  const inizio = ora(m[1], m[2]);
+  const fine = ora(m[3], m[4]);
+  return { testo: `${inizio}–${fine}`, inizio, fine };
+}
+
+function cella(riga, indici, nome) {
+  const i = indici[nome];
+  return i === undefined ? '' : String(riga[i] ?? '').trim();
+}
+
+function indiciColonne(intestazioni) {
+  return Object.fromEntries(
+    intestazioni.map((nome, i) => [String(nome).trim().toLowerCase(), i]),
+  );
+}
+
+function trovaSede(testoMinuscolo, sedi) {
+  return sedi.sedi.find((s) => testoMinuscolo.startsWith(s.chiave)) ?? null;
+}
+
+function comuneDa(testo, sedi) {
+  const chiave = testo.toLowerCase().replace(/\(\?\)/g, '').trim();
+  return sedi.comuni[chiave] ?? null;
+}
+
+function tipiDa(luogo, specifica, haGameNight) {
+  const l = luogo.toLowerCase();
+  const tipi = new Set();
+  if (haGameNight || /ludoculture|late night|conkarma|mattatoio|sala soci|minigolf|giochi sotto le stelle/.test(l)) {
+    tipi.add('game-night');
+  }
+  if (/bibliotec|fornaci|libera ludum/.test(l)) tipi.add('biblioteca');
+  if (/comics|festival|think|paleofest|perdono|festa|fiera/.test(l)) tipi.add('festival');
+  if (/scuola/.test(l)) tipi.add('scuola');
+  if (/gdr|ruolo/i.test(specifica)) tipi.add('gdr');
+  if (tipi.size === 0) tipi.add('game-night');
+  return [...tipi];
+}
+
+function progettoDa(luogo) {
+  const l = luogo.toLowerCase();
+  if (l.includes('biblioteche in gioco')) return 'biblioteche-in-gioco';
+  if (l.includes('palomar')) return 'gamin-palomar';
+  if (l.includes('paleofest')) return 'paleofest';
+  if (l.includes('think')) return 'think-festival';
+  return null;
+}
+
+/**
+ * Una riga del Foglio → evento, o null se la riga non va pubblicata.
+ * Se il Foglio ha la colonna "Pubblica", vale solo quella; altrimenti si
+ * scartano righe senza data valida o senza luogo (venerdì vuoti, "---", "***").
+ */
+export function normalizzaRiga(riga, indici, sedi) {
+  const data = parseData(cella(riga, indici, 'data'));
+  const luogo = cella(riga, indici, 'luogo').replace(/\s+/g, ' ');
+  if (!data || VUOTI.test(luogo)) return null;
+  if ('pubblica' in indici && !SI.test(cella(riga, indici, 'pubblica'))) return null;
+
+  const [primaParte, dopoChiocciola = ''] = luogo.split('@').map((p) => p.trim());
+  const gn = /\bGN#\s*(\d+)?\?*/i.exec(luogo);
+  const vip = /serata vip/i.test(luogo);
+  const pulisci = (t) =>
+    t.replace(/\bGN#\s*\d*\?*/gi, '').replace(/serata vip/gi, '').replace(/\(\?\)/g, '').trim();
+  const base = pulisci(primaParte);
+  const dove = pulisci(dopoChiocciola);
+
+  const titolo = gn
+    ? `Game Night${gn[1] ? ` #${gn[1]}` : ''}`
+    : base.replace(/^biblioteche in gioco$/i, 'Biblioteche in Gioco');
+
+  const sede = sedeDa({ base, dove, luogo, sedi });
+  const specifica = cella(riga, indici, 'specifica');
+  const tipoColonna = TIPO_DA_ETICHETTA[cella(riga, indici, 'tipo').toLowerCase()];
+  const tipi = tipoColonna ? [tipoColonna] : tipiDa(luogo, specifica, Boolean(gn));
+
+  return {
+    data,
+    titolo,
+    sede,
+    orario: parseOrario(cella(riga, indici, 'orario')),
+    tipi,
+    descrizione: [vip ? 'Serata VIP' : '', specifica].filter(Boolean).join('. '),
+    link: cella(riga, indici, 'link') || null,
+    annullato: SI.test(cella(riga, indici, 'annullato')),
+    progetto: progettoDa(luogo),
+  };
+}
+
+function sedeDa({ base, dove, luogo, sedi }) {
+  const minuscolo = luogo.toLowerCase();
+  if (minuscolo.startsWith('biblioteche in gioco') && dove) {
+    const biblioteca = sedi.biblioteche[dove.toLowerCase()];
+    if (biblioteca) return { ...biblioteca, indirizzo: '' };
+  }
+  const nota = trovaSede(minuscolo, sedi);
+  const comune = (dove && comuneDa(dove, sedi)) || nota?.comune || '';
+  const nome = nota?.nome || (dove && !comuneDa(dove, sedi) ? dove : base);
+  return { nome, comune, indirizzo: nota?.indirizzo ?? '' };
+}
+
+/** Tutte le righe → eventi pubblicabili, in ordine di data, con un id unico. */
+export function eventiDaFoglio(righe, sedi) {
+  const [intestazioni = [], ...dati] = righe;
+  const indici = indiciColonne(intestazioni);
+  const eventi = dati
+    .map((riga) => normalizzaRiga(riga, indici, sedi))
+    .filter(Boolean)
+    .sort((a, b) => a.data.localeCompare(b.data));
+
+  const visti = new Map();
+  return eventi.map((evento) => {
+    const radice = `${evento.data}-${slugify(evento.titolo)}`;
+    const n = (visti.get(radice) ?? 0) + 1;
+    visti.set(radice, n);
+    return { ...evento, id: n === 1 ? radice : `${radice}-${n}` };
+  });
+}
+
+/** Separa gli eventi da oggi in poi da quelli passati (date ISO, ora di Roma). */
+export function dividiPerData(eventi, oggiISO) {
+  return {
+    prossimi: eventi.filter((e) => e.data >= oggiISO),
+    passati: eventi.filter((e) => e.data < oggiISO).reverse(),
+  };
+}
+
+/** Data di oggi a Roma come "AAAA-MM-GG". */
+export function oggiARoma(adesso = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(adesso);
+}
+
+function giornoDopo(dataISO) {
+  const d = new Date(`${dataISO}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Inizio e fine come "AAAA-MM-GGThh:mm"; la fine passa al giorno dopo se scavalca la mezzanotte. */
+export function intervallo(evento) {
+  const { data, orario } = evento;
+  if (!orario?.inizio) return { tuttoIlGiorno: true, inizio: data, fine: giornoDopo(data) };
+  const dataFine = orario.fine <= orario.inizio ? giornoDopo(data) : data;
+  return { tuttoIlGiorno: false, inizio: `${data}T${orario.inizio}`, fine: `${dataFine}T${orario.fine}` };
+}

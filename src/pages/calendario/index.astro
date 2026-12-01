@@ -1,0 +1,495 @@
+---
+import Base from '../../layouts/Base.astro';
+import Intestazione from '../../components/Intestazione.astro';
+import EventoRiga from '../../components/EventoRiga.astro';
+import Icona from '../../components/Icona.astro';
+import {
+  prossimi,
+  passati,
+  fmt,
+  comuniDi,
+  tipiDi,
+  griglieMesi,
+  aggiornatoIl,
+  oggi,
+  TIPI,
+} from '../../lib/eventi';
+
+const comuni = comuniDi(prossimi);
+const tipi = tipiDi(prossimi);
+
+// Lista raggruppata per mese.
+const perMese = prossimi.reduce<Record<string, typeof prossimi>>(
+  (gruppi, e) => ({ ...gruppi, [e.data.slice(0, 7)]: [...(gruppi[e.data.slice(0, 7)] ?? []), e] }),
+  {},
+);
+const mesiConEventi = Object.keys(perMese);
+const griglie = griglieMesi(mesiConEventi.slice(0, 3), prossimi);
+
+// Archivio per anno.
+const archivio = passati.reduce<Record<string, typeof passati>>(
+  (gruppi, e) => ({ ...gruppi, [e.data.slice(0, 4)]: [...(gruppi[e.data.slice(0, 4)] ?? []), e] }),
+  {},
+);
+const giorniSettimana = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
+---
+
+<Base
+  titolo="Calendario"
+  descrizione="Le prossime serate di giochi da tavolo e di ruolo di ValDungeon nel Valdarno Superiore: date, luoghi e orari, da aggiungere al tuo calendario."
+>
+  <Intestazione titolo="Quando si gioca" posa="dadi">
+    Tutte le serate, i pomeriggi in biblioteca e i festival in cui ci trovi. Quasi tutto è aperto anche a chi non è socio.
+  </Intestazione>
+
+  <section class="sezione calendario" aria-labelledby="prossime-titolo">
+    <div class="contenitore">
+      <div class="calendario__testa">
+        <h2 id="prossime-titolo">Prossime date</h2>
+        <a class="bottone bottone--contorno calendario__abbonati" href="/calendario.ics">
+          <Icona nome="calendario" />Aggiungi tutto al tuo calendario
+        </a>
+      </div>
+
+      <form class="filtri" data-filtri hidden aria-label="Filtra le date">
+        <fieldset class="filtri__gruppo">
+          <legend>Dove</legend>
+          <label class="chip"><input type="radio" name="comune" value="" checked />Ovunque</label>
+          {
+            comuni.map((c) => (
+              <label class="chip">
+                <input type="radio" name="comune" value={c} />
+                {c}
+              </label>
+            ))
+          }
+        </fieldset>
+        <fieldset class="filtri__gruppo">
+          <legend>Che cosa</legend>
+          <label class="chip"><input type="radio" name="tipo" value="" checked />Tutto</label>
+          {
+            tipi.map((t) => (
+              <label class="chip">
+                <input type="radio" name="tipo" value={t} />
+                {TIPI[t]}
+              </label>
+            ))
+          }
+        </fieldset>
+        <fieldset class="filtri__gruppo">
+          <legend>Vista</legend>
+          <label class="chip"><input type="radio" name="vista" value="lista" checked />Lista</label>
+          <label class="chip"><input type="radio" name="vista" value="mese" />Mese</label>
+        </fieldset>
+      </form>
+
+      <p class="filtri__conteggio" data-conteggio aria-live="polite"></p>
+
+      <div class="vista-lista" data-vista="lista">
+        {
+          mesiConEventi.map((mese) => (
+            <section class="mese" data-mese aria-labelledby={`mese-${mese}`}>
+              <h3 id={`mese-${mese}`} class="mese__titolo">
+                {fmt.meseAnno(`${mese}-01`)}
+              </h3>
+              <div class="mese__lista">
+                {perMese[mese].map((e) => (
+                  <EventoRiga evento={e} livello="h4" />
+                ))}
+              </div>
+            </section>
+          ))
+        }
+        <p class="vuoto" data-vuoto hidden>Nessuna data con questi filtri. Prova a toglierne uno.</p>
+      </div>
+
+      <div class="vista-mese" data-vista="mese" hidden>
+        {
+          griglie.map((m) => (
+            <table class="griglia">
+              <caption>{m.titolo}</caption>
+              <thead>
+                <tr>
+                  {giorniSettimana.map((g) => (
+                    <th scope="col">{g}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {m.settimane.map((settimana) => (
+                  <tr>
+                    {settimana.map((giorno) =>
+                      giorno ? (
+                        <td class:list={{ 'ha-eventi': giorno.eventi.length > 0, oggi: giorno.iso === oggi }}>
+                          <span class="griglia__n">{Number(giorno.iso.slice(8))}</span>
+                          {giorno.eventi.map((e) => (
+                            <a
+                              href={`/calendario/${e.id}/`}
+                              data-evento
+                              data-comune={e.sede.comune}
+                              data-tipi={e.tipi.join(' ')}
+                            >
+                              <span class="griglia__titolo">{e.titolo}</span>
+                              <span class="sr-only">, {fmt.estesa(e.data)}</span>
+                            </a>
+                          ))}
+                        </td>
+                      ) : (
+                        <td aria-hidden="true" />
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))
+        }
+      </div>
+
+      <p class="calendario__nota">
+        Le date arrivano dal calendario dell’associazione e possono cambiare: prima di partire controlla la scheda della
+        serata. Ultimo aggiornamento: {fmt.estesa(aggiornatoIl).toLowerCase()}.
+      </p>
+    </div>
+  </section>
+
+  <section class="sezione sezione--pietra" aria-labelledby="archivio-titolo">
+    <div class="contenitore">
+      <h2 id="archivio-titolo">Dove abbiamo già giocato</h2>
+      <p class="archivio__intro">{passati.length} date dal 2024 a oggi. Le foto delle serate arriveranno nelle singole schede.</p>
+      {
+        Object.entries(archivio)
+          .sort(([a], [b]) => b.localeCompare(a))
+          .map(([anno, eventi], i) => (
+            <details class="archivio" open={i === 0}>
+              <summary>
+                <span class="archivio__anno">{anno}</span>
+                <span class="archivio__n">{eventi.length} date</span>
+              </summary>
+              <div class="mese__lista">
+                {eventi.map((e) => (
+                  <EventoRiga evento={e} />
+                ))}
+              </div>
+            </details>
+          ))
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Filtri per comune e tipo, e cambio di vista. Senza script resta la lista completa.
+  const modulo = document.querySelector<HTMLFormElement>('[data-filtri]');
+  const conteggio = document.querySelector<HTMLElement>('[data-conteggio]');
+  const vuoto = document.querySelector<HTMLElement>('[data-vuoto]');
+
+  function aggiorna() {
+    if (!modulo) return;
+    const dati = new FormData(modulo);
+    const comune = String(dati.get('comune') ?? '');
+    const tipo = String(dati.get('tipo') ?? '');
+    const vista = String(dati.get('vista') ?? 'lista');
+
+    document.querySelectorAll<HTMLElement>('[data-vista]').forEach((el) => {
+      el.hidden = el.dataset.vista !== vista;
+    });
+
+    let visibili = 0;
+    document.querySelectorAll<HTMLElement>('.vista-lista [data-evento], .vista-mese [data-evento]').forEach((el) => {
+      const ok =
+        (!comune || el.dataset.comune === comune) && (!tipo || (el.dataset.tipi ?? '').split(' ').includes(tipo));
+      el.hidden = !ok;
+      if (ok && el.closest('.vista-lista')) visibili += 1;
+    });
+    document.querySelectorAll<HTMLElement>('[data-mese]').forEach((mese) => {
+      mese.hidden = !mese.querySelector('[data-evento]:not([hidden])');
+    });
+    if (vuoto) vuoto.hidden = visibili > 0;
+    if (conteggio) {
+      conteggio.textContent = comune || tipo ? `${visibili} ${visibili === 1 ? 'data' : 'date'} con questi filtri.` : '';
+    }
+  }
+
+  if (modulo) {
+    modulo.hidden = false;
+    modulo.addEventListener('change', aggiorna);
+    aggiorna();
+  }
+</script>
+
+<style>
+  .calendario__testa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+
+  .calendario__abbonati {
+    color: var(--color-prugna);
+  }
+
+  .filtri {
+    display: grid;
+    gap: var(--s-2);
+    margin-block: var(--s-4) var(--s-2);
+    padding: var(--s-3);
+    border-radius: var(--raggio);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-linea);
+  }
+
+  .filtri[hidden] {
+    display: none;
+  }
+
+  .filtri__gruppo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .filtri__gruppo legend {
+    float: inline-start;
+    min-inline-size: 5.5rem;
+    margin-inline-end: 0.5rem;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
+    padding: 0.35rem 0.95rem;
+    border: 1.5px solid var(--color-linea);
+    border-radius: 999px;
+    background: var(--color-fondo);
+    font-size: var(--fs-piccolo);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--durata) var(--curva), background-color var(--durata) var(--curva);
+  }
+
+  .chip:hover {
+    border-color: var(--color-prugna);
+  }
+
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .chip:has(input:checked) {
+    border-color: var(--color-prugna);
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .chip:has(input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .filtri__conteggio {
+    min-block-size: 1.6em;
+    color: var(--color-testo-morbido);
+  }
+
+  .mese + .mese {
+    margin-block-start: var(--s-4);
+  }
+
+  .mese[hidden],
+  .vista-lista[hidden],
+  .vista-mese[hidden],
+  [data-evento][hidden] {
+    display: none;
+  }
+
+  .mese__titolo {
+    margin-block-end: var(--s-1);
+    padding-block-end: var(--s-1);
+    border-block-end: 2px solid var(--color-prugna);
+    font-size: 1.75rem;
+  }
+
+  .mese__lista {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .vuoto {
+    padding: var(--s-4) 0;
+    font-size: 1.15rem;
+  }
+
+  .calendario__nota {
+    margin-block-start: var(--s-4);
+    max-inline-size: var(--misura);
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+  }
+
+  /* Vista mese */
+  .vista-mese {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .griglia {
+    inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .griglia caption {
+    margin-block-end: var(--s-1);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: start;
+  }
+
+  .griglia th {
+    padding-block: 0.4rem;
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .griglia td {
+    block-size: 6rem;
+    padding: 0.35rem;
+    border: 1px solid var(--color-linea);
+    background: var(--color-superficie);
+    vertical-align: top;
+  }
+
+  .griglia td[aria-hidden] {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .griglia td.ha-eventi {
+    background: var(--color-avviso);
+  }
+
+  .griglia td.oggi .griglia__n {
+    border-radius: 999px;
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .griglia__n {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.8rem;
+    block-size: 1.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .griglia a {
+    display: block;
+    margin-block-start: 0.2rem;
+    padding: 0.2rem 0.35rem;
+    border-radius: 0.35rem;
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .griglia a:hover {
+    background: var(--color-prugna-notte);
+  }
+
+  @media (width < 40rem) {
+    .griglia td {
+      block-size: 3.25rem;
+      padding: 0.15rem;
+    }
+
+    .griglia td.ha-eventi {
+      position: relative;
+      background: var(--color-arancio);
+    }
+
+    .griglia a {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .griglia a:hover {
+      background: var(--color-velo-chiaro);
+    }
+
+    .griglia__titolo {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .filtri__gruppo legend {
+      float: none;
+      inline-size: 100%;
+      margin-block-end: 0.25rem;
+    }
+  }
+
+  /* Archivio */
+  .archivio__intro {
+    margin-block: var(--s-2) var(--s-3);
+    color: var(--color-testo-morbido);
+  }
+
+  .archivio {
+    border-block-start: 2px solid var(--color-prugna);
+  }
+
+  .archivio:last-of-type {
+    border-block-end: 2px solid var(--color-prugna);
+  }
+
+  .archivio summary {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding-block: var(--s-2);
+    cursor: pointer;
+  }
+
+  .archivio__anno {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .archivio__n {
+    color: var(--color-testo-morbido);
+  }
+
+  .archivio[open] .mese__lista {
+    padding-block-end: var(--s-3);
+  }
+</style>

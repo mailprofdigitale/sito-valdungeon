@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import { associazione } from '../data/associazione';
+
+const daCompletare = 'da completare';
+---
+
+<Base
+  titolo="Trasparenza"
+  descrizione="Dati dell'ente, statuto, organi sociali, rendiconti e contributi pubblici di ValDungeon APS – ETS, iscritta al RUNTS."
+>
+  <Intestazione titolo="Trasparenza">
+    I dati e i documenti di ValDungeon APS – ETS, in un posto solo.
+  </Intestazione>
+
+  <div class="sezione">
+    <div class="contenitore prosa">
+      <h2 id="ente">Dati dell’ente</h2>
+      <table class="tabella-dati">
+        <tbody>
+          <tr><th scope="row">Denominazione</th><td>{associazione.denominazioneLegale}</td></tr>
+          <tr><th scope="row">Forma</th><td>Associazione di promozione sociale, ente del Terzo Settore</td></tr>
+          <tr><th scope="row">Sede legale</th><td>{associazione.sedeLegale}</td></tr>
+          <tr>
+            <th scope="row">Codice fiscale</th>
+            <td>{associazione.codiceFiscale ?? <span class="da-completare">{daCompletare}</span>}</td>
+          </tr>
+          <tr><th scope="row">Iscrizione RUNTS</th><td>{associazione.runts.decreto}</td></tr>
+          <tr>
+            <th scope="row">PEC</th>
+            <td>{associazione.pec ?? <span class="da-completare">{daCompletare}</span>}</td>
+          </tr>
+          <tr><th scope="row">Affiliazione</th><td>{associazione.federazione}</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="documenti">Statuto e atto costitutivo</h2>
+      <ul>
+        <li>
+          <a href={associazione.statutoUrl} target="_blank" rel="noopener">
+            Statuto di ValDungeon APS<span class="sr-only"> (documento Google, nuova scheda)</span>
+          </a>
+        </li>
+        <li>Atto costitutivo <span class="da-completare">da caricare</span></li>
+      </ul>
+
+      <h2 id="organi">Organi sociali e compensi</h2>
+      <p>Consiglio Direttivo in carica:</p>
+      <ul>
+        {associazione.direttivo.map((m) => <li>{m.ruolo}: {m.nome}</li>)}
+      </ul>
+      <p>
+        <strong>Le cariche sono gratuite: nessun componente degli organi sociali riceve compensi.</strong>
+      </p>
+
+      <h2 id="rendiconti">Rendiconti</h2>
+      <p>
+        I rendiconti annuali approvati dall’assemblea, un file per anno. <span class="da-completare">da caricare</span>
+      </p>
+
+      <h2 id="contributi">Contributi pubblici</h2>
+      <p>
+        ValDungeon non ha ricevuto contributi da pubbliche amministrazioni. Se ne riceverà, qui verranno pubblicati entro il
+        30 giugno dell’anno successivo: ente, importo, data e causale (legge 124/2017, art. 1, commi 125 e seguenti).
+      </p>
+    </div>
+  </div>
+</Base>

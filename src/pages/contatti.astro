@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import Icona from '../components/Icona.astro';
+import { associazione } from '../data/associazione';
+
+const oggettoEnti = encodeURIComponent('Richiesta di un evento o di un percorso');
+const testoEnti = encodeURIComponent(
+  'Buongiorno,\nscrivo per conto di (ente):\nVorremmo organizzare (evento, serata, percorso formativo):\nPeriodo indicativo:\nPubblico previsto (età, numero):\nUn recapito:\n',
+);
+---
+
+<Base
+  titolo="Contatti"
+  descrizione="Come contattare ValDungeon APS: email, PEC, sede legale e social. Per Comuni, biblioteche e scuole: come chiedere un evento o un percorso formativo."
+>
+  <Intestazione titolo="Scrivici, rispondiamo noi" posa="laptop-dubbio">
+    Siamo volontari: rispondiamo appena possibile, di solito in pochi giorni.
+  </Intestazione>
+
+  <section class="sezione" aria-labelledby="recapiti-titolo">
+    <div class="contenitore contatti">
+      <div>
+        <h2 id="recapiti-titolo">Recapiti</h2>
+        <table class="tabella-dati">
+          <tbody>
+            <tr>
+              <th scope="row">Email</th>
+              <td><a href={`mailto:${associazione.email}`}>{associazione.email}</a></td>
+            </tr>
+            <tr>
+              <th scope="row">PEC</th>
+              <td>{associazione.pec ?? <span class="da-completare">da completare</span>}</td>
+            </tr>
+            <tr>
+              <th scope="row">Sede legale</th>
+              <td>{associazione.sedeLegale}</td>
+            </tr>
+            <tr>
+              <th scope="row">Social</th>
+              <td>
+                Facebook e Instagram come ValDungeon APS <span class="da-completare">link da inserire</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Podcast</th>
+              <td>
+                <a href={associazione.podcast.url} target="_blank" rel="noopener">
+                  {associazione.podcast.nome}<span class="sr-only"> (nuova scheda)</span>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="contatti__nota">
+          Le novità le pubblichiamo sui social. Sul sito trovi sempre il <a href="/calendario/">calendario aggiornato</a>.
+        </p>
+      </div>
+
+      <aside class="enti" aria-labelledby="enti-titolo">
+        <h2 id="enti-titolo">Per Comuni, biblioteche e scuole</h2>
+        <p>
+          Portiamo tavoli, giochi e volontari in biblioteche, musei, festival e scuole, e progettiamo percorsi in cui il gioco
+          diventa uno strumento educativo e di aggregazione.
+        </p>
+        <p>
+          Raccontaci che cosa avete in mente: il periodo, il pubblico, gli spazi. Guarda i <a href="/progetti/">progetti già fatti</a>
+          per farti un’idea.
+        </p>
+        <a class="bottone" href={`mailto:${associazione.email}?subject=${oggettoEnti}&body=${testoEnti}`}>
+          <Icona nome="mail" />Chiedi un evento o un percorso
+        </a>
+        <p class="enti__nota">Si apre il tuo programma di posta con una traccia da compilare.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contatti {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--s-5);
+  }
+
+  .contatti__nota {
+    margin-block-start: var(--s-3);
+    color: var(--color-testo-morbido);
+  }
+
+  .enti {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-2);
+    padding: var(--s-4);
+    border-radius: var(--raggio);
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .enti h2 {
+    font-size: 2.2rem;
+  }
+
+  .enti a:not(.bottone) {
+    color: var(--color-arancio-chiaro);
+  }
+
+  .enti__nota {
+    color: var(--color-su-prugna-morbido);
+    font-size: var(--fs-piccolo);
+  }
+
+  @media (width < 52rem) {
+    .contatti {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

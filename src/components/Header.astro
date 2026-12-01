@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import tondo from '../assets/logo/tondo.png';
+import Icona from './Icona.astro';
+
+const voci = [
+  { href: '/chi-siamo/', testo: 'Chi siamo' },
+  { href: '/progetti/', testo: 'Progetti' },
+  { href: '/calendario/', testo: 'Calendario' },
+  { href: '/gioca-con-noi/', testo: 'Gioca con noi' },
+  { href: '/contatti/', testo: 'Contatti' },
+];
+const percorso = Astro.url.pathname;
+const attuale = (href: string) =>
+  percorso === href ? 'page' : percorso.startsWith(href) ? 'true' : undefined;
+---
+
+<header class="testata" data-testata>
+  <div class="testata__riga contenitore" data-riga>
+    <a class="marchio" href="/" aria-label="ValDungeon APS, home">
+      <Image src={tondo} alt="" width={56} height={56} densities={[1, 2]} class="marchio__tondo" loading="eager" />
+      <img src="/img/valdungeon-scritta.svg" alt="" width="1374" height="302" class="marchio__scritta" />
+    </a>
+
+    <nav class="nav" aria-label="Principale">
+      <button class="nav__bottone" type="button" popovertarget="menu-principale" aria-controls="menu-principale">
+        <Icona nome="menu" />
+        <span class="nav__parola">Menu</span>
+      </button>
+      <ul id="menu-principale" class="nav__lista lista-pulita" popover="auto">
+        {
+          voci.map((v) => (
+            <li>
+              <a href={v.href} aria-current={attuale(v.href)}>
+                {v.testo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="bottone testata__socio" href="/diventa-socio/" aria-current={attuale('/diventa-socio/')}>Diventa socio</a>
+  </div>
+</header>
+
+<script>
+  // Nav in riga quando ci sta, menu a comparsa quando non ci sta (guida "navbar").
+  const testata = document.querySelector<HTMLElement>('[data-testata]');
+  const riga = testata?.querySelector<HTMLElement>('[data-riga]');
+  const lista = testata?.querySelector<HTMLElement>('#menu-principale');
+  let larghezzaChiusa = 0;
+
+  function misura() {
+    if (!testata || !riga || !lista) return;
+    const eraLarga = testata.classList.contains('is-wide');
+    if (!eraLarga && riga.clientWidth <= larghezzaChiusa) return;
+    const aperto = lista.matches(':popover-open');
+    testata.classList.add('is-measuring', 'is-wide');
+    const ci_sta = riga.scrollWidth <= riga.clientWidth;
+    testata.classList.toggle('is-wide', ci_sta);
+    if (ci_sta) {
+      lista.removeAttribute('popover');
+    } else {
+      lista.setAttribute('popover', 'auto');
+      larghezzaChiusa = riga.clientWidth;
+      if (aperto) lista.showPopover();
+    }
+    requestAnimationFrame(() => testata.classList.remove('is-measuring'));
+  }
+
+  if (testata && riga && lista) {
+    const osservatore = new ResizeObserver(misura);
+    osservatore.observe(testata);
+    osservatore.observe(lista);
+    misura();
+  }
+</script>
+
+<style>
+  .testata {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background: var(--color-superficie);
+    border-block-end: 1px solid var(--color-linea);
+  }
+
+  .testata__riga {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-block-size: 4.5rem;
+    padding-block: var(--s-1);
+  }
+
+  .testata__riga > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .marchio {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-inline-end: auto;
+    border-radius: var(--raggio-piccolo);
+  }
+
+  .marchio__tondo {
+    inline-size: 3.25rem;
+    block-size: auto;
+  }
+
+  .marchio__scritta {
+    inline-size: 9.5rem;
+    block-size: auto;
+  }
+
+  .nav__bottone {
+    anchor-name: --menu;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 3rem;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--color-linea);
+    border-radius: var(--raggio-piccolo);
+    background: var(--color-superficie);
+    color: var(--color-testo);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav__bottone:hover {
+    border-color: var(--color-prugna);
+  }
+
+  .nav__bottone :global(svg) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .nav__lista {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 5rem;
+    inset-block-start: anchor(--menu bottom);
+    inset-inline-end: var(--margine);
+    inline-size: min(80dvw, 20rem);
+    max-block-size: calc(100dvh - 7rem);
+    margin-block-start: 0.5rem;
+    padding: var(--s-1);
+    overflow: auto;
+    border: 1px solid var(--color-linea);
+    border-radius: var(--raggio);
+    background: var(--color-superficie);
+    box-shadow: var(--ombra-alta);
+  }
+
+  .nav__lista a {
+    display: block;
+    padding: 0.85rem 1rem;
+    border-radius: var(--raggio-piccolo);
+    color: var(--color-testo);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav__lista a:hover {
+    background: var(--color-pietra);
+  }
+
+  .nav__lista a[aria-current] {
+    color: var(--color-prugna);
+    text-decoration: underline;
+    text-decoration-color: var(--color-arancio);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.45em;
+  }
+
+  .testata.is-wide .nav__bottone {
+    display: none;
+  }
+
+  .testata.is-wide .nav__lista {
+    position: static;
+    display: flex;
+    gap: 0.15rem;
+    inline-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .testata.is-wide .nav__lista a {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .testata.is-measuring * {
+    transition: none !important;
+  }
+
+  @media (width < 30rem) {
+    .marchio__tondo {
+      display: none;
+    }
+
+    .marchio__scritta {
+      inline-size: 6.5rem;
+    }
+
+    .testata__riga {
+      gap: 0.6rem;
+    }
+
+    .nav__bottone {
+      padding-inline: 0.7rem;
+    }
+
+    .nav__parola {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .testata__socio {
+      padding-inline: 0.9rem;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .nav__lista[popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nav__lista a[aria-current] {
+      text-decoration-color: LinkText;
+    }
+  }
+</style>

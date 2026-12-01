@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import Intestazione from '../../components/Intestazione.astro';
+import { progetti, ricorrenti } from '../../data/progetti';
+---
+
+<Base
+  titolo="Progetti"
+  descrizione="I progetti di ValDungeon APS: Biblioteche in Gioco, Playducators, il podcast Dice Tales e le rassegne e i festival del Valdarno."
+>
+  <Intestazione titolo="Il gioco fuori di casa" posa="pila-giochi">
+    Biblioteche, scuole di facilitatori, un podcast: i progetti con cui portiamo il gioco nei luoghi della cultura del Valdarno.
+  </Intestazione>
+
+  <section class="sezione" aria-labelledby="progetti-titolo">
+    <div class="contenitore">
+      <h2 id="progetti-titolo" class="sr-only">I progetti</h2>
+      <ul class="lista-pulita elenco">
+        {
+          progetti.map((p, i) => (
+            <li class:list={['voce', { 'voce--rovescia': i % 2 === 1 }]}>
+              <div class="foto-attesa voce__foto">
+                <strong>Foto in arrivo</strong>
+                <span>{p.fotoAttesa}</span>
+              </div>
+              <div class="voce__testo">
+                <p class="voce__meta">
+                  {p.anni}, {p.ambito.toLowerCase()}, {p.stato}
+                </p>
+                <h3>
+                  <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
+                </h3>
+                <p class="voce__perche">{p.perche}</p>
+                <p>{p.obiettivo}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione sezione--pietra" aria-labelledby="ricorrenti-titolo">
+    <div class="contenitore">
+      <h2 id="ricorrenti-titolo">Rassegne e festival</h2>
+      <p class="ricorrenti__intro">Gli appuntamenti che tornano ogni anno, o ogni mese, nel calendario della vallata.</p>
+      <ul class="lista-pulita ricorrenti">
+        {
+          ricorrenti.map((r) => (
+            <li id={r.slug} class="ricorrente">
+              <h3>{r.titolo}</h3>
+              <p class="ricorrente__dove">{r.dove}</p>
+              <p>{r.testo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .elenco {
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  .voce {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .voce--rovescia .voce__foto {
+    order: 2;
+  }
+
+  .voce__foto {
+    min-block-size: 22rem;
+  }
+
+  .voce__testo {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .voce h3 {
+    font-size: var(--fs-h2);
+  }
+
+  .voce h3 a {
+    color: var(--color-testo);
+    text-decoration-color: var(--color-arancio);
+  }
+
+  .voce__meta {
+    color: var(--color-testo-morbido);
+  }
+
+  .voce__perche {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .ricorrenti__intro {
+    margin-block: var(--s-2) var(--s-4);
+    color: var(--color-testo-morbido);
+  }
+
+  .ricorrenti {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--s-4) var(--s-3);
+  }
+
+  .ricorrente {
+    padding-block-start: var(--s-2);
+    border-block-start: 2px solid var(--color-prugna);
+    scroll-margin-block-start: 7rem;
+  }
+
+  .ricorrente__dove {
+    margin-block: 0.25rem var(--s-1);
+    color: var(--color-arancio-testo);
+    font-weight: 600;
+  }
+
+  @media (width < 52rem) {
+    .voce {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-3);
+    }
+
+    .voce--rovescia .voce__foto {
+      order: 0;
+    }
+
+    .voce__foto {
+      min-block-size: 13rem;
+    }
+  }
+</style>

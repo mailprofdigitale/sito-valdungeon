@@ -1,0 +1,136 @@
+---
+// La prossima serata in grande: la carta che il cinghiale presenta in home.
+import type { Evento } from '../lib/eventi';
+import { fmt, orarioTesto, dove, quando, traGiorni } from '../lib/eventi';
+import Icona from './Icona.astro';
+
+interface Props {
+  evento: Evento;
+}
+const { evento } = Astro.props;
+const giorni = traGiorni(evento.data);
+const giornoTesto =
+  giorni >= 0 && giorni < 7 ? `${fmt.settimana(evento.data)}, ${quando(evento.data).toLowerCase()}` : fmt.estesa(evento.data);
+---
+
+<article class="carta" aria-labelledby="carta-titolo">
+  <div class="carta__data">
+    <p class="carta__quando">Prossima serata</p>
+    <time datetime={evento.data} class="carta__giorno">{fmt.giorno(evento.data)}</time>
+    <p class="carta__mese">{fmt.mese(evento.data)}</p>
+  </div>
+  <div class="carta__corpo">
+    <h2 id="carta-titolo" class="carta__titolo">{evento.titolo}</h2>
+    <ul class="lista-pulita carta__dettagli">
+      <li><Icona nome="luogo" />{dove(evento)}</li>
+      <li><Icona nome="calendario" />{giornoTesto}</li>
+      <li><Icona nome="orologio" />{orarioTesto(evento)}</li>
+    </ul>
+    <div class="carta__azioni">
+      <a class="bottone" href={`/calendario/${evento.id}/`}>
+        Dettagli<span class="sr-only"> di {evento.titolo}</span>
+      </a>
+      <a class="carta__ics" href={`/calendario/${evento.id}.ics`} download>
+        <Icona nome="calendario" />Aggiungi al calendario
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .carta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: calc(var(--raggio) * 1.5);
+    background: var(--color-superficie);
+    color: var(--color-testo);
+    box-shadow: var(--ombra-alta);
+  }
+
+  .carta__data {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-inline-size: 7.5rem;
+    padding: var(--s-3) var(--s-2);
+    background: var(--color-arancio);
+    color: var(--color-prugna-notte);
+    text-align: center;
+  }
+
+  .carta__quando,
+  .carta__mese {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .carta__giorno {
+    font-family: var(--font-display);
+    font-size: var(--fs-gigante);
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  .carta__corpo {
+    display: grid;
+    align-content: center;
+    gap: var(--s-1);
+    padding: var(--s-3);
+  }
+
+  .carta__titolo {
+    font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem);
+  }
+
+  .carta__dettagli li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .carta__dettagli :global(svg) {
+    flex: none;
+    inline-size: 1.15rem;
+    margin-block-start: 0.25rem;
+    color: var(--color-arancio-testo);
+  }
+
+  .carta__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1) var(--s-3);
+    margin-block-start: var(--s-1);
+  }
+
+  .carta__ics {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    font-weight: 600;
+  }
+
+  .carta__ics :global(svg) {
+    inline-size: 1.15rem;
+  }
+
+  @media (width < 30rem) {
+    .carta {
+      grid-template-columns: 1fr;
+    }
+
+    .carta__data {
+      grid-auto-flow: column;
+      justify-content: start;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: var(--s-2) var(--s-3);
+    }
+
+    .carta__giorno {
+      font-size: 3.5rem;
+    }
+  }
+</style>

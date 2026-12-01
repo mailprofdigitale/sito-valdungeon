@@ -1,0 +1,304 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventoRiga from '../../components/EventoRiga.astro';
+import Mascotte from '../../components/Mascotte.astro';
+import Icona from '../../components/Icona.astro';
+import { progetti, type Progetto } from '../../data/progetti';
+import { tutti, oggi } from '../../lib/eventi';
+
+export function getStaticPaths() {
+  return progetti.map((progetto) => ({ params: { slug: progetto.slug }, props: { progetto } }));
+}
+
+interface Props {
+  progetto: Progetto;
+}
+const { progetto: p } = Astro.props;
+const eventi = tutti.filter((e) => e.progetto === p.slug);
+const futuri = eventi.filter((e) => e.data >= oggi);
+const svolti = eventi.filter((e) => e.data < oggi).reverse();
+---
+
+<Base titolo={p.titolo} descrizione={`${p.titolo} (${p.anni}): ${p.perche} ${p.obiettivo}`}>
+  <article>
+    <header class="copertina">
+      <div class="contenitore copertina__griglia">
+        <div>
+          <h1>{p.titolo}</h1>
+          <p class="copertina__perche">{p.perche}</p>
+          <p class="copertina__meta">{p.anni}, {p.stato}</p>
+          {
+            p.linkEsterno && (
+              <a class="bottone copertina__link" href={p.linkEsterno.url} target="_blank" rel="noopener">
+                {p.linkEsterno.testo}
+                <span class="sr-only"> (nuova scheda)</span>
+                <Icona nome="esterno" />
+              </a>
+            )
+          }
+        </div>
+        {
+          p.immagine ? (
+            <Mascotte posa="telefono" larghezza={260} sizes="(width < 48rem) 9rem, 16rem" priorita class="copertina__mascotte" />
+          ) : (
+            <div class="foto-attesa copertina__foto">
+              <strong>Foto di copertina</strong>
+              <span>{p.fotoAttesa}</span>
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      p.numeri.length > 0 && (
+        <section class="sezione numeri" aria-label="In numeri">
+          <dl class="contenitore numeri__lista">
+            {p.numeri.map((n) => (
+              <div>
+                <dt>{n.etichetta}</dt>
+                <dd>{n.valore}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    <section class="sezione racconto" aria-labelledby="racconto-titolo">
+      <div class="contenitore racconto__griglia">
+        <h2 id="racconto-titolo">Perché l’abbiamo fatto</h2>
+        <div class="prosa">
+          <p class="racconto__obiettivo">{p.obiettivo}</p>
+          {p.racconto.map((r) => <p>{r}</p>)}
+          {p.resta && <p><strong>Cosa resta.</strong> {p.resta}</p>}
+          {
+            p.luoghi && (
+              <>
+                <h3>Le biblioteche</h3>
+                <ul>
+                  {p.luoghi.map((l) => (
+                    <li>
+                      {l.nome}, {l.comune}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione sezione--pietra" aria-labelledby="galleria-titolo">
+      <div class="contenitore">
+        <h2 id="galleria-titolo">Galleria</h2>
+        <div class="galleria">
+          <div class="foto-attesa"><strong>Foto</strong><span>Scelte a mano, nessun minore riconoscibile</span></div>
+          <div class="foto-attesa"><strong>Foto</strong><span>Un tavolo durante una partita</span></div>
+          <div class="foto-attesa"><strong>Foto o breve video</strong><span>La sala vista dall’alto</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione" aria-labelledby="rete-titolo">
+      <div class="contenitore rete">
+        <div>
+          <h2 id="rete-titolo">Chi c’era</h2>
+          <dl class="rete__lista">
+            {
+              p.rete.map((r) => (
+                <div>
+                  <dt>{r.ruolo}</dt>
+                  <dd>{r.nomi.join(', ')}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="rete__loghi"><span class="da-completare">loghi di partner ed enti da ricevere</span></p>
+        </div>
+        <div>
+          <h2>Le voci</h2>
+          <div class="foto-attesa voci">
+            <strong>Due o tre citazioni</strong>
+            <span>Di bibliotecari, partecipanti o giovani formati, con nome e ruolo.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      eventi.length > 0 && (
+        <section class="sezione sezione--pietra" aria-labelledby="date-titolo">
+          <div class="contenitore">
+            <h2 id="date-titolo">Le date del progetto</h2>
+            <div class="date">
+              {[...futuri, ...svolti].map((e) => (
+                <EventoRiga evento={e} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .copertina {
+    padding-block: var(--s-5);
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+  }
+
+  .copertina__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .copertina__perche {
+    margin-block-start: var(--s-3);
+    max-inline-size: 30ch;
+    font-size: 1.4rem;
+    line-height: 1.4;
+  }
+
+  .copertina__meta {
+    margin-block-start: var(--s-2);
+    color: var(--color-su-prugna-morbido);
+  }
+
+  .copertina__link {
+    margin-block-start: var(--s-3);
+  }
+
+  .copertina__foto {
+    min-block-size: 20rem;
+    border-color: var(--color-su-prugna-morbido);
+  }
+
+  .copertina :global(.copertina__mascotte) {
+    justify-self: center;
+    inline-size: 16rem;
+  }
+
+  .numeri {
+    padding-block-end: 0;
+  }
+
+  .numeri__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-5);
+    margin-block: 0;
+  }
+
+  .numeri__lista div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .numeri__lista dd {
+    margin: 0;
+    color: var(--color-arancio-testo);
+    font-family: var(--font-display);
+    font-size: var(--fs-gigante);
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  .numeri__lista dt {
+    max-inline-size: 14ch;
+    font-weight: 600;
+  }
+
+  .racconto__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-4);
+  }
+
+  .racconto__obiettivo {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .galleria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s-2);
+    margin-block-start: var(--s-3);
+  }
+
+  .rete {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+
+  .rete__lista {
+    margin: var(--s-3) 0 0;
+  }
+
+  .rete__lista div {
+    padding-block: var(--s-1);
+    border-block-end: 1px solid var(--color-linea);
+  }
+
+  .rete__lista dt {
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+  }
+
+  .rete__lista dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .rete__loghi {
+    margin-block-start: var(--s-2);
+  }
+
+  .voci {
+    margin-block-start: var(--s-3);
+  }
+
+  .date {
+    display: grid;
+    gap: 0.25rem;
+    margin-block-start: var(--s-3);
+  }
+
+  @media (width < 52rem) {
+    .copertina__griglia,
+    .racconto__griglia,
+    .rete {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .copertina__foto {
+      min-block-size: 12rem;
+    }
+
+    .copertina :global(.copertina__mascotte) {
+      inline-size: 9rem;
+    }
+
+    .numeri__lista {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-2);
+    }
+
+    .numeri__lista dd {
+      font-size: 4rem;
+    }
+
+    .numeri__lista dt {
+      font-size: var(--fs-piccolo);
+    }
+  }
+</style>

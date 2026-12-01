@@ -1,0 +1,147 @@
+---
+// Una serata in lista: data a sinistra, titolo e luogo a destra.
+import type { Evento } from '../lib/eventi';
+import { fmt, orarioTesto, dove, TIPI } from '../lib/eventi';
+
+interface Props {
+  evento: Evento;
+  livello?: 'h3' | 'h4';
+}
+const { evento, livello: Titolo = 'h3' } = Astro.props;
+---
+
+<article
+  class="riga"
+  data-evento
+  data-comune={evento.sede.comune}
+  data-tipi={evento.tipi.join(' ')}
+>
+  <time class="riga__data" datetime={evento.data}>
+    <span class="riga__sett">{fmt.settimanaBreve(evento.data)}</span>
+    <span class="riga__giorno">{fmt.giorno(evento.data)}</span>
+    <span class="riga__mese">{fmt.meseBreve(evento.data)}</span>
+  </time>
+  <div class="riga__corpo">
+    <Titolo class="riga__titolo">
+      <a href={`/calendario/${evento.id}/`}>{evento.titolo}</a>
+      {evento.annullato && <span class="riga__annullato">Annullato</span>}
+    </Titolo>
+    <p class="riga__info">
+      {dove(evento)}
+      <br />
+      {orarioTesto(evento)}
+    </p>
+  </div>
+  <p class="riga__tipo">{TIPI[evento.tipi[0]]}</p>
+</article>
+
+<style>
+  .riga {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-2) var(--s-2) var(--s-2) var(--s-1);
+    border-radius: var(--raggio);
+    transition: background-color var(--durata) var(--curva);
+  }
+
+  .riga:hover {
+    background: var(--color-superficie);
+  }
+
+  .riga__data {
+    display: grid;
+    justify-items: center;
+    inline-size: 4.25rem;
+    padding-block: 0.4rem;
+    border-radius: var(--raggio-piccolo);
+    background: var(--color-prugna);
+    color: var(--color-su-prugna);
+    line-height: 1.05;
+  }
+
+  .riga__sett,
+  .riga__mese {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .riga__giorno {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .riga__titolo {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .riga__titolo a {
+    color: var(--color-testo);
+    text-decoration: none;
+  }
+
+  .riga__titolo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--raggio);
+  }
+
+  .riga__titolo a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-arancio);
+  }
+
+  .riga__titolo a:focus-visible {
+    outline: none;
+  }
+
+  .riga:has(a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .riga__info {
+    margin-block-start: 0.25rem;
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+    line-height: 1.45;
+  }
+
+  .riga__tipo {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--color-linea);
+    border-radius: 999px;
+    color: var(--color-testo-morbido);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .riga__annullato {
+    margin-inline-start: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 0.3rem;
+    background: var(--color-prugna-notte);
+    color: var(--color-su-prugna);
+    font-family: var(--font-testo);
+    font-size: 0.85rem;
+    vertical-align: middle;
+  }
+
+  @media (width < 36rem) {
+    .riga {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .riga__tipo {
+      display: none;
+    }
+  }
+</style>
