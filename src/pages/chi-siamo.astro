@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
+import FederLudo from '../components/FederLudo.astro';
 import { associazione } from '../data/associazione';
 
 const ragioni = [
@@ -83,9 +84,10 @@ const ragioni = [
       <div>
         <h2 id="rete-titolo">La nostra rete</h2>
         <p class="rete__intro">
-          Siamo associati a Federludo, la Federazione Italiana delle Associazioni Ludiche, e lavoriamo con i Comuni del Valdarno,
+          Siamo associati a FederLudo, la Federazione Italiana delle Associazioni Ludiche, e lavoriamo con i Comuni del Valdarno,
           le biblioteche civiche, i musei e le associazioni culturali e giovanili del territorio.
         </p>
+        <FederLudo class="rete__federludo" />
       </div>
       <ul class="lista-pulita rete__lista">
         {
@@ -186,6 +188,10 @@ const ragioni = [
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: var(--s-4) var(--s-5);
+  }
+
+  .rete :global(.rete__federludo) {
+    margin-block-start: var(--s-3);
   }
 
   .rete__intro {

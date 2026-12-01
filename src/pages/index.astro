@@ -5,12 +5,13 @@ import CartaSerata from '../components/CartaSerata.astro';
 import EventoRiga from '../components/EventoRiga.astro';
 import Icona from '../components/Icona.astro';
 import { prossimo, prossimi } from '../lib/eventi';
+import FederLudo from '../components/FederLudo.astro';
 import { attivi, passati } from '../data/progetti';
 import { associazione } from '../data/associazione';
 
 const inArrivo = prossimi.filter((e) => e.id !== prossimo?.id).slice(0, 4);
 const [principale] = attivi;
-const altri = passati;
+const altri = [...attivi, ...passati].filter((p) => p !== principale);
 const passi = [
   {
     titolo: 'Non serve saper giocare',
@@ -21,7 +22,7 @@ const passi = [
     testo: 'Vieni anche da solo: ti troviamo un tavolo con persone del tuo livello.',
   },
   {
-    titolo: 'Quasi sempre è gratis',
+    titolo: 'È sempre gratis',
     testo: 'Gli eventi pubblici sono aperti anche a chi non è socio.',
   },
 ];
@@ -82,7 +83,7 @@ const passi = [
   <section class="sezione sezione--pietra" aria-labelledby="serate-titolo">
     <div class="contenitore serate">
       <div class="serate__testa">
-        <h2 id="serate-titolo">Le serate dopo</h2>
+        <h2 id="serate-titolo">Le prossime serate</h2>
         <a class="bottone bottone--contorno serate__tutte" href="/calendario/">
           Calendario completo <Icona nome="freccia" />
         </a>
@@ -129,7 +130,7 @@ const passi = [
         {
           altri.map((p) => (
             <article class="progetto">
-              <p class="progetto__anni">{p.anni}, concluso</p>
+              <p class="progetto__anni">{p.anni}, {p.stato}</p>
               <h3>
                 <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
               </h3>
@@ -156,8 +157,9 @@ const passi = [
       <div>
         <h2 id="rete-titolo">Giochiamo in rete</h2>
         <p class="rete__intro">
-          Siamo affiliati a Federludo e lavoriamo con i Comuni, le biblioteche e le associazioni della vallata.
+          Siamo affiliati a FederLudo e lavoriamo con i Comuni, le biblioteche e le associazioni della vallata.
         </p>
+        <FederLudo class="rete__federludo" />
       </div>
       <div class="rete__colonne">
         <div>
@@ -519,6 +521,10 @@ const passi = [
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--s-5);
+  }
+
+  .rete :global(.rete__federludo) {
+    margin-block-start: var(--s-3);
   }
 
   .rete__intro {

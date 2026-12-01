@@ -117,7 +117,7 @@ export const progetti: Progetto[] = [
     slug: 'dice-tales',
     titolo: 'Dice Tales',
     anni: '2026',
-    stato: 'concluso',
+    stato: 'in corso',
     ambito: 'Media',
     perche: 'Il podcast che racconta i giochi a chi non li conosce ancora.',
     numeri: [],
@@ -134,6 +134,24 @@ export const progetti: Progetto[] = [
     immagine: telefono,
     altImmagine: 'Il cinghiale di ValDungeon guarda il telefono sorridendo',
   },
+  {
+    slug: 'gamin-palomar',
+    titolo: 'GamIN’ Palomar',
+    anni: '2024–2025',
+    stato: 'concluso',
+    ambito: 'Cultura',
+    perche: 'Pomeriggi di gioco alla Casa della Cultura di San Giovanni Valdarno.',
+    numeri: [],
+    obiettivo:
+      'Far scoprire e approfondire il mondo dei giochi da tavolo a giovani e adulti, insieme alle altre associazioni ludiche del territorio.',
+    racconto: [
+      'Un ciclo di incontri a Palomar, Casa della Cultura, con From Beyond, Kraken GDR e LiberiLibri&LiberiScacchi: giochi da tavolo, di ruolo, scacchi e attività culturali per famiglie e ragazzi.',
+    ],
+    resta: null,
+    rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri&LiberiScacchi'] }],
+    luoghi: [{ nome: 'Palomar, Casa della Cultura', comune: 'San Giovanni Valdarno' }],
+    fotoAttesa: 'Un pomeriggio di gioco nelle sale di Palomar',
+  },
 ];
 
 export interface Ricorrente {
@@ -144,13 +162,6 @@ export interface Ricorrente {
 }
 
 export const ricorrenti: Ricorrente[] = [
-  {
-    slug: 'gamin-palomar',
-    titolo: 'GamIN’ Palomar',
-    dove: 'San Giovanni Valdarno',
-    testo:
-      'Pomeriggi e serate a Palomar, Casa della Cultura, con From Beyond, Kraken GDR e LiberiLibri&LiberiScacchi: giochi da tavolo, di ruolo, scacchi e attività culturali per famiglie e ragazzi.',
-  },
   {
     slug: 'game-night',
     titolo: 'Game night itineranti',
