@@ -1,32 +1,32 @@
-/* Hallmark · custom · idea: "il cinghiale ti presenta la prossima serata: un posto al tavolo c'è sempre" · vibe: "taverna calda, pietra, dadi, porte aperte" · paper: light stone-lilac (from the logo's stones) · ink: prugna #543442 (brand) · accent: arancio #d57648 (brand) · faces: Grenze (display, echoes the blackletter-ish wordmark) + Atkinson Hyperlegible Next (body, inclusion) · hero: plum band, mascot presenting the next-event card · posture: light/roman-serif/warm */
+/* Hallmark · custom · idea: "il cinghiale ti presenta la prossima serata: un posto al tavolo c'è sempre" · vibe: "taverna calda, pietra, dadi, porte aperte" · paper: light stone-lilac (from the logo's stones) · ink: verde tavolo #1e3b34 (panno da gioco; scelto al posto della prugna) · accent: arancio #d57648 (brand) · faces: Grenze (display, echoes the blackletter-ish wordmark) + Atkinson Hyperlegible Next (body, inclusion) · hero: green-felt band with a light board-game pattern, mascot presenting the next-event card · posture: light/roman-serif/warm */
 /* critique: brand colours and lettering are given, so the page inherits them; the risk is a generic "community" template, answered by real calendar data in the hero and the mascot as the guide on every page */
 /* waive: none */
 
 :root {
-  /* Colori del marchio */
-  --color-scuro: #543442;
-  --color-scuro-2: #3a2430;
-  --color-notte: #2b1c23;
+  /* Colori: verde tavolo (sezioni scure) e arancio del marchio */
+  --color-scuro: #1e3b34;
+  --color-scuro-2: #16302a;
+  --color-notte: #0f221e;
   --color-arancio: #d57648;
   --color-arancio-chiaro: #f0a77f;
   --color-arancio-testo: #9c4a24;
 
   /* Superfici e testo */
-  --color-fondo: #f3eef0;
-  --color-superficie: #fbf8f9;
-  --color-pietra: #e6dde1;
-  --color-linea: #d6c9cf;
-  --color-testo: #2b1c23;
-  --color-testo-morbido: #6f5a63;
-  --color-su-scuro: #f6eef0;
-  --color-su-scuro-morbido: #cdb9c1;
+  --color-fondo: #f2efe8;
+  --color-superficie: #faf8f3;
+  --color-pietra: #e4e0d5;
+  --color-linea: #d2ccbd;
+  --color-testo: #1a2420;
+  --color-testo-morbido: #56615b;
+  --color-su-scuro: #f3f0e8;
+  --color-su-scuro-morbido: #bccbc4;
   --color-focus: #d57648;
   --color-arancio-hover: #e08a5f;
   --color-avviso: #fbe3d6;
-  --color-trama: rgb(84 52 66 / 0.04);
+  --color-trama: rgb(30 59 52 / 0.04);
   --color-trama-scura: rgb(255 255 255 / 0.06);
   --color-velo-chiaro: rgb(255 255 255 / 0.08);
-  --color-linea-notte: rgb(205 185 193 / 0.25);
+  --color-linea-notte: rgb(188 203 196 / 0.25);
 
   /* Caratteri */
   --font-display: 'Grenze', 'Iowan Old Style', 'Palatino Linotype', serif;
@@ -56,8 +56,8 @@
   /* Forme e ombre */
   --raggio: 0.875rem;
   --raggio-piccolo: 0.5rem;
-  --ombra: 0 0.5rem 1.5rem -0.5rem rgb(43 28 35 / 0.25);
-  --ombra-alta: 0 1.25rem 2.5rem -1rem rgb(43 28 35 / 0.45);
+  --ombra: 0 0.5rem 1.5rem -0.5rem rgb(15 34 30 / 0.25);
+  --ombra-alta: 0 1.25rem 2.5rem -1rem rgb(15 34 30 / 0.45);
   --ombra-mascotte: drop-shadow(0 1rem 1rem rgb(20 10 15 / 0.35));
 
   /* Movimento */
