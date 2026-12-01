@@ -1,5 +1,6 @@
 ---
-// Su telefono: barra fissa in basso con la prossima serata.
+// Su telefono: barra in fondo alla pagina che resta agganciata al bordo basso
+// dello schermo (sticky, non fixed: occupa il suo spazio e non copre il contenuto).
 import { prossimo, fmt, orarioTesto } from '../lib/eventi';
 import Icona from './Icona.astro';
 ---
@@ -27,8 +28,7 @@ import Icona from './Icona.astro';
 
 <style>
   .barra {
-    position: fixed;
-    inset-inline: 0;
+    position: sticky;
     inset-block-end: 0;
     z-index: 40;
     padding: 0.5rem var(--margine) calc(0.5rem + env(safe-area-inset-bottom));

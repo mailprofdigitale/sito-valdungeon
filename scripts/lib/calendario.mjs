@@ -103,6 +103,7 @@ function tipiDa(luogo, specifica, haGameNight) {
 
 function progettoDa(luogo) {
   const l = luogo.toLowerCase();
+  if (l.includes('ludoculture') || l.includes('ludo-culture')) return 'ludo-culture';
   if (l.includes('biblioteche in gioco')) return 'biblioteche-in-gioco';
   if (l.includes('palomar')) return 'gamin-palomar';
   if (l.includes('paleofest')) return 'paleofest';
@@ -131,7 +132,9 @@ export function normalizzaRiga(riga, indici, sedi) {
 
   const titolo = gn
     ? `Game Night${gn[1] ? ` #${gn[1]}` : ''}`
-    : base.replace(/^biblioteche in gioco$/i, 'Biblioteche in Gioco');
+    : base
+        .replace(/^biblioteche in gioco$/i, 'Biblioteche in Gioco')
+        .replace(/^ludo-?culture$/i, 'Ludo-Culture');
 
   const sede = sedeDa({ base, dove, luogo, sedi });
   const specifica = cella(riga, indici, 'specifica');

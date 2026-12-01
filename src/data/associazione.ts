@@ -5,8 +5,8 @@ export const associazione = {
   nome: 'ValDungeon APS',
   denominazioneLegale: 'ValDungeon APS – ETS',
   motto: 'Appassionati Giochi da Tavolo Valdarno Superiore',
-  sedeLegale: 'Piazza dell’Incontro, Cavriglia (AR)',
-  codiceFiscale: null as string | null,
+  sedeLegale: 'Piazza dell’Incontro 2, 52022 Cavriglia (AR)',
+  codiceFiscale: '90041700510' as string | null,
   pec: null as string | null,
   email: 'valdungeon@gmail.com',
   runts: {

@@ -63,6 +63,17 @@ test('Biblioteche in Gioco prende la biblioteca del comune e il progetto', () =>
   assert.deepEqual(evento.tipi, ['biblioteca']);
 });
 
+test('le serate LudoCulture portano al progetto Ludo-Culture', () => {
+  const [evento] = eventiDaFoglio(
+    [INTESTAZIONI, ['11/12/2026', 'venerdì', 'LudoCulture @ San Giovanni Valdarno', '21:00 - 01:00']],
+    sedi,
+  );
+  assert.equal(evento.titolo, 'Ludo-Culture');
+  assert.equal(evento.progetto, 'ludo-culture');
+  assert.equal(evento.sede.comune, 'San Giovanni Valdarno');
+  assert.match(evento.sede.nome, /Sala della Musica/);
+});
+
 test('con la colonna Pubblica passano solo le righe spuntate', () => {
   const eventi = eventiDaFoglio(
     [
@@ -79,7 +90,7 @@ test('con la colonna Pubblica passano solo le righe spuntate', () => {
 test('gli id restano unici anche con due eventi uguali nello stesso giorno', () => {
   const riga = ['4/12/2026', 'venerdì', 'LudoCulture @ San Giovanni Valdarno'];
   const eventi = eventiDaFoglio([INTESTAZIONI, riga, riga], sedi);
-  assert.deepEqual(eventi.map((e) => e.id), ['2026-12-04-ludoculture', '2026-12-04-ludoculture-2']);
+  assert.deepEqual(eventi.map((e) => e.id), ['2026-12-04-ludo-culture', '2026-12-04-ludo-culture-2']);
 });
 
 test('il Foglio reale produce eventi ordinati e divisi tra prossimi e passati', () => {

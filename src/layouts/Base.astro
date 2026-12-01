@@ -62,7 +62,7 @@ const organizzazione = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={jsonSicuro(jsonLd ?? organizzazione)} />
   </head>
-  <body class:list={[{ 'con-barra': !senzaBarra }]}>
+  <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto" tabindex="-1">
@@ -76,11 +76,5 @@ const organizzazione = {
 <style>
   main:focus {
     outline: none;
-  }
-
-  @media (width < 48rem) {
-    .con-barra {
-      padding-block-end: 4.5rem;
-    }
   }
 </style>

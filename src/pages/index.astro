@@ -5,11 +5,12 @@ import CartaSerata from '../components/CartaSerata.astro';
 import EventoRiga from '../components/EventoRiga.astro';
 import Icona from '../components/Icona.astro';
 import { prossimo, prossimi } from '../lib/eventi';
-import { progetti } from '../data/progetti';
+import { attivi, passati } from '../data/progetti';
 import { associazione } from '../data/associazione';
 
 const inArrivo = prossimi.filter((e) => e.id !== prossimo?.id).slice(0, 4);
-const [principale, ...altri] = progetti;
+const [principale] = attivi;
+const altri = passati;
 const passi = [
   {
     titolo: 'Non serve saper giocare',
@@ -27,6 +28,7 @@ const passi = [
 ---
 
 <Base
+  senzaBarra
   titolo={associazione.nome}
   descrizione="Serate di giochi da tavolo, di ruolo e di carte in tutto il Valdarno Superiore, aperte a tutti. Il calendario, i progetti e come diventare soci di ValDungeon APS."
 >
@@ -101,7 +103,7 @@ const passi = [
 
   <section class="sezione" aria-labelledby="progetti-titolo">
     <div class="contenitore">
-      <h2 id="progetti-titolo" class="progetti__h">Cinque biblioteche, un podcast, una scuola di facilitatori</h2>
+      <h2 id="progetti-titolo" class="progetti__h">Dove portiamo il gioco</h2>
       <div class="progetti">
         <article class="progetto progetto--grande">
           <div class="foto-attesa progetto__foto">
@@ -109,7 +111,7 @@ const passi = [
             <span>{principale.fotoAttesa}</span>
           </div>
           <div class="progetto__testo">
-            <p class="progetto__anni">{principale.anni}</p>
+            <p class="progetto__anni">In corso, {principale.anni}</p>
             <h3><a href={`/progetti/${principale.slug}/`}>{principale.titolo}</a></h3>
             <p>{principale.perche}</p>
             <dl class="progetto__numeri">
@@ -127,7 +129,7 @@ const passi = [
         {
           altri.map((p) => (
             <article class="progetto">
-              <p class="progetto__anni">{p.anni}</p>
+              <p class="progetto__anni">{p.anni}, concluso</p>
               <h3>
                 <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
               </h3>

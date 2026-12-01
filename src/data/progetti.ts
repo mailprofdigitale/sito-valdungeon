@@ -29,10 +29,40 @@ export interface Progetto {
 
 export const progetti: Progetto[] = [
   {
+    slug: 'ludo-culture',
+    titolo: 'Ludo-Culture',
+    anni: '2025–2027, seconda edizione',
+    stato: 'in corso',
+    ambito: 'Cultura',
+    perche: 'Il gioco diventa cultura, la cultura diventa gioco.',
+    numeri: [
+      { valore: '12', etichetta: 'serate da aprile 2026 a maggio 2027' },
+      { valore: '1', etichetta: 'appuntamento al mese, il venerdì sera' },
+      { valore: '2', etichetta: 'edizioni, la prima nel 2025' },
+    ],
+    obiettivo:
+      'Fare della Sala della Musica di San Giovanni Valdarno un appuntamento fisso, dove il gioco da tavolo è un’espressione culturale e uno strumento di educazione e inclusione.',
+    racconto: [
+      'Ogni serata esplora un genere di gioco e i temi che porta con sé. Si comincia con un breve talk che presenta il tema, poi si passa ai tavoli: i volontari di ValDungeon guidano le partite, così le idee della serata si provano in prima persona.',
+      'Con il Patto per la Lettura del Comune di San Giovanni Valdarno proponiamo anche letture pubbliche di libri game, storie in cui chi ascolta sceglie come andrà a finire.',
+      'La seconda edizione nasce dalla partecipazione alla prima: dodici temi nuovi, uno al mese, per chi gioca da sempre e per chi si siede al tavolo per la prima volta.',
+    ],
+    resta: null,
+    rete: [
+      { ruolo: 'Ideato da', nomi: ['ValDungeon APS'] },
+      { ruolo: 'Organizzato con', nomi: ['Comune di San Giovanni Valdarno'] },
+    ],
+    luoghi: [
+      { nome: 'Sala della Musica “G. Fineschi”', comune: 'San Giovanni Valdarno' },
+      { nome: 'Palomar, Casa della Cultura (in alternativa)', comune: 'San Giovanni Valdarno' },
+    ],
+    fotoAttesa: 'La Sala della Musica con i tavoli pieni, durante il talk o le partite',
+  },
+  {
     slug: 'biblioteche-in-gioco',
     titolo: 'Biblioteche in Gioco',
     anni: '2025–2026',
-    stato: 'in corso',
+    stato: 'concluso',
     ambito: 'Biblioteche',
     perche: 'Le biblioteche diventano luoghi in cui si gioca.',
     numeri: [
@@ -86,8 +116,8 @@ export const progetti: Progetto[] = [
   {
     slug: 'dice-tales',
     titolo: 'Dice Tales',
-    anni: '2026, in corso',
-    stato: 'in corso',
+    anni: '2026',
+    stato: 'concluso',
     ambito: 'Media',
     perche: 'Il podcast che racconta i giochi a chi non li conosce ancora.',
     numeri: [],
@@ -150,3 +180,7 @@ export const ricorrenti: Ricorrente[] = [
       'I nostri volontari alla ludoteca centrale della fiera, organizzata da Progioco Firenze, per allestire tavoli e spiegare giochi a centinaia di visitatori.',
   },
 ];
+
+/** Il progetto attivo in evidenza e quelli già conclusi. */
+export const attivi = progetti.filter((p) => p.stato === 'in corso');
+export const passati = progetti.filter((p) => p.stato === 'concluso');
