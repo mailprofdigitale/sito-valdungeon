@@ -441,14 +441,19 @@ const passi = [
   }
 
   .progetto__numeri {
-    display: flex;
-    gap: var(--s-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: var(--s-3);
     margin: var(--s-2) 0 0;
   }
 
   .progetto__numeri div {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
+  }
+
+  .progetto__numeri dd {
+    order: -1;
   }
 
   .progetto__numeri dd {

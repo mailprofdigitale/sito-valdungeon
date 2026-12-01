@@ -189,15 +189,21 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
   }
 
   .numeri__lista {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: var(--s-4) var(--s-5);
     margin-block: 0;
   }
 
+  /* Numero sopra, etichetta sotto: tutti i numeri partono dalla stessa riga,
+     anche quando le etichette vanno a capo in modo diverso. */
   .numeri__lista div {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
+  }
+
+  .numeri__lista dd {
+    order: -1;
   }
 
   .numeri__lista dd {
