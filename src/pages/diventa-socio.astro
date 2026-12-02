@@ -59,7 +59,14 @@ import { associazione } from '../data/associazione';
       <h2 id="donazioni-titolo">Donazioni</h2>
       <div class="prosa">
         <p>Una donazione ci aiuta a comprare giochi nuovi e a portare le serate in altri comuni della vallata.</p>
-        <p>IBAN: <span class="da-completare">da inserire</span></p>
+        <p>
+          Tessera e contributi passano da Yapla:{' '}
+          <a href={associazione.tesseramentoUrl} target="_blank" rel="noopener">
+            vai alla pagina dell’associazione<span class="sr-only"> (nuova scheda, sito Yapla)</span>
+          </a>
+          . Per qualsiasi dubbio scrivici a{' '}
+          <a href={`mailto:${associazione.email}`}>{associazione.email}</a>.
+        </p>
       </div>
     </div>
   </section>
