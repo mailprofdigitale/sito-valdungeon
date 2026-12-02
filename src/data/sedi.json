@@ -1,5 +1,5 @@
 {
-  "_nota": "Bozza delle sedi ricavata dai nomi nel Foglio. Diventerà il foglio \"Sedi\" (nome, indirizzo, comune, link mappa). Gli indirizzi vuoti sono da completare.",
+  "_nota": "Luoghi degli eventi ricavati dai nomi nel Foglio (non sono sedi dell'associazione, che ha solo la sede legale di Cavriglia). L'indirizzo è facoltativo: se vuoto, la scheda mostra nome, comune e il link alla mappa.",
   "sedi": [
     {
       "chiave": "conkarma",

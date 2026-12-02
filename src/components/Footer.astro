@@ -30,10 +30,14 @@ const anno = new Date().getFullYear();
         <li><a href={`mailto:${associazione.email}`}>{associazione.email}</a></li>
         <li>PEC: {associazione.pec ?? <span class="da-completare">da completare</span>}</li>
         <li>
-          {social.facebook ? <a href={social.facebook}>Facebook</a> : <span>Facebook <span class="da-completare">link</span></span>}
+          <a href={social.facebook} target="_blank" rel="noopener">
+            Facebook<span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
         </li>
         <li>
-          {social.instagram ? <a href={social.instagram}>Instagram</a> : <span>Instagram <span class="da-completare">link</span></span>}
+          <a href={social.instagram} target="_blank" rel="noopener">
+            Instagram<span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
         </li>
         <li>
           <a href={podcast.url} target="_blank" rel="noopener">

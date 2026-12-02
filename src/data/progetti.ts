@@ -102,7 +102,7 @@ export const progetti: Progetto[] = [
     obiettivo:
       'Formare una nuova generazione di giovani facilitatori ed educatori ludici, capaci di usare il gioco come strumento di inclusione, animazione del territorio e prevenzione del disagio giovanile.',
     racconto: [
-      'Realizzato con Conkarma APS e in partnership con il Comune di San Giovanni Valdarno, nell’ambito delle politiche giovanili e di inclusione sociale della Regione Toscana.',
+      'Realizzato con Conkarma APS e in partnership con il Comune di San Giovanni Valdarno.',
       'Non bastava conoscere e spiegare i giochi: il percorso insegnava a condurre un tavolo, a includere chi arriva per la prima volta, ad animare uno spazio.',
     ],
     resta:

@@ -6,8 +6,8 @@ export const associazione = {
   denominazioneLegale: 'ValDungeon APS – ETS',
   motto: 'Appassionati Giochi da Tavolo Valdarno Superiore',
   sedeLegale: 'Piazza dell’Incontro 2, 52022 Cavriglia (AR)',
-  codiceFiscale: '90041700510' as string | null,
-  pec: null as string | null,
+  codiceFiscale: '90041700510',
+  pec: 'pec@pec.valdungeon.org',
   email: 'valdungeon@gmail.com',
   runts: {
     decreto: 'Decreto n. 26226 del 13/12/2023',
@@ -17,8 +17,8 @@ export const associazione = {
     'https://docs.google.com/document/d/e/2PACX-1vSzO4zfnF8NIDbSQ1qwsygtdbw_a6SKstQxG_BNE7RCB34LUFZVWHg17sMkT79oyLQdZXRoeSxMOV4I/pub',
   tesseramentoUrl: 'https://valdungeon.s2.yapla.com/it/area-membri/adhesion/',
   social: {
-    facebook: null as string | null,
-    instagram: null as string | null,
+    facebook: 'https://www.facebook.com/valdungeon',
+    instagram: 'https://www.instagram.com/valdungeon/',
   },
   podcast: {
     nome: 'Dice Tales, storie di giochi',

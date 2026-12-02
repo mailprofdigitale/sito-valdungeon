@@ -78,7 +78,7 @@ const jsonLd = {
             <dt><Icona nome="luogo" />Dove</dt>
             <dd>
               {evento.sede.nome && <span>{evento.sede.nome}</span>}
-              {evento.sede.indirizzo ? <span>{evento.sede.indirizzo}</span> : <span class="da-completare">indirizzo da aggiungere nel foglio Sedi</span>}
+              {evento.sede.indirizzo && <span>{evento.sede.indirizzo}</span>}
               {evento.sede.comune && <span>{evento.sede.comune}</span>}
               {
                 mappa && (
@@ -92,7 +92,7 @@ const jsonLd = {
           <div>
             <dt><Icona nome="dado" />Ingresso</dt>
             <dd>
-              Aperto anche a chi non è socio. <span class="da-completare">prenotazione e costo: colonna da aggiungere</span>
+              Gratuito, aperto anche a chi non è socio.
             </dd>
           </div>
         </dl>

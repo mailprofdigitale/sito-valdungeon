@@ -39,7 +39,13 @@ const testoEnti = encodeURIComponent(
             <tr>
               <th scope="row">Social</th>
               <td>
-                Facebook e Instagram come ValDungeon APS <span class="da-completare">link da inserire</span>
+                <a href={associazione.social.facebook} target="_blank" rel="noopener">
+                  Facebook<span class="sr-only"> (nuova scheda)</span>
+                </a>{' '}
+                e{' '}
+                <a href={associazione.social.instagram} target="_blank" rel="noopener">
+                  Instagram<span class="sr-only"> (nuova scheda)</span>
+                </a>
               </td>
             </tr>
             <tr>
@@ -64,7 +70,7 @@ const testoEnti = encodeURIComponent(
           diventa uno strumento educativo e di aggregazione.
         </p>
         <p>
-          Raccontaci che cosa avete in mente: il periodo, il pubblico, gli spazi. Guarda i <a href="/progetti/">progetti già fatti</a>
+          Raccontaci che cosa avete in mente: il periodo, il pubblico, gli spazi. Guarda i <a href="/progetti/">progetti già fatti</a>{' '}
           per farti un’idea.
         </p>
         <a class="bottone" href={`mailto:${associazione.email}?subject=${oggettoEnti}&body=${testoEnti}`}>

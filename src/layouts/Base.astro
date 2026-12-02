@@ -34,7 +34,8 @@ const organizzazione = {
   logo: new URL('/img/valdungeon-tondo.png', SITO_URL).href,
   email: associazione.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Cavriglia', addressRegion: 'AR', addressCountry: 'IT' },
-  memberOf: { '@type': 'Organization', name: 'Federludo' },
+  memberOf: { '@type': 'Organization', name: 'FederLudo', url: 'https://federludo.it/' },
+  sameAs: [associazione.social.facebook, associazione.social.instagram].filter(Boolean),
 };
 ---
 
