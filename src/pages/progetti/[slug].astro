@@ -86,6 +86,7 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
               </>
             )
           }
+          {p.finanziamento && <p class="racconto__finanziamento">{p.finanziamento}</p>}
         </div>
       </div>
     </section>
@@ -182,6 +183,14 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
   .copertina :global(.copertina__mascotte) {
     justify-self: center;
     inline-size: 16rem;
+  }
+
+  .racconto__finanziamento {
+    margin-block-start: var(--s-4);
+    padding-block-start: var(--s-2);
+    border-block-start: 1px solid var(--color-linea);
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
   }
 
   .numeri {

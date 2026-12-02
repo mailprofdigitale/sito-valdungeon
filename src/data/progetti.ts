@@ -20,6 +20,8 @@ export interface Progetto {
   rete: { ruolo: string; nomi: string[] }[];
   luoghi?: { nome: string; comune: string }[];
   linkEsterno?: { testo: string; url: string };
+  /** Dicitura obbligatoria del finanziatore, riportata così com'è. */
+  finanziamento?: string;
   /** Illustrazione al posto della foto, finché non arrivano le foto vere. */
   immagine?: ImageMetadata;
   altImmagine?: string;
@@ -111,6 +113,8 @@ export const progetti: Progetto[] = [
       { ruolo: 'Promotori', nomi: ['ValDungeon APS', 'Conkarma APS'] },
       { ruolo: 'In partnership con', nomi: ['Comune di San Giovanni Valdarno'] },
     ],
+    finanziamento:
+      'Iniziativa realizzata grazie al bando “Siete Presente. Con i giovani per ripartire - 2024”, a valere sul progetto “Giovanisì.it” promosso dal Cesvot e finanziato da Regione Toscana - Giovanisì, in accordo con la Presidenza del Consiglio dei Ministri Dipartimento per le Politiche Giovanili e il Servizio Civile Universale, con il contributo della Fondazione CR Firenze.',
     fotoAttesa: 'I giovani facilitatori che spiegano un gioco a un tavolo',
   },
   {
