@@ -215,3 +215,19 @@ export function intervallo(evento) {
   const dataFine = orario.fine <= orario.inizio ? giornoDopo(data) : data;
   return { tuttoIlGiorno: false, inizio: `${data}T${orario.inizio}`, fine: `${dataFine}T${orario.fine}` };
 }
+
+/** Scarto dell'ora di Roma da UTC in quel giorno, come "+01:00" o "+02:00" (ora legale). */
+export function scartoRoma(dataISO) {
+  const parti = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', timeZoneName: 'longOffset' })
+    .formatToParts(new Date(`${dataISO}T12:00:00Z`));
+  const nome = parti.find((p) => p.type === 'timeZoneName')?.value ?? 'GMT+01:00';
+  return nome === 'GMT' ? '+00:00' : nome.replace('GMT', '');
+}
+
+/** Inizio e fine con fuso orario per schema.org (es. "2026-12-04T21:00:00+01:00"); solo data se dura tutto il giorno. */
+export function intervalloSchema(evento) {
+  const t = intervallo(evento);
+  if (t.tuttoIlGiorno) return { inizio: t.inizio, fine: t.inizio };
+  const conFuso = (dataOra) => `${dataOra}:00${scartoRoma(dataOra.slice(0, 10))}`;
+  return { inizio: conFuso(t.inizio), fine: conFuso(t.fine) };
+}

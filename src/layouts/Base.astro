@@ -7,7 +7,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BarraProssima from '../components/BarraProssima.astro';
-import { associazione, SITO_URL } from '../data/associazione';
+import { associazione, SITO_URL, ID_ORGANIZZAZIONE } from '../data/associazione';
+import { riassunto } from '../../scripts/lib/seo.mjs';
 
 interface Props {
   titolo: string;
@@ -23,20 +24,43 @@ const { titolo, descrizione, jsonLd, senzaBarra = false, noindex = false } = Ast
 // JSON dentro <script>: "<" diventa \u003c, così un testo del Foglio non può chiudere il tag.
 const jsonSicuro = (dati: unknown) => JSON.stringify(dati).replace(/</g, '\\u003c');
 const titoloCompleto = titolo === associazione.nome ? titolo : `${titolo} | ${associazione.nome}`;
+// Google mostra circa 155 caratteri: le description più lunghe si tagliano a fine parola.
+const descrizioneBreve = riassunto(descrizione);
 const canonico = new URL(Astro.url.pathname, SITO_URL).href;
 const immagineSocial = new URL('img/condivisione.jpg', SITO_URL).href;
 
 const organizzazione = {
-  '@context': 'https://schema.org',
   '@type': 'NGO',
+  '@id': ID_ORGANIZZAZIONE,
   name: associazione.nome,
+  legalName: associazione.denominazioneLegale,
   alternateName: 'ValDungeon',
+  description: `Associazione di promozione sociale: ${associazione.motto.toLowerCase()}.`,
   url: SITO_URL,
   logo: new URL('img/valdungeon-tondo.png', SITO_URL).href,
+  image: immagineSocial,
   email: associazione.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Cavriglia', addressRegion: 'AR', addressCountry: 'IT' },
+  taxID: associazione.codiceFiscale,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: associazione.sedeLegaleParti.via,
+    postalCode: associazione.sedeLegaleParti.cap,
+    addressLocality: associazione.sedeLegaleParti.comune,
+    addressRegion: associazione.sedeLegaleParti.provincia,
+    addressCountry: 'IT',
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Valdarno Superiore' },
+    ...associazione.comuni.map((comune) => ({ '@type': 'City', name: comune })),
+  ],
+  knowsAbout: ['Giochi da tavolo', 'Giochi di ruolo', 'Giochi di carte'],
   memberOf: { '@type': 'Organization', name: 'FederLudo', url: 'https://federludo.it/' },
   sameAs: [associazione.social.facebook, associazione.social.instagram].filter(Boolean),
+};
+// L'associazione è in ogni pagina; i dati della pagina (es. la serata) si aggiungono accanto.
+const datiStrutturati = {
+  '@context': 'https://schema.org',
+  '@graph': [organizzazione, ...(jsonLd ? [jsonLd] : [])],
 };
 ---
 
@@ -46,9 +70,8 @@ const organizzazione = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titoloCompleto}</title>
-    <meta name="description" content={descrizione} />
-    <link rel="canonical" href={canonico} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={descrizioneBreve} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonico} />}
     <meta name="theme-color" content="#22324d" />
     <link rel="icon" href={percorso('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={percorso('/apple-touch-icon.png')} />
@@ -58,11 +81,14 @@ const organizzazione = {
     <meta property="og:locale" content="it_IT" />
     <meta property="og:site_name" content={associazione.nome} />
     <meta property="og:title" content={titoloCompleto} />
-    <meta property="og:description" content={descrizione} />
+    <meta property="og:description" content={descrizioneBreve} />
     <meta property="og:url" content={canonico} />
     <meta property="og:image" content={immagineSocial} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Il logo di ValDungeon, un cinghiale in una cornice di pietra, accanto alla mascotte che dà il benvenuto" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={jsonSicuro(jsonLd ?? organizzazione)} />
+    <script type="application/ld+json" set:html={jsonSicuro(datiStrutturati)} />
   </head>
   <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>

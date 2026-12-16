@@ -6,6 +6,8 @@ export const associazione = {
   denominazioneLegale: 'ValDungeon APS – ETS',
   motto: 'Appassionati Giochi da Tavolo Valdarno Superiore',
   sedeLegale: 'Piazza dell’Incontro 2, 52022 Cavriglia (AR)',
+  /** La stessa sede legale, divisa nei campi che servono ai dati strutturati. */
+  sedeLegaleParti: { via: 'Piazza dell’Incontro 2', cap: '52022', comune: 'Cavriglia', provincia: 'AR' },
   codiceFiscale: '90041700510',
   pec: 'pec@pec.valdungeon.org',
   email: 'valdungeon@gmail.com',
@@ -54,3 +56,6 @@ export const associazione = {
 
 /** Indirizzo completo della home, con la barra finale (es. https://mailprofdigitale.github.io/sito-valdungeon/). Viene da astro.config.mjs. */
 export const SITO_URL = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/?$/, '/');
+
+/** Identificativo dell'associazione nei dati strutturati, per collegarla agli eventi. */
+export const ID_ORGANIZZAZIONE = `${SITO_URL}#associazione`;

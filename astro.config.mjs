@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { oggiARoma } from './scripts/lib/calendario.mjs';
+import { paginaDaIndicizzare } from './scripts/lib/seo.mjs';
 
 // Indirizzo del sito, in due pezzi:
 // - SITO_ORIGINE: il dominio (https://...), senza barra finale;
@@ -17,6 +19,7 @@ export default defineConfig({
   site: SITO_ORIGINE,
   base: SITO_BASE,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // La sitemap lascia fuori le serate passate (hanno noindex).
+  integrations: [sitemap({ filter: (pagina) => paginaDaIndicizzare(pagina, oggiARoma()) })],
   build: { format: 'directory' },
 });
