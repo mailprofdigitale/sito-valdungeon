@@ -1,0 +1,49 @@
+---
+// Il cinghiale di ValDungeon in una delle sue pose, in AVIF/WebP ridimensionati.
+import { Picture } from 'astro:assets';
+import benvenuto from '../assets/mascotte/benvenuto.png';
+import dadi from '../assets/mascotte/dadi.png';
+import laptopDubbio from '../assets/mascotte/laptop-dubbio.png';
+import ludoteca from '../assets/mascotte/ludoteca.png';
+import pilaGiochi from '../assets/mascotte/pila-giochi.png';
+import regalo from '../assets/mascotte/regalo.png';
+import stupito from '../assets/mascotte/stupito.png';
+import telefono from '../assets/mascotte/telefono.png';
+
+const pose = {
+  benvenuto: { src: benvenuto, alt: 'Il cinghiale di ValDungeon apre il braccio per dare il benvenuto' },
+  dadi: { src: dadi, alt: 'Il cinghiale di ValDungeon lancia due dadi, con meeple e miniature ai suoi piedi' },
+  'laptop-dubbio': { src: laptopDubbio, alt: 'Il cinghiale di ValDungeon guarda un portatile con un punto di domanda' },
+  ludoteca: { src: ludoteca, alt: 'Il cinghiale di ValDungeon apre un armadio pieno di giochi da tavolo' },
+  'pila-giochi': { src: pilaGiochi, alt: 'Il cinghiale di ValDungeon porta una pila altissima di scatole di giochi' },
+  regalo: { src: regalo, alt: 'Il cinghiale di ValDungeon porge un pacco regalo' },
+  stupito: { src: stupito, alt: 'Il cinghiale di ValDungeon con le mani sulle guance, stupito' },
+  telefono: { src: telefono, alt: 'Il cinghiale di ValDungeon sorride guardando il telefono' },
+} as const;
+
+interface Props {
+  posa: keyof typeof pose;
+  /** Larghezza mostrata più grande, in px CSS. */
+  larghezza: number;
+  sizes?: string;
+  priorita?: boolean;
+  decorativa?: boolean;
+  class?: string;
+}
+
+const { posa, larghezza, sizes, priorita = false, decorativa = false, class: classe } = Astro.props;
+const { src, alt } = pose[posa];
+const larghezze = [Math.round(larghezza / 2), larghezza, larghezza * 2].filter((w) => w <= src.width);
+---
+
+<Picture
+  src={src}
+  alt={decorativa ? '' : alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={larghezze.length ? larghezze : [src.width]}
+  sizes={sizes ?? `${larghezza}px`}
+  class={classe}
+  loading={priorita ? 'eager' : 'lazy'}
+  fetchpriority={priorita ? 'high' : undefined}
+/>

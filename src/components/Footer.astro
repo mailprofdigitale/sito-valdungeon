@@ -1,0 +1,130 @@
+---
+import { percorso } from '../lib/percorso';
+import { associazione } from '../data/associazione';
+import Icona from './Icona.astro';
+
+const { social, podcast } = associazione;
+const anno = new Date().getFullYear();
+---
+
+<footer class="piede trama">
+  <div class="contenitore piede__griglia">
+    <div class="piede__ente">
+      <img src={percorso('/img/valdungeon-scritta-chiara.svg')} alt="ValDungeon" width="1374" height="302" class="piede__scritta" loading="lazy" />
+      <p class="piede__nome">{associazione.denominazioneLegale}</p>
+      <p>Sede legale: {associazione.sedeLegale}</p>
+      <p>
+        Codice fiscale: {associazione.codiceFiscale ?? <span class="da-completare">da completare</span>}
+      </p>
+      <p>Iscritta al RUNTS, {associazione.runts.decreto}</p>
+      <p>
+        Affiliata a{' '}
+        <a href="https://federludo.it/" target="_blank" rel="noopener">
+          FederLudo<span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="piede__titolo">Scrivici</h2>
+      <ul class="lista-pulita piede__lista">
+        <li><a href={`mailto:${associazione.email}`}>{associazione.email}</a></li>
+        <li>PEC: {associazione.pec ?? <span class="da-completare">da completare</span>}</li>
+        <li>
+          <a href={social.facebook} target="_blank" rel="noopener">
+            Facebook<span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
+        </li>
+        <li>
+          <a href={social.instagram} target="_blank" rel="noopener">
+            Instagram<span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
+        </li>
+        <li>
+          <a href={podcast.url} target="_blank" rel="noopener">
+            Podcast Dice Tales<span class="sr-only"> (si apre in una nuova scheda)</span>
+            <Icona nome="esterno" class="piede__icona" />
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="piede__titolo">L’associazione</h2>
+      <ul class="lista-pulita piede__lista">
+        <li><a href={percorso('/trasparenza/')}>Trasparenza</a></li>
+        <li><a href={percorso('/privacy/')}>Privacy</a></li>
+        <li><a href={percorso('/cookie/')}>Cookie</a></li>
+        <li><a href={percorso('/accessibilita/')}>Accessibilità</a></li>
+        <li><a href={percorso('/diventa-socio/')}>Diventa socio</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="contenitore piede__fondo">© {anno} {associazione.denominazioneLegale}. Il cinghiale è la nostra mascotte.</p>
+</footer>
+
+<style>
+  .piede {
+    background: var(--color-notte);
+    color: var(--color-su-scuro-morbido);
+    padding-block: var(--s-5) var(--s-3);
+    font-size: var(--fs-piccolo);
+  }
+
+  .piede a {
+    color: var(--color-su-scuro);
+  }
+
+  .piede__griglia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--s-4);
+  }
+
+  .piede__scritta {
+    inline-size: 12rem;
+    margin-block-end: var(--s-2);
+  }
+
+  .piede__nome {
+    color: var(--color-su-scuro);
+    font-weight: 700;
+  }
+
+  .piede p + p {
+    margin-block-start: 0.25rem;
+  }
+
+  .piede__titolo {
+    margin-block-end: var(--s-1);
+    color: var(--color-su-scuro);
+    font-size: 1.35rem;
+  }
+
+  .piede__lista li + li {
+    margin-block-start: 0.35rem;
+  }
+
+  .piede__lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.2rem;
+  }
+
+  .piede :global(.piede__icona) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .piede__fondo {
+    margin-block-start: var(--s-4);
+    padding-block-start: var(--s-3);
+    border-block-start: 1px solid var(--color-linea-notte);
+  }
+
+  .piede .da-completare {
+    background: var(--color-scuro);
+    color: var(--color-arancio-chiaro);
+  }
+</style>

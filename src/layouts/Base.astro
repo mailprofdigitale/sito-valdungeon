@@ -1,0 +1,82 @@
+---
+import { percorso } from '../lib/percorso';
+import '@fontsource/grenze/600.css';
+import '@fontsource/grenze/700.css';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BarraProssima from '../components/BarraProssima.astro';
+import { associazione, SITO_URL } from '../data/associazione';
+
+interface Props {
+  titolo: string;
+  descrizione: string;
+  /** Dati strutturati schema.org aggiuntivi per questa pagina. */
+  jsonLd?: Record<string, unknown>;
+  /** Nasconde la barra "Prossima serata" su telefono (es. nella scheda della serata stessa). */
+  senzaBarra?: boolean;
+  noindex?: boolean;
+}
+
+const { titolo, descrizione, jsonLd, senzaBarra = false, noindex = false } = Astro.props;
+// JSON dentro <script>: "<" diventa \u003c, così un testo del Foglio non può chiudere il tag.
+const jsonSicuro = (dati: unknown) => JSON.stringify(dati).replace(/</g, '\\u003c');
+const titoloCompleto = titolo === associazione.nome ? titolo : `${titolo} | ${associazione.nome}`;
+const canonico = new URL(Astro.url.pathname, SITO_URL).href;
+const immagineSocial = new URL('img/condivisione.jpg', SITO_URL).href;
+
+const organizzazione = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: associazione.nome,
+  alternateName: 'ValDungeon',
+  url: SITO_URL,
+  logo: new URL('img/valdungeon-tondo.png', SITO_URL).href,
+  email: associazione.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Cavriglia', addressRegion: 'AR', addressCountry: 'IT' },
+  memberOf: { '@type': 'Organization', name: 'FederLudo', url: 'https://federludo.it/' },
+  sameAs: [associazione.social.facebook, associazione.social.instagram].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloCompleto}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="canonical" href={canonico} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#22324d" />
+    <link rel="icon" href={percorso('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={percorso('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={percorso('/sitemap-index.xml')} />
+    <link rel="alternate" type="text/calendar" title="Calendario ValDungeon" href={percorso('/calendario.ics')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={associazione.nome} />
+    <meta property="og:title" content={titoloCompleto} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={immagineSocial} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonSicuro(jsonLd ?? organizzazione)} />
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <Header />
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {!senzaBarra && <BarraProssima />}
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import FederLudo from '../components/FederLudo.astro';
+import { associazione } from '../data/associazione';
+
+const ragioni = [
+  { titolo: 'Allena la mente', testo: 'Pensiero critico, pianificazione, problem solving, gestione delle risorse.' },
+  { titolo: 'Insegna a stare insieme', testo: 'Collaborare, negoziare, saper perdere, parlarsi faccia a faccia.' },
+  {
+    titolo: 'Mette tutti alla pari',
+    testo: 'Un adolescente, un genitore e un pensionato giocano con le stesse regole.',
+  },
+  { titolo: 'Stacca la spina', testo: 'Per una sera lo smartphone resta in tasca e la socialità torna reale.' },
+];
+---
+
+<Base
+  titolo="Chi siamo"
+  descrizione="ValDungeon APS è l'associazione di giochi da tavolo, di ruolo e di carte del Valdarno Superiore, iscritta al RUNTS e affiliata a Federludo."
+>
+  <Intestazione titolo="Amici che giocano, e invitano a giocare" posa="dadi">
+    Un’associazione di promozione sociale nata da un gruppo di giocatori del Valdarno Superiore, tra le province di Arezzo e Firenze.
+  </Intestazione>
+
+  <section class="sezione" aria-labelledby="missione-titolo">
+    <div class="contenitore missione">
+      <h2 id="missione-titolo">Diffondere il gioco intelligente</h2>
+      <div class="prosa">
+        <p>
+          Negli ultimi trent’anni il gioco analogico ha vissuto una rivoluzione: decine di migliaia di giochi da tavolo moderni,
+          giochi di ruolo e giochi di carte pensati per ragazzi e adulti. ValDungeon mette a disposizione della comunità una
+          ludoteca condivisa, spazi e tavoli per incontrarsi, e volontari che spiegano le regole al posto tuo.
+        </p>
+        <p>
+          Per noi il gioco non è una perdita di tempo né un’attività per bambini: è uno strumento culturale, educativo e sociale.
+        </p>
+        <figure class="missione__citazione">
+          <blockquote><p>{associazione.citazione}</p></blockquote>
+          <figcaption>{associazione.presidente}, Presidente</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--pietra" aria-labelledby="perche-titolo">
+    <div class="contenitore">
+      <h2 id="perche-titolo">Perché un tavolo, e non uno schermo</h2>
+      <dl class="ragioni">
+        {
+          ragioni.map((r) => (
+            <div class="ragione">
+              <dt>{r.titolo}</dt>
+              <dd>{r.testo}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="direttivo-titolo">
+    <div class="contenitore">
+      <h2 id="direttivo-titolo">Il Consiglio Direttivo</h2>
+      <p class="direttivo__intro">Tutti volontari, eletti dai soci. Le cariche sono gratuite.</p>
+      <ul class="lista-pulita direttivo">
+        {
+          associazione.direttivo.map((m) => (
+            <li class="persona">
+              <div class="foto-attesa persona__foto" aria-hidden="true">
+                <span>Foto</span>
+              </div>
+              <p class="persona__nome">{m.nome}</p>
+              <p class="persona__ruolo">{m.ruolo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione sezione--scura" aria-labelledby="rete-titolo">
+    <div class="contenitore rete">
+      <div>
+        <h2 id="rete-titolo">La nostra rete</h2>
+        <p class="rete__intro">
+          Siamo associati a FederLudo, la Federazione Italiana delle Associazioni Ludiche, e lavoriamo con i Comuni del Valdarno,
+          le biblioteche civiche, i musei e le associazioni culturali e giovanili del territorio.
+        </p>
+        <FederLudo class="rete__federludo" />
+      </div>
+      <ul class="lista-pulita rete__lista">
+        {
+          associazione.partner.map((p) => (
+            <li>
+              <strong>{p.nome}</strong>
+              <span>{p.nota}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="rete__comuni">
+        <h3>Dove ci trovi</h3>
+        <p>{associazione.comuni.join(', ')}, e nelle grandi fiere della Toscana.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .missione {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-4);
+  }
+
+  .missione__citazione {
+    margin: var(--s-4) 0 0;
+    padding: var(--s-3);
+    border-radius: var(--raggio);
+    background: var(--color-pietra);
+  }
+
+  .missione__citazione blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .missione__citazione figcaption {
+    margin-block-start: var(--s-2);
+    color: var(--color-testo-morbido);
+  }
+
+  .ragioni {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--s-4);
+    margin: var(--s-4) 0 0;
+  }
+
+  .ragione {
+    padding-block-start: var(--s-2);
+    border-block-start: 2px solid var(--color-scuro);
+  }
+
+  .ragione dt {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .ragione dd {
+    margin: var(--s-1) 0 0;
+  }
+
+  .direttivo__intro {
+    margin-block: var(--s-2) var(--s-4);
+    color: var(--color-testo-morbido);
+  }
+
+  .direttivo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: var(--s-4) var(--s-3);
+  }
+
+  .persona__foto {
+    aspect-ratio: 1;
+    min-block-size: 0;
+    margin-block-end: var(--s-2);
+    border-radius: 50%;
+  }
+
+  .persona__nome {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .persona__ruolo {
+    color: var(--color-testo-morbido);
+  }
+
+  .rete {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-4) var(--s-5);
+  }
+
+  .rete :global(.rete__federludo) {
+    margin-block-start: var(--s-3);
+  }
+
+  .rete__intro {
+    margin-block-start: var(--s-3);
+    color: var(--color-su-scuro-morbido);
+  }
+
+  .rete__lista li {
+    display: grid;
+    padding-block: var(--s-2);
+    border-block-end: 1px solid var(--color-linea-notte);
+  }
+
+  .rete__lista li span {
+    color: var(--color-su-scuro-morbido);
+  }
+
+  .rete__comuni {
+    grid-column: 1 / -1;
+  }
+
+  .rete__comuni p {
+    margin-block-start: var(--s-1);
+    font-size: 1.2rem;
+  }
+
+  @media (width < 52rem) {
+    .missione,
+    .rete {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

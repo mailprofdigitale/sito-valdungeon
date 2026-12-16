@@ -1,0 +1,63 @@
+# Pubblica il sito su GitHub Pages.
+# Parte da solo a ogni modifica su main, ogni mattina (per prendere le nuove date dal Foglio)
+# e a mano dalla scheda Actions › "Pubblica il sito" › Run workflow.
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 5 * * *' # ogni giorno verso le 6-7 ora italiana
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una pubblicazione alla volta; quella in corso non viene interrotta.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      # Chiede a GitHub l'indirizzo del sito: oggi https://mailprofdigitale.github.io + /sito-valdungeon,
+      # con un dominio proprio https://dominio + nessuna cartella. Astro li legge da SITO_ORIGINE e SITO_BASE.
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          SITO_ORIGINE: ${{ steps.pages.outputs.origin }}
+          SITO_BASE: ${{ steps.pages.outputs.base_path || '/' }}
+          # Link CSV del Google Foglio del calendario (Settings › Secrets and variables › Actions › Variables).
+          # Se manca, il sito usa la copia in src/data/calendario-foglio.json.
+          CALENDARIO_CSV_URL: ${{ vars.CALENDARIO_CSV_URL }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

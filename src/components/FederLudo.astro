@@ -1,0 +1,41 @@
+---
+// Logo FederLudo (su fondo bianco, leggibile anche sulle sezioni scure) con link al sito della federazione.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/federludo.png';
+
+interface Props {
+  larghezza?: number;
+  class?: string;
+}
+const { larghezza = 180, class: classe } = Astro.props;
+---
+
+<a class:list={['federludo', classe]} href="https://federludo.it/" target="_blank" rel="noopener">
+  <Image src={logo} alt="FederLudo, Federazione Italiana di Associazioni Ludiche" width={larghezza} densities={[1, 2]} loading="lazy" />
+  <span class="sr-only"> (si apre in una nuova scheda)</span>
+</a>
+
+<style>
+  .federludo {
+    display: inline-block;
+    overflow: hidden;
+    border-radius: var(--raggio-piccolo);
+    box-shadow: var(--ombra);
+    transition: transform var(--durata) var(--curva);
+  }
+
+  .federludo:hover {
+    transform: translateY(-2px);
+  }
+
+  .federludo img {
+    display: block;
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .federludo:hover {
+      transform: none;
+    }
+  }
+</style>

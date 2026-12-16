@@ -1,0 +1,162 @@
+{
+  "_nota": "Luoghi degli eventi ricavati dai nomi nel Foglio (non sono sedi dell'associazione, che ha solo la sede legale di Cavriglia). L'indirizzo è facoltativo: se vuoto, la scheda mostra nome, comune e il link alla mappa.",
+  "sedi": [
+    {
+      "chiave": "conkarma",
+      "nome": "Conkarma APS",
+      "comune": "Montevarchi",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "ludoculture",
+      "nome": "Sala della Musica “G. Fineschi”",
+      "comune": "San Giovanni Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "mattatoio",
+      "nome": "Il Mattatoio",
+      "comune": "Figline e Incisa Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "sala soci coop",
+      "nome": "Sala Soci Coop",
+      "comune": "San Giovanni Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "gamin' palomar",
+      "nome": "Palomar, Casa della Cultura",
+      "comune": "San Giovanni Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "late night",
+      "nome": "Late Night",
+      "comune": "San Giovanni Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "fornaci ludiche",
+      "nome": "Biblioteca Le Fornaci",
+      "comune": "Terranuova Bracciolini",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "varchi comics",
+      "nome": "Varchi Comics",
+      "comune": "Montevarchi",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "paleofest",
+      "nome": "Museo Paleontologico",
+      "comune": "Montevarchi",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "minigolf",
+      "nome": "Minigolf San Cipriano",
+      "comune": "Cavriglia",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "giochi sotto le stelle",
+      "nome": "Minigolf San Cipriano",
+      "comune": "Cavriglia",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "torneo minigolf",
+      "nome": "Minigolf San Cipriano",
+      "comune": "Cavriglia",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "think festival",
+      "nome": "Think Festival",
+      "comune": "Figline e Incisa Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "festival think",
+      "nome": "Think Festival",
+      "comune": "Figline e Incisa Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "festa delle fragole",
+      "nome": "Festa delle Fragole, Matassino",
+      "comune": "Figline e Incisa Valdarno",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "perdono",
+      "nome": "Fiera del Perdono",
+      "comune": "Terranuova Bracciolini",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "lucca comics",
+      "nome": "Lucca Comics & Games",
+      "comune": "Lucca",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "libera ludum",
+      "nome": "Biblioteca di Sesto Fiorentino",
+      "comune": "Sesto Fiorentino",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "cavriglia",
+      "nome": "Cavriglia",
+      "comune": "Cavriglia",
+      "indirizzo": ""
+    },
+    {
+      "chiave": "compleanno valdungeon",
+      "nome": "",
+      "comune": "Valdarno",
+      "indirizzo": ""
+    }
+  ],
+  "comuni": {
+    "san giovanni": "San Giovanni Valdarno",
+    "san giovanni valdarno": "San Giovanni Valdarno",
+    "figline incisa": "Figline e Incisa Valdarno",
+    "figline valdarno": "Figline e Incisa Valdarno",
+    "figline": "Figline e Incisa Valdarno",
+    "matassino": "Figline e Incisa Valdarno",
+    "terranuova": "Terranuova Bracciolini",
+    "terranuova bracciolini": "Terranuova Bracciolini",
+    "pian di scò": "Castelfranco Piandiscò",
+    "montevarchi": "Montevarchi",
+    "museo paleontologico montevarchi": "Montevarchi",
+    "biblioteca sesto fiorentino": "Sesto Fiorentino",
+    "minigolf san cipriano": "Cavriglia"
+  },
+  "biblioteche": {
+    "san giovanni valdarno": {
+      "nome": "Palomar, Casa della Cultura",
+      "comune": "San Giovanni Valdarno"
+    },
+    "pian di scò": {
+      "nome": "Biblioteca comunale Ilaria Alpi",
+      "comune": "Castelfranco Piandiscò"
+    },
+    "montevarchi": {
+      "nome": "Ginestra, Fabbrica della Conoscenza",
+      "comune": "Montevarchi"
+    },
+    "terranuova bracciolini": {
+      "nome": "Biblioteca comunale Le Fornaci",
+      "comune": "Terranuova Bracciolini"
+    },
+    "figline valdarno": {
+      "nome": "Biblioteca comunale Marsilio Ficino",
+      "comune": "Figline e Incisa Valdarno"
+    }
+  }
+}

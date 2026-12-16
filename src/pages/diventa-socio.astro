@@ -1,0 +1,130 @@
+---
+import { percorso } from '../lib/percorso';
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import Icona from '../components/Icona.astro';
+import { associazione } from '../data/associazione';
+---
+
+<Base
+  titolo="Diventa socio"
+  descrizione="Come diventare soci di ValDungeon APS: perché associarsi, la quota, il modulo di adesione online, il volontariato come dimostratori e le donazioni."
+>
+  <Intestazione titolo="Tieni aperto il tavolo" posa="regalo">
+    Giocare con noi non richiede la tessera. Associarsi vuol dire sostenere l’associazione e partecipare a tutte le sue attività.
+  </Intestazione>
+
+  <section class="sezione" aria-labelledby="perche-titolo">
+    <div class="contenitore socio">
+      <div>
+        <h2 id="perche-titolo">Perché associarsi</h2>
+        <ul class="socio__lista">
+          <li>Partecipi alle attività riservate ai soci, oltre agli eventi pubblici.</li>
+          <li>Sostieni la ludoteca e le serate aperte a tutti.</li>
+          <li>Voti in assemblea e puoi candidarti al Consiglio Direttivo.</li>
+        </ul>
+      </div>
+      <aside class="iscrizione" aria-labelledby="iscrizione-titolo">
+        <h2 id="iscrizione-titolo">Iscriviti online</h2>
+        <p class="iscrizione__quota">Quota annuale: <strong>10 €</strong></p>
+        <p>Il modulo è su Yapla, la piattaforma che usiamo per il tesseramento, e si apre in una nuova scheda.</p>
+        <a class="bottone" href={associazione.tesseramentoUrl} target="_blank" rel="noopener">
+          Compila il modulo di adesione<span class="sr-only"> (nuova scheda, sito Yapla)</span>
+          <Icona nome="esterno" />
+        </a>
+        <p class="iscrizione__nota">
+          Yapla tratta i dati del modulo secondo la sua informativa. Le nostre regole sono nella pagina{' '}
+          <a href={percorso('/privacy/')}>Privacy</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="volontari" class="sezione sezione--pietra" aria-labelledby="volontari-titolo">
+    <div class="contenitore due">
+      <h2 id="volontari-titolo">Diventa dimostratore</h2>
+      <div class="prosa">
+        <p>
+          I dimostratori sono il cuore delle serate: imparano i regolamenti, preparano i tavoli e spiegano i giochi in pochi minuti.
+          Se ti piace far giocare gli altri, scrivici e ti affianchiamo a chi lo fa da anni.
+        </p>
+        <p>
+          <a href={`mailto:${associazione.email}?subject=Vorrei%20fare%20il%20dimostratore`}>Scrivi a {associazione.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="donazioni-titolo">
+    <div class="contenitore due">
+      <h2 id="donazioni-titolo">Donazioni</h2>
+      <div class="prosa">
+        <p>Una donazione ci aiuta a comprare giochi nuovi e a portare le serate in altri comuni della vallata.</p>
+        <p>
+          Tessera e contributi passano da Yapla:{' '}
+          <a href={associazione.tesseramentoUrl} target="_blank" rel="noopener">
+            vai alla pagina dell’associazione<span class="sr-only"> (nuova scheda, sito Yapla)</span>
+          </a>
+          . Per qualsiasi dubbio scrivici a{' '}
+          <a href={`mailto:${associazione.email}`}>{associazione.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .socio {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--s-5);
+  }
+
+  .socio__lista {
+    margin-block-start: var(--s-3);
+    padding-inline-start: 1.2rem;
+    font-size: 1.2rem;
+  }
+
+  .socio__lista li + li {
+    margin-block-start: var(--s-2);
+  }
+
+  .socio__lista li::marker {
+    color: var(--color-arancio-testo);
+  }
+
+  .iscrizione {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-2);
+    padding: var(--s-4);
+    border-radius: var(--raggio);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-linea);
+    box-shadow: var(--ombra);
+  }
+
+  .iscrizione h2 {
+    font-size: 2.2rem;
+  }
+
+  .iscrizione__nota {
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+  }
+
+  .due {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-4);
+  }
+
+  @media (width < 52rem) {
+    .socio,
+    .due {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

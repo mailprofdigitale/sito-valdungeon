@@ -1,0 +1,66 @@
+/* Hallmark · custom · idea: "il cinghiale ti presenta la prossima serata: un posto al tavolo c'è sempre" · vibe: "taverna calda, pietra, dadi, porte aperte" · paper: light stone-lilac (from the logo's stones) · ink: blu notte #22324d (scelto al posto della prugna) · accent: arancio #d57648 (brand) · faces: Grenze (display, echoes the blackletter-ish wordmark) + Atkinson Hyperlegible Next (body, inclusion) · hero: night-blue band with a light board-game pattern, mascot presenting the next-event card · posture: light/roman-serif/warm */
+/* critique: brand colours and lettering are given, so the page inherits them; the risk is a generic "community" template, answered by real calendar data in the hero and the mascot as the guide on every page */
+/* waive: none */
+
+:root {
+  /* Colori: blu notte (sezioni scure) e arancio del marchio */
+  --color-scuro: #22324d;
+  --color-scuro-2: #1a273d;
+  --color-notte: #121b2b;
+  --color-arancio: #d57648;
+  --color-arancio-chiaro: #f0a77f;
+  --color-arancio-testo: #9c4a24;
+
+  /* Superfici e testo */
+  --color-fondo: #f2f0ec;
+  --color-superficie: #faf9f6;
+  --color-pietra: #e3e1dc;
+  --color-linea: #d0cdc6;
+  --color-testo: #161d29;
+  --color-testo-morbido: #5a6170;
+  --color-su-scuro: #f2f0ec;
+  --color-su-scuro-morbido: #bcc5d6;
+  --color-focus: #d57648;
+  --color-arancio-hover: #e08a5f;
+  --color-avviso: #fbe3d6;
+  --color-trama: rgb(34 50 77 / 0.04);
+  --color-trama-scura: rgb(255 255 255 / 0.06);
+  --color-velo-chiaro: rgb(255 255 255 / 0.08);
+  --color-linea-notte: rgb(188 197 214 / 0.25);
+
+  /* Caratteri */
+  --font-display: 'Grenze', 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-testo: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+
+  /* Scala tipografica */
+  --fs-corpo: 1.0625rem;
+  --fs-piccolo: 0.9375rem;
+  --fs-h3: 1.5rem;
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --fs-h1: clamp(2.6rem, 1.5rem + 4.2vw, 5.25rem);
+  --fs-gigante: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Spazi */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+
+  /* Contenitore */
+  --larghezza: 76rem;
+  --margine: clamp(1rem, 4vw, 2.5rem);
+  --misura: 65ch;
+
+  /* Forme e ombre */
+  --raggio: 0.875rem;
+  --raggio-piccolo: 0.5rem;
+  --ombra: 0 0.5rem 1.5rem -0.5rem rgb(18 27 43 / 0.25);
+  --ombra-alta: 0 1.25rem 2.5rem -1rem rgb(18 27 43 / 0.45);
+  --ombra-mascotte: drop-shadow(0 1rem 1rem rgb(20 10 15 / 0.35));
+
+  /* Movimento */
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --durata: 220ms;
+}
