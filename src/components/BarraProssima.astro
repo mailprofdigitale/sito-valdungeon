@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 // Su telefono: barra in fondo alla pagina che resta agganciata al bordo basso
 // dello schermo (sticky, non fixed: occupa il suo spazio e non copre il contenuto).
 import { prossimo, fmt, orarioTesto } from '../lib/eventi';
@@ -8,7 +9,7 @@ import Icona from './Icona.astro';
 {
   prossimo && (
     <aside class="barra" aria-label="Prossima serata">
-      <a class="barra__link" href={`/calendario/${prossimo.id}/`}>
+      <a class="barra__link" href={percorso(`/calendario/${prossimo.id}/`)}>
         <span class="barra__data">
           <span class="barra__giorno">{fmt.giorno(prossimo.data)}</span>
           <span class="barra__mese">{fmt.meseBreve(prossimo.data)}</span>

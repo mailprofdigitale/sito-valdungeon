@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Mascotte from '../components/Mascotte.astro';
@@ -65,7 +66,7 @@ const domande = [
         <p class="gdr__testo">
           Organizziamo avventure che finiscono in una sera, le one-shot, pensate apposta per chi non ha mai provato.
         </p>
-        <a class="bottone" href="/calendario/">Cerca una data di gioco di ruolo</a>
+        <a class="bottone" href={percorso('/calendario/')}>Cerca una data di gioco di ruolo</a>
       </div>
       <Mascotte posa="stupito" larghezza={240} sizes="(width < 48rem) 9rem, 15rem" class="gdr__mascotte" />
     </div>

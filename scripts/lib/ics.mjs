@@ -52,7 +52,7 @@ const compatta = (iso) => iso.replace(/[-:]/g, '');
 function vevent(evento, sitoUrl, timbro) {
   const tempo = intervallo(evento);
   const luogo = [evento.sede.nome, evento.sede.indirizzo, evento.sede.comune].filter(Boolean).join(', ');
-  const url = new URL(`/calendario/${evento.id}/`, sitoUrl).href;
+  const url = new URL(`calendario/${evento.id}/`, sitoUrl.endsWith('/') ? sitoUrl : `${sitoUrl}/`).href;
   const date = tempo.tuttoIlGiorno
     ? [`DTSTART;VALUE=DATE:${compatta(tempo.inizio)}`, `DTEND;VALUE=DATE:${compatta(tempo.fine)}`]
     : [

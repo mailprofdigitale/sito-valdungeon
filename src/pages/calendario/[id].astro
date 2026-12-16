@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../../lib/percorso';
 import Base from '../../layouts/Base.astro';
 import Icona from '../../components/Icona.astro';
 import EventoRiga from '../../components/EventoRiga.astro';
@@ -101,12 +102,12 @@ const jsonLd = {
           {evento.descrizione && <p class="scheda__descrizione">{evento.descrizione}</p>}
           <p>
             I volontari preparano i tavoli e spiegano le regole: puoi venire da solo e senza saper giocare.{' '}
-            <a href="/gioca-con-noi/">Come funziona una serata</a>.
+            <a href={percorso('/gioca-con-noi/')}>Come funziona una serata</a>.
           </p>
           {
             progetto && (
               <p>
-                Fa parte di <a href={linkProgetto}>{progetto.titolo}</a>.
+                Fa parte di <a href={percorso(linkProgetto)}>{progetto.titolo}</a>.
               </p>
             )
           }
@@ -122,11 +123,11 @@ const jsonLd = {
           {
             !passato && (
               <div class="scheda__azioni">
-                <a class="bottone" href={`/calendario/${evento.id}.ics`} download>
+                <a class="bottone" href={percorso(`/calendario/${evento.id}.ics`)} download>
                   <Icona nome="calendario" />
                   Aggiungi al calendario
                 </a>
-                <a href="/calendario/">Tutte le date</a>
+                <a href={percorso('/calendario/')}>Tutte le date</a>
               </div>
             )
           }

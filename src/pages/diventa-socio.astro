@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Icona from '../components/Icona.astro';
@@ -33,7 +34,7 @@ import { associazione } from '../data/associazione';
         </a>
         <p class="iscrizione__nota">
           Yapla tratta i dati del modulo secondo la sua informativa. Le nostre regole sono nella pagina{' '}
-          <a href="/privacy/">Privacy</a>.
+          <a href={percorso('/privacy/')}>Privacy</a>.
         </p>
       </aside>
     </div>

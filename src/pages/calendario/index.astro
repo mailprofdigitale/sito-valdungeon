@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../../lib/percorso';
 import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
 import EventoRiga from '../../components/EventoRiga.astro';
@@ -46,7 +47,7 @@ const giorniSettimana = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
     <div class="contenitore">
       <div class="calendario__testa">
         <h2 id="prossime-titolo">Prossime date</h2>
-        <a class="bottone bottone--contorno calendario__abbonati" href="/calendario.ics">
+        <a class="bottone bottone--contorno calendario__abbonati" href={percorso('/calendario.ics')}>
           <Icona nome="calendario" />Aggiungi tutto al tuo calendario
         </a>
       </div>
@@ -124,7 +125,7 @@ const giorniSettimana = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
                           <span class="griglia__n">{Number(giorno.iso.slice(8))}</span>
                           {giorno.eventi.map((e) => (
                             <a
-                              href={`/calendario/${e.id}/`}
+                              href={percorso(`/calendario/${e.id}/`)}
                               data-evento
                               data-comune={e.sede.comune}
                               data-tipi={e.tipi.join(' ')}

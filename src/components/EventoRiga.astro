@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 // Una serata in lista: data a sinistra, titolo e luogo a destra.
 import type { Evento } from '../lib/eventi';
 import { fmt, orarioTesto, dove, TIPI } from '../lib/eventi';
@@ -23,7 +24,7 @@ const { evento, livello: Titolo = 'h3' } = Astro.props;
   </time>
   <div class="riga__corpo">
     <Titolo class="riga__titolo">
-      <a href={`/calendario/${evento.id}/`}>{evento.titolo}</a>
+      <a href={percorso(`/calendario/${evento.id}/`)}>{evento.titolo}</a>
       {evento.annullato && <span class="riga__annullato">Annullato</span>}
     </Titolo>
     <p class="riga__info">

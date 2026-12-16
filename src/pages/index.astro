@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import Mascotte from '../components/Mascotte.astro';
 import CartaSerata from '../components/CartaSerata.astro';
@@ -39,8 +40,8 @@ const passi = [
         <h1 id="eroe-titolo">Un posto al tavolo c’è sempre</h1>
         <p class="attacco">Giochi da tavolo, di ruolo e di carte in tutto il Valdarno Superiore.</p>
         <div class="eroe__azioni">
-          <a class="bottone" href="/gioca-con-noi/">Come funziona una serata</a>
-          <a class="bottone bottone--contorno" href="/calendario/">Tutto il calendario</a>
+          <a class="bottone" href={percorso('/gioca-con-noi/')}>Come funziona una serata</a>
+          <a class="bottone bottone--contorno" href={percorso('/calendario/')}>Tutto il calendario</a>
         </div>
       </div>
       <div class="eroe__scena">
@@ -65,7 +66,7 @@ const passi = [
         <p class="come__intro">
           Una serata ValDungeon è una sala piena di tavoli, ognuno con un gioco già pronto e qualcuno che lo sa spiegare.
         </p>
-        <a class="come__link" href="/gioca-con-noi/">Le domande di chi viene la prima volta</a>
+        <a class="come__link" href={percorso('/gioca-con-noi/')}>Le domande di chi viene la prima volta</a>
       </div>
       <dl class="come__passi">
         {
@@ -84,7 +85,7 @@ const passi = [
     <div class="contenitore serate">
       <div class="serate__testa">
         <h2 id="serate-titolo">Le prossime serate</h2>
-        <a class="bottone bottone--contorno serate__tutte" href="/calendario/">
+        <a class="bottone bottone--contorno serate__tutte" href={percorso('/calendario/')}>
           Calendario completo <Icona nome="freccia" />
         </a>
       </div>
@@ -113,7 +114,7 @@ const passi = [
           </div>
           <div class="progetto__testo">
             <p class="progetto__anni">In corso, {principale.anni}</p>
-            <h3><a href={`/progetti/${principale.slug}/`}>{principale.titolo}</a></h3>
+            <h3><a href={percorso(`/progetti/${principale.slug}/`)}>{principale.titolo}</a></h3>
             <p>{principale.perche}</p>
             <dl class="progetto__numeri">
               {
@@ -132,14 +133,14 @@ const passi = [
             <article class="progetto">
               <p class="progetto__anni">{p.anni}, {p.stato}</p>
               <h3>
-                <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
+                <a href={percorso(`/progetti/${p.slug}/`)}>{p.titolo}</a>
               </h3>
               <p>{p.perche}</p>
             </article>
           ))
         }
       </div>
-      <a class="progetti__tutti" href="/progetti/">Tutti i progetti, le rassegne e i festival</a>
+      <a class="progetti__tutti" href={percorso('/progetti/')}>Tutti i progetti, le rassegne e i festival</a>
     </div>
   </section>
 
@@ -187,8 +188,8 @@ const passi = [
           Con la tessera sostieni l’associazione e partecipi a tutte le sue attività, anche quelle riservate ai soci.
         </p>
         <div class="socio__azioni">
-          <a class="bottone" href="/diventa-socio/">Diventa socio</a>
-          <a href="/diventa-socio/#volontari">Oppure dai una mano come dimostratore</a>
+          <a class="bottone" href={percorso('/diventa-socio/')}>Diventa socio</a>
+          <a href={percorso('/diventa-socio/#volontari')}>Oppure dai una mano come dimostratore</a>
         </div>
       </div>
     </div>

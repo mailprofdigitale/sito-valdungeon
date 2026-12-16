@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../../lib/percorso';
 import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
 import { attivi, passati, ricorrenti } from '../../data/progetti';
@@ -28,11 +29,11 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
                   {p.anni}, {p.ambito.toLowerCase()}
                 </p>
                 <h3>
-                  <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
+                  <a href={percorso(`/progetti/${p.slug}/`)}>{p.titolo}</a>
                 </h3>
                 <p class="voce__perche">{p.perche}</p>
                 <p>{p.obiettivo}</p>
-                <a class="bottone voce__bottone" href={`/progetti/${p.slug}/`}>
+                <a class="bottone voce__bottone" href={percorso(`/progetti/${p.slug}/`)}>
                   Scopri {p.titolo}
                 </a>
               </div>
@@ -54,7 +55,7 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
                 {p.anni}, {p.ambito.toLowerCase()}
               </p>
               <h3>
-                <a href={`/progetti/${p.slug}/`}>{p.titolo}</a>
+                <a href={percorso(`/progetti/${p.slug}/`)}>{p.titolo}</a>
               </h3>
               <p class="passato__perche">{p.perche}</p>
             </li>

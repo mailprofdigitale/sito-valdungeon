@@ -52,4 +52,5 @@ export const associazione = {
   ],
 } as const;
 
-export const SITO_URL = 'https://valdungeon.org';
+/** Indirizzo completo della home, con la barra finale (es. https://mailprofdigitale.github.io/sito-valdungeon/). Viene da astro.config.mjs. */
+export const SITO_URL = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/?$/, '/');

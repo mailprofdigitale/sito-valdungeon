@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import '@fontsource/grenze/600.css';
 import '@fontsource/grenze/700.css';
 import '@fontsource-variable/atkinson-hyperlegible-next';
@@ -23,7 +24,7 @@ const { titolo, descrizione, jsonLd, senzaBarra = false, noindex = false } = Ast
 const jsonSicuro = (dati: unknown) => JSON.stringify(dati).replace(/</g, '\\u003c');
 const titoloCompleto = titolo === associazione.nome ? titolo : `${titolo} | ${associazione.nome}`;
 const canonico = new URL(Astro.url.pathname, SITO_URL).href;
-const immagineSocial = new URL('/img/condivisione.jpg', SITO_URL).href;
+const immagineSocial = new URL('img/condivisione.jpg', SITO_URL).href;
 
 const organizzazione = {
   '@context': 'https://schema.org',
@@ -31,7 +32,7 @@ const organizzazione = {
   name: associazione.nome,
   alternateName: 'ValDungeon',
   url: SITO_URL,
-  logo: new URL('/img/valdungeon-tondo.png', SITO_URL).href,
+  logo: new URL('img/valdungeon-tondo.png', SITO_URL).href,
   email: associazione.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Cavriglia', addressRegion: 'AR', addressCountry: 'IT' },
   memberOf: { '@type': 'Organization', name: 'FederLudo', url: 'https://federludo.it/' },
@@ -49,10 +50,10 @@ const organizzazione = {
     <link rel="canonical" href={canonico} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#22324d" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="text/calendar" title="Calendario ValDungeon" href="/calendario.ics" />
+    <link rel="icon" href={percorso('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={percorso('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={percorso('/sitemap-index.xml')} />
+    <link rel="alternate" type="text/calendar" title="Calendario ValDungeon" href={percorso('/calendario.ics')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:site_name" content={associazione.nome} />

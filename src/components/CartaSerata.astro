@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 // La prossima serata in grande: la carta che il cinghiale presenta in home.
 import type { Evento } from '../lib/eventi';
 import { fmt, orarioTesto, dove, quando, traGiorni } from '../lib/eventi';
@@ -27,10 +28,10 @@ const giornoTesto =
       <li><Icona nome="orologio" />{orarioTesto(evento)}</li>
     </ul>
     <div class="carta__azioni">
-      <a class="bottone" href={`/calendario/${evento.id}/`}>
+      <a class="bottone" href={percorso(`/calendario/${evento.id}/`)}>
         Dettagli<span class="sr-only"> di {evento.titolo}</span>
       </a>
-      <a class="carta__ics" href={`/calendario/${evento.id}.ics`} download>
+      <a class="carta__ics" href={percorso(`/calendario/${evento.id}.ics`)} download>
         <Icona nome="calendario" />Aggiungi al calendario
       </a>
     </div>

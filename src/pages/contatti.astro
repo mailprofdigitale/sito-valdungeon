@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Icona from '../components/Icona.astro';
@@ -59,7 +60,7 @@ const testoEnti = encodeURIComponent(
           </tbody>
         </table>
         <p class="contatti__nota">
-          Le novità le pubblichiamo sui social. Sul sito trovi sempre il <a href="/calendario/">calendario aggiornato</a>.
+          Le novità le pubblichiamo sui social. Sul sito trovi sempre il <a href={percorso('/calendario/')}>calendario aggiornato</a>.
         </p>
       </div>
 
@@ -70,7 +71,7 @@ const testoEnti = encodeURIComponent(
           diventa uno strumento educativo e di aggregazione.
         </p>
         <p>
-          Raccontaci che cosa avete in mente: il periodo, il pubblico, gli spazi. Guarda i <a href="/progetti/">progetti già fatti</a>{' '}
+          Raccontaci che cosa avete in mente: il periodo, il pubblico, gli spazi. Guarda i <a href={percorso('/progetti/')}>progetti già fatti</a>{' '}
           per farti un’idea.
         </p>
         <a class="bottone" href={`mailto:${associazione.email}?subject=${oggettoEnti}&body=${testoEnti}`}>

@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import { associazione } from '../data/associazione';
 import Icona from './Icona.astro';
 
@@ -9,7 +10,7 @@ const anno = new Date().getFullYear();
 <footer class="piede trama">
   <div class="contenitore piede__griglia">
     <div class="piede__ente">
-      <img src="/img/valdungeon-scritta-chiara.svg" alt="ValDungeon" width="1374" height="302" class="piede__scritta" loading="lazy" />
+      <img src={percorso('/img/valdungeon-scritta-chiara.svg')} alt="ValDungeon" width="1374" height="302" class="piede__scritta" loading="lazy" />
       <p class="piede__nome">{associazione.denominazioneLegale}</p>
       <p>Sede legale: {associazione.sedeLegale}</p>
       <p>
@@ -51,11 +52,11 @@ const anno = new Date().getFullYear();
     <div>
       <h2 class="piede__titolo">L’associazione</h2>
       <ul class="lista-pulita piede__lista">
-        <li><a href="/trasparenza/">Trasparenza</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/cookie/">Cookie</a></li>
-        <li><a href="/accessibilita/">Accessibilità</a></li>
-        <li><a href="/diventa-socio/">Diventa socio</a></li>
+        <li><a href={percorso('/trasparenza/')}>Trasparenza</a></li>
+        <li><a href={percorso('/privacy/')}>Privacy</a></li>
+        <li><a href={percorso('/cookie/')}>Cookie</a></li>
+        <li><a href={percorso('/accessibilita/')}>Accessibilità</a></li>
+        <li><a href={percorso('/diventa-socio/')}>Diventa socio</a></li>
       </ul>
     </div>
   </div>

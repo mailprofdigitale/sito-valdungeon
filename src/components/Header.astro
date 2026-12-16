@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import { Image } from 'astro:assets';
 import tondo from '../assets/logo/tondo.png';
 import Icona from './Icona.astro';
@@ -10,16 +11,16 @@ const voci = [
   { href: '/gioca-con-noi/', testo: 'Gioca con noi' },
   { href: '/contatti/', testo: 'Contatti' },
 ];
-const percorso = Astro.url.pathname;
+const qui = Astro.url.pathname;
 const attuale = (href: string) =>
-  percorso === href ? 'page' : percorso.startsWith(href) ? 'true' : undefined;
+  qui === percorso(href) ? 'page' : qui.startsWith(percorso(href)) ? 'true' : undefined;
 ---
 
 <header class="testata" data-testata>
   <div class="testata__riga contenitore" data-riga>
-    <a class="marchio" href="/" aria-label="ValDungeon APS, home">
+    <a class="marchio" href={percorso('/')} aria-label="ValDungeon APS, home">
       <Image src={tondo} alt="" width={56} height={56} densities={[1, 2]} class="marchio__tondo" loading="eager" />
-      <img src="/img/valdungeon-scritta.svg" alt="" width="1374" height="302" class="marchio__scritta" />
+      <img src={percorso('/img/valdungeon-scritta.svg')} alt="" width="1374" height="302" class="marchio__scritta" />
     </a>
 
     <nav class="nav" aria-label="Principale">
@@ -31,7 +32,7 @@ const attuale = (href: string) =>
         {
           voci.map((v) => (
             <li>
-              <a href={v.href} aria-current={attuale(v.href)}>
+              <a href={percorso(v.href)} aria-current={attuale(v.href)}>
                 {v.testo}
               </a>
             </li>
@@ -40,7 +41,7 @@ const attuale = (href: string) =>
       </ul>
     </nav>
 
-    <a class="bottone testata__socio" href="/diventa-socio/" aria-current={attuale('/diventa-socio/')}>Diventa socio</a>
+    <a class="bottone testata__socio" href={percorso('/diventa-socio/')} aria-current={attuale('/diventa-socio/')}>Diventa socio</a>
   </div>
 </header>
 
