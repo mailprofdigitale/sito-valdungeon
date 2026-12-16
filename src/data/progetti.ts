@@ -36,7 +36,7 @@ export const progetti: Progetto[] = [
     anni: '2025–2027, seconda edizione',
     stato: 'in corso',
     ambito: 'Cultura',
-    perche: 'Un venerdì al mese alla Sala della Musica, ogni volta con un tema diverso.',
+    perche: 'Il gioco diventa cultura, la cultura diventa gioco.',
     numeri: [
       { valore: '12', etichetta: 'serate da aprile 2026 a maggio 2027' },
       { valore: '1', etichetta: 'appuntamento al mese, il venerdì sera' },
