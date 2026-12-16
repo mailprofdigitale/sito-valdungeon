@@ -20,7 +20,7 @@ const passi = [
   },
   {
     titolo: 'Non serve un gruppo',
-    testo: 'Vieni anche da solo: ti troviamo un tavolo con persone del tuo livello.',
+    testo: 'Puoi venire anche da solo: un posto a un tavolo te lo troviamo noi.',
   },
   {
     titolo: 'È sempre gratis',
@@ -62,11 +62,11 @@ const passi = [
   <section class="sezione come" aria-labelledby="come-titolo">
     <div class="contenitore come__griglia">
       <div>
-        <h2 id="come-titolo">Ti siedi, ascolti, giochi</h2>
+        <h2 id="come-titolo">Come funziona una serata</h2>
         <p class="come__intro">
           Una serata ValDungeon è una sala piena di tavoli, ognuno con un gioco già pronto e qualcuno che lo sa spiegare.
         </p>
-        <a class="come__link" href={percorso('/gioca-con-noi/')}>Le domande di chi viene la prima volta</a>
+        <a class="come__link" href={percorso('/gioca-con-noi/')}>Prima volta? Leggi qui</a>
       </div>
       <dl class="come__passi">
         {
@@ -183,9 +183,9 @@ const passi = [
     <div class="contenitore socio__griglia">
       <Mascotte posa="regalo" larghezza={300} sizes="(width < 48rem) 12rem, 18rem" class="socio__mascotte" />
       <div>
-        <h2 id="socio-titolo">Il gioco resta aperto se qualcuno lo tiene aperto</h2>
+        <h2 id="socio-titolo">Fai la tessera</h2>
         <p class="socio__testo">
-          Con la tessera sostieni l’associazione e partecipi a tutte le sue attività, anche quelle riservate ai soci.
+          Costa 10 € l’anno. Ci aiuti a tenere in piedi l’associazione e puoi venire anche alle attività riservate ai soci.
         </p>
         <div class="socio__azioni">
           <a class="bottone" href={percorso('/diventa-socio/')}>Diventa socio</a>

@@ -43,11 +43,11 @@ export const progetti: Progetto[] = [
       { valore: '2', etichetta: 'edizioni, la prima nel 2025' },
     ],
     obiettivo:
-      'Fare della Sala della Musica di San Giovanni Valdarno un appuntamento fisso, dove il gioco da tavolo è un’espressione culturale e uno strumento di educazione e inclusione.',
+      'Fare della Sala della Musica di San Giovanni Valdarno un appuntamento fisso e trattare il gioco da tavolo per quello che è: cultura. E anche un buon modo per imparare e per far sentire tutti a casa.',
     racconto: [
-      'Ogni serata esplora un genere di gioco e i temi che porta con sé. Si comincia con un breve talk che presenta il tema, poi si passa ai tavoli: i volontari di ValDungeon guidano le partite, così le idee della serata si provano in prima persona.',
+      'Ogni serata è dedicata a un genere di gioco. Si comincia con una breve chiacchierata sul tema, poi si va ai tavoli: i volontari di ValDungeon spiegano le regole e seguono le partite, così quello che si è sentito all’inizio si prova giocando.',
       'Con il Patto per la Lettura del Comune di San Giovanni Valdarno proponiamo anche letture pubbliche di libri game, storie in cui chi ascolta sceglie come andrà a finire.',
-      'La seconda edizione nasce dalla partecipazione alla prima: dodici temi nuovi, uno al mese, per chi gioca da sempre e per chi si siede al tavolo per la prima volta.',
+      'La seconda edizione c’è grazie a chi è venuto alla prima. Ha dodici temi nuovi, uno al mese, e va bene sia se giochi da anni sia se non hai mai giocato.',
     ],
     resta: null,
     rete: [
@@ -66,17 +66,17 @@ export const progetti: Progetto[] = [
     anni: '2025–2026',
     stato: 'concluso',
     ambito: 'Biblioteche',
-    perche: 'Le biblioteche diventano luoghi in cui si gioca.',
+    perche: 'La sera in biblioteca, a giocare.',
     numeri: [
       { valore: '5', etichetta: 'Comuni del Valdarno Superiore' },
       { valore: '5', etichetta: 'biblioteche coinvolte' },
       { valore: '3', etichetta: 'associazioni in rete' },
     ],
     obiettivo:
-      'Trasformare le biblioteche da luoghi silenziosi di studio e prestito in posti vivi e inclusivi, dove il gioco analogico ha la stessa dignità culturale della lettura.',
+      'Portare il gioco da tavolo in biblioteca, accanto ai libri. Per noi giocare è cultura quanto leggere, e in biblioteca ci sta bene.',
     racconto: [
-      'ValDungeon è l’ente capofila di un circuito ludico itinerante, in rete con From Beyond APS e Kraken APS e con il patrocinio di Federludo.',
-      'Gli appuntamenti sono gratuiti e aperti a tutte le età, con un’apertura serale straordinaria: i servizi della biblioteca restano attivi mentre nelle sale si gioca da tavolo e di ruolo.',
+      'ValDungeon ha guidato il progetto come capofila, insieme a From Beyond APS e Kraken APS e con il patrocinio di Federludo. Le serate si spostavano da una biblioteca all’altra.',
+      'Erano gratuite e aperte a tutte le età. Per l’occasione la biblioteca restava aperta anche la sera, con i servizi attivi, mentre nelle sale si giocava da tavolo e di ruolo.',
     ],
     resta: null,
     rete: [
@@ -99,13 +99,13 @@ export const progetti: Progetto[] = [
     anni: '2024',
     stato: 'concluso',
     ambito: 'Educazione',
-    perche: 'Ragazze e ragazzi imparano a usare il gioco per includere.',
+    perche: 'Ragazze e ragazzi che hanno imparato a far giocare gli altri.',
     numeri: [],
     obiettivo:
-      'Formare una nuova generazione di giovani facilitatori ed educatori ludici, capaci di usare il gioco come strumento di inclusione, animazione del territorio e prevenzione del disagio giovanile.',
+      'Insegnare a un gruppo di giovani a condurre il gioco per gli altri. L’idea era usarlo per coinvolgere chi resta ai margini, per animare il territorio e per prevenire il disagio giovanile.',
     racconto: [
       'Realizzato con Conkarma APS e in partnership con il Comune di San Giovanni Valdarno.',
-      'Non bastava conoscere e spiegare i giochi: il percorso insegnava a condurre un tavolo, a includere chi arriva per la prima volta, ad animare uno spazio.',
+      'Conoscere i giochi e saperli spiegare era solo il punto di partenza. Nel percorso si imparava soprattutto a gestire un tavolo e a mettere a suo agio chi si siede per la prima volta.',
     ],
     resta:
       'Dal progetto sono nate rassegne periodiche come la “Notte di Giochi con ValDungeon” nella Sala della Musica di San Giovanni Valdarno.',
@@ -126,10 +126,10 @@ export const progetti: Progetto[] = [
     perche: 'Il podcast che racconta i giochi a chi non li conosce ancora.',
     numeri: [],
     obiettivo:
-      'Raccontare il mondo del gioco da tavolo e di ruolo con un tono ironico, appassionato e accessibile anche a chi non è del giro.',
+      'Parlare di giochi da tavolo e di ruolo con un po’ di ironia, in modo che segua anche chi non è del giro.',
     racconto: [
       'Dice Tales, storie di giochi è il podcast ufficiale dell’associazione, condotto dai soci e trasmesso anche dalla web radio RadioAnimati, oltre che su Spotify e Apple Podcasts.',
-      'Analisi di classici e titoli moderni, lo “Spiegone Time-Attack” (le regole di un gioco in 60 secondi), le Unpopular Opinions e perfino gli abbinamenti gastro-ludici.',
+      'Si parla di classici e di giochi usciti da poco. C’è lo “Spiegone Time-Attack”, le regole di un gioco in 60 secondi, ci sono le Unpopular Opinions e perfino gli abbinamenti tra giochi e cibo.',
     ],
     resta: null,
     rete: [{ ruolo: 'In onda su', nomi: ['RadioAnimati', 'Spotify', 'Apple Podcasts'] }],
@@ -171,7 +171,7 @@ export const ricorrenti: Ricorrente[] = [
     titolo: 'Game night itineranti',
     dove: 'Montevarchi, Figline, San Giovanni Valdarno',
     testo:
-      'Serate di gioco libero in circoli, spazi giovanili e sedi partner: il ritrovo fisso per provare le novità e organizzare piccoli tornei tra amici.',
+      'Serate di gioco libero nei circoli, negli spazi giovanili e nelle sedi delle associazioni amiche. Ci si ritrova per provare i giochi nuovi e, a volte, per qualche piccolo torneo tra amici.',
   },
   {
     slug: 'paleofest',
@@ -185,14 +185,14 @@ export const ricorrenti: Ricorrente[] = [
     titolo: 'Think Festival',
     dove: 'Figline e Incisa Valdarno',
     testo:
-      'Al festival della cultura digitale portiamo attività senza spina: posare lo smartphone e ritrovarsi intorno a carte e dadi.',
+      'A un festival sulla cultura digitale portiamo giochi senza schermi: carte, dadi e tabelloni.',
   },
   {
     slug: 'firenzegioca',
     titolo: 'FirenzeGioca',
     dove: 'Firenze',
     testo:
-      'I nostri volontari alla ludoteca centrale della fiera, organizzata da Progioco Firenze, per allestire tavoli e spiegare giochi a centinaia di visitatori.',
+      'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
   },
 ];
 

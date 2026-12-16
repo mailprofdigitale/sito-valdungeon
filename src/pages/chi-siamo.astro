@@ -5,13 +5,13 @@ import FederLudo from '../components/FederLudo.astro';
 import { associazione } from '../data/associazione';
 
 const ragioni = [
-  { titolo: 'Allena la mente', testo: 'Pensiero critico, pianificazione, problem solving, gestione delle risorse.' },
-  { titolo: 'Insegna a stare insieme', testo: 'Collaborare, negoziare, saper perdere, parlarsi faccia a faccia.' },
+  { titolo: 'Allena la mente', testo: 'Bisogna ragionare, fare piani, risolvere problemi e far bastare le risorse che si hanno.' },
+  { titolo: 'Insegna a stare insieme', testo: 'Si collabora, si tratta, si impara a perdere. E ci si parla guardandosi in faccia.' },
   {
     titolo: 'Mette tutti alla pari',
     testo: 'Un adolescente, un genitore e un pensionato giocano con le stesse regole.',
   },
-  { titolo: 'Stacca la spina', testo: 'Per una sera lo smartphone resta in tasca e la socialità torna reale.' },
+  { titolo: 'Stacca la spina', testo: 'Per una sera il telefono resta in tasca e si sta con le persone sedute al tavolo.' },
 ];
 ---
 
@@ -28,12 +28,13 @@ const ragioni = [
       <h2 id="missione-titolo">Diffondere il gioco intelligente</h2>
       <div class="prosa">
         <p>
-          Negli ultimi trent’anni il gioco analogico ha vissuto una rivoluzione: decine di migliaia di giochi da tavolo moderni,
-          giochi di ruolo e giochi di carte pensati per ragazzi e adulti. ValDungeon mette a disposizione della comunità una
-          ludoteca condivisa, spazi e tavoli per incontrarsi, e volontari che spiegano le regole al posto tuo.
+          Negli ultimi trent’anni sono usciti decine di migliaia di giochi da tavolo, di ruolo e di carte, per ragazzi e per
+          adulti. ValDungeon ha una ludoteca che è di tutti i soci, organizza serate dove sedersi a giocare e ha volontari
+          che le regole te le spiegano loro.
         </p>
         <p>
-          Per noi il gioco non è una perdita di tempo né un’attività per bambini: è uno strumento culturale, educativo e sociale.
+          Giocare non è tempo perso, e nemmeno una cosa da bambini. Al tavolo si impara, si conosce gente e si passa una bella
+          serata.
         </p>
         <figure class="missione__citazione">
           <blockquote><p>{associazione.citazione}</p></blockquote>
@@ -84,8 +85,8 @@ const ragioni = [
       <div>
         <h2 id="rete-titolo">La nostra rete</h2>
         <p class="rete__intro">
-          Siamo associati a FederLudo, la Federazione Italiana delle Associazioni Ludiche, e lavoriamo con i Comuni del Valdarno,
-          le biblioteche civiche, i musei e le associazioni culturali e giovanili del territorio.
+          Siamo associati a FederLudo, la Federazione Italiana delle Associazioni Ludiche. Nel Valdarno lavoriamo con i Comuni,
+          le biblioteche, i musei e con altre associazioni, culturali e di giovani.
         </p>
         <FederLudo class="rete__federludo" />
       </div>
