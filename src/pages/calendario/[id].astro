@@ -5,9 +5,9 @@ import Icona from '../../components/Icona.astro';
 import EventoRiga from '../../components/EventoRiga.astro';
 import type { Evento } from '../../lib/eventi';
 import { tutti, fmt, orarioTesto, dove, linkMappa, TIPI, oggi, prossimi } from '../../lib/eventi';
-import { intervallo } from '../../../scripts/lib/calendario.mjs';
+import { intervalloSchema } from '../../../scripts/lib/calendario.mjs';
 import { progetti, ricorrenti } from '../../data/progetti';
-import { SITO_URL } from '../../data/associazione';
+import { SITO_URL, ID_ORGANIZZAZIONE } from '../../data/associazione';
 
 export function getStaticPaths() {
   return tutti.map((evento) => ({ params: { id: evento.id }, props: { evento } }));
@@ -24,26 +24,42 @@ const progetto = evento.progetto
   : undefined;
 const linkProgetto = progetto && 'perche' in progetto ? `/progetti/${progetto.slug}/` : `/progetti/#${progetto?.slug}`;
 const altre = prossimi.filter((e) => e.id !== evento.id).slice(0, 3);
-const tempo = intervallo(evento);
+const tempo = intervalloSchema(evento);
+const indirizzoPagina = new URL(Astro.url.pathname, SITO_URL).href;
 
 const titolo = `${evento.titolo}, ${fmt.giorno(evento.data)} ${fmt.mese(evento.data)} ${fmt.anno(evento.data)}`;
 const descrizione = `${evento.titolo} con ValDungeon: ${fmt.estesa(evento.data).toLowerCase()}, ${dove(evento)}. ${orarioTesto(evento)}.`;
 
 const jsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Event',
   name: evento.titolo,
-  startDate: tempo.tuttoIlGiorno ? tempo.inizio : `${tempo.inizio}:00`,
-  endDate: tempo.tuttoIlGiorno ? evento.data : `${tempo.fine}:00`,
+  url: indirizzoPagina,
+  startDate: tempo.inizio,
+  endDate: tempo.fine,
   eventStatus: evento.annullato ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: {
     '@type': 'Place',
     name: evento.sede.nome || evento.sede.comune,
-    address: { '@type': 'PostalAddress', streetAddress: evento.sede.indirizzo || undefined, addressLocality: evento.sede.comune, addressCountry: 'IT' },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: evento.sede.indirizzo || undefined,
+      addressLocality: evento.sede.comune,
+      addressCountry: 'IT',
+    },
   },
-  organizer: { '@type': 'Organization', name: 'ValDungeon APS', url: SITO_URL },
+  image: new URL('img/condivisione.jpg', SITO_URL).href,
   description: evento.descrizione || descrizione,
+  // Le serate pubbliche sono gratuite e aperte a tutti.
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    url: indirizzoPagina,
+  },
+  organizer: { '@id': ID_ORGANIZZAZIONE },
 };
 ---
 

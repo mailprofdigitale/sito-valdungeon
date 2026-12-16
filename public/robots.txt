@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://valdungeon.org/sitemap-index.xml
