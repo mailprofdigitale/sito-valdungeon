@@ -6,7 +6,7 @@ import { associazione } from '../data/associazione';
 
 <Base titolo="Privacy" descrizione="Informativa sul trattamento dei dati personali del sito di ValDungeon APS – ETS.">
   <Intestazione titolo="Informativa privacy">
-    Bozza da far verificare prima della pubblicazione. Il sito non ha moduli: raccoglie dati solo se ci scrivi.
+    Il sito non ha moduli, non usa cookie e non traccia le visite: raccoglie dati solo se ci scrivi.
   </Intestazione>
 
   <div class="sezione">
@@ -24,8 +24,13 @@ import { associazione } from '../data/associazione';
           (art. 6.1.b GDPR). Conserviamo i messaggi per il tempo necessario a gestirla, al massimo 24 mesi.
         </li>
         <li>
-          <strong>Dati di navigazione.</strong> Il server registra, come ogni sito, indirizzo IP, pagina richiesta e browser, per la
-          sicurezza del servizio. Base giuridica: legittimo interesse (art. 6.1.f). <span class="da-completare">tempi di conservazione dei log del VPS</span>
+          <strong>Dati di navigazione.</strong> Il sito è ospitato su GitHub Pages, un servizio di GitHub, Inc. (Stati Uniti). Quando
+          visiti una pagina, GitHub registra il tuo indirizzo IP per la sicurezza del servizio, come fa ogni server web. Noi non vediamo
+          questi dati e non li usiamo. Base giuridica: legittimo interesse a tenere il sito sicuro e raggiungibile (art. 6.1.f GDPR).
+          GitHub li conserva secondo la sua{' '}
+          <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">
+            informativa privacy<span class="sr-only"> (nuova scheda)</span>
+          </a>.
         </li>
         <li>
           <strong>Adesione all’associazione.</strong> Il modulo è su Yapla, che ha una sua informativa. I dati dei soci sono trattati
@@ -37,18 +42,43 @@ import { associazione } from '../data/associazione';
         </li>
       </ul>
 
+      <h2>Chi altro vede i dati</h2>
+      <p>
+        Non vendiamo né cediamo i tuoi dati. Li vedono solo i fornitori che usiamo per far funzionare il sito e la posta:
+      </p>
+      <ul>
+        <li><strong>GitHub, Inc.</strong> per l’hosting del sito;</li>
+        <li><strong>Google</strong> (Gmail) per la casella {associazione.email};</li>
+        <li><strong>Yapla</strong> per il tesseramento e le donazioni.</li>
+      </ul>
+      <p>
+        GitHub e Google possono trattare i dati negli Stati Uniti. Il trasferimento è coperto dall’EU-U.S. Data Privacy Framework,
+        a cui entrambe le società aderiscono (decisione di adeguatezza della Commissione europea del 10 luglio 2023).
+      </p>
+
+      <h2>Cosa non facciamo</h2>
+      <p>
+        Non prendiamo decisioni automatiche su di te e non creiamo profili. Non abbiamo un Responsabile della protezione dei dati
+        (DPO), perché non siamo tenuti a nominarlo: per ogni domanda scrivi al titolare.
+      </p>
+
       <h2>I tuoi diritti</h2>
       <p>
         Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei tuoi dati, e opporti al trattamento,
-        scrivendo a <a href={`mailto:${associazione.email}`}>{associazione.email}</a>. Puoi anche proporre reclamo al
-        Garante per la protezione dei dati personali.
+        scrivendo a <a href={`mailto:${associazione.email}`}>{associazione.email}</a>. Puoi anche proporre reclamo al{' '}
+        <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">
+          Garante per la protezione dei dati personali<span class="sr-only"> (nuova scheda)</span>
+        </a>.
       </p>
 
       <h2>Servizi esterni</h2>
       <p>
-        Il sito non usa servizi di statistica, pubblicità, video o mappe incorporate e carica i caratteri dal proprio server. I link
-        a OpenStreetMap, Yapla, RadioAnimati e Google Documenti portano su siti esterni con le loro regole.
+        Il sito non usa servizi di statistica, pubblicità, video o mappe incorporate e carica i caratteri dal proprio server: aprendo
+        una pagina non contatti nessun altro sito. I link a OpenStreetMap, Yapla, RadioAnimati, Facebook, Instagram, Federludo e
+        Google Documenti portano su siti esterni con le loro regole.
       </p>
+
+      <p><small>Ultimo aggiornamento: 16 dicembre 2026.</small></p>
     </div>
   </div>
 </Base>
