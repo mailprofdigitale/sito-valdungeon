@@ -118,13 +118,6 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
           </dl>
           <p class="rete__loghi"><span class="da-completare">loghi di partner ed enti da ricevere</span></p>
         </div>
-        <div>
-          <h2>Le voci</h2>
-          <div class="foto-attesa voci">
-            <strong>Due o tre citazioni</strong>
-            <span>Di bibliotecari, partecipanti o giovani formati, con nome e ruolo.</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -248,12 +241,6 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     margin-block-start: var(--s-3);
   }
 
-  .rete {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-5);
-  }
-
   .rete__lista {
     margin: var(--s-3) 0 0;
   }
@@ -277,10 +264,6 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     margin-block-start: var(--s-2);
   }
 
-  .voci {
-    margin-block-start: var(--s-3);
-  }
-
   .date {
     display: grid;
     gap: 0.25rem;
@@ -289,8 +272,7 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
 
   @media (width < 52rem) {
     .copertina__griglia,
-    .racconto__griglia,
-    .rete {
+    .racconto__griglia {
       grid-template-columns: minmax(0, 1fr);
     }
 
