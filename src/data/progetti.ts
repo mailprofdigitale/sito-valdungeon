@@ -1,5 +1,5 @@
 // Progetti e rassegne. Testi dalla guida dell'associazione; i numeri sono
-// solo quelli scritti nella guida. Dove manca materiale (foto, voci) la
+// solo quelli scritti nella guida. Dove mancano le foto la
 // scheda mostra uno spazio da riempire.
 import type { ImageMetadata } from 'astro';
 import telefono from '../assets/mascotte/telefono.png';
