@@ -100,7 +100,7 @@ export const progetti: Progetto[] = [
     ],
     fotoAttesa: 'Una sala di biblioteca la sera, con i tavoli pieni di giochi',
     copertina: foto.bibliotecheInGioco3,
-    galleria: [foto.bibliotecheInGioco2],
+    galleria: [foto.bibliotecheInGioco1, foto.bibliotecheInGioco2],
   },
   {
     slug: 'playducators',
@@ -125,6 +125,7 @@ export const progetti: Progetto[] = [
     finanziamento:
       'Iniziativa realizzata grazie al bando “Siete Presente. Con i giovani per ripartire - 2024”, a valere sul progetto “Giovanisì.it” promosso dal Cesvot e finanziato da Regione Toscana - Giovanisì, in accordo con la Presidenza del Consiglio dei Ministri Dipartimento per le Politiche Giovanili e il Servizio Civile Universale, con il contributo della Fondazione CR Firenze.',
     fotoAttesa: 'I giovani facilitatori che spiegano un gioco a un tavolo',
+    copertina: foto.playducators1,
   },
   {
     slug: 'dice-tales',
@@ -164,6 +165,8 @@ export const progetti: Progetto[] = [
     rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri&LiberiScacchi'] }],
     luoghi: [{ nome: 'Palomar, Casa della Cultura', comune: 'San Giovanni Valdarno' }],
     fotoAttesa: 'Un pomeriggio di gioco nelle sale di Palomar',
+    copertina: foto.gaminPalomar2,
+    galleria: [foto.gaminPalomar1, foto.gaminPalomar3],
   },
 ];
 

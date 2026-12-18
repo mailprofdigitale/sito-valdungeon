@@ -1,5 +1,6 @@
-// Foto degli eventi. Regola dell'associazione: liberatorie solo per i soci
-// adulti, quindi qui entrano solo foto senza minori riconoscibili.
+// Foto degli eventi, scelte e approvate da Alessandro (dic 2026).
+// Regola dell'associazione: liberatorie solo per i soci adulti; dove servono,
+// i volti dei bambini sono sfocati nel file.
 // I file in src/assets/foto sono già ridotti a 2000 px e senza dati EXIF.
 import type { ImageMetadata } from 'astro';
 import ludoCulture1 from '../assets/foto/ludo-culture-1.jpg';
@@ -7,6 +8,11 @@ import ludoCulture2 from '../assets/foto/ludo-culture-2.jpg';
 import ludoCulture3 from '../assets/foto/ludo-culture-3.jpg';
 import ludoCulture4 from '../assets/foto/ludo-culture-4.jpg';
 import ludoCulture5 from '../assets/foto/ludo-culture-5.jpg';
+import gaminPalomar1 from '../assets/foto/gamin-palomar-1.jpg';
+import gaminPalomar2 from '../assets/foto/gamin-palomar-2.jpg';
+import gaminPalomar3 from '../assets/foto/gamin-palomar-3.jpg';
+import bibliotecheInGioco1 from '../assets/foto/biblioteche-in-gioco-1.jpg';
+import playducators1 from '../assets/foto/playducators-1.jpg';
 import bibliotecheInGioco2 from '../assets/foto/biblioteche-in-gioco-2.jpg';
 import bibliotecheInGioco3 from '../assets/foto/biblioteche-in-gioco-3.jpg';
 import volontariLudoteca from '../assets/foto/volontari-ludoteca.jpg';
@@ -37,6 +43,27 @@ export const foto = {
   ludoCulture5: {
     src: ludoCulture5,
     alt: 'La Sala della Musica vista per lungo, con le bandiere alle pareti e i tavoli tutti occupati',
+  },
+  gaminPalomar1: {
+    src: gaminPalomar1,
+    alt: 'La sala grande di Palomar vista dal ballatoio, con tanti tavoli di gioco e lo schermo con la locandina di GamIN’ Palomar',
+  },
+  // Versione con i volti dei bambini sfocati, fornita da Alessandro.
+  gaminPalomar2: {
+    src: gaminPalomar2,
+    alt: 'La sala di Palomar con il ballatoio in ferro, piena di persone sedute ai tavoli a giocare',
+  },
+  gaminPalomar3: {
+    src: gaminPalomar3,
+    alt: 'Tavoli di gioco di ruolo e da tavolo nella sala di Palomar, con la locandina di GamIN’ Palomar sullo schermo',
+  },
+  bibliotecheInGioco1: {
+    src: bibliotecheInGioco1,
+    alt: 'Tavoli con le tovaglie nere tra gli scaffali di una biblioteca, con le persone che giocano',
+  },
+  playducators1: {
+    src: playducators1,
+    alt: 'Ragazze e ragazzi ai tavoli di gioco in una sala con le pareti dipinte di arancio e di blu',
   },
   // Versione con i volti dei bambini sfocati, fornita da Alessandro.
   bibliotecheInGioco2: {
