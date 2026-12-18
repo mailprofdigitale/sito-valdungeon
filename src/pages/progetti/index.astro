@@ -2,6 +2,7 @@
 import { percorso } from '../../lib/percorso';
 import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
+import Foto from '../../components/Foto.astro';
 import { attivi, passati, ricorrenti } from '../../data/progetti';
 ---
 
@@ -20,10 +21,14 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
         {
           attivi.map((p, i) => (
             <li class:list={['voce', { 'voce--rovescia': i % 2 === 1 }]}>
-              <div class="foto-attesa voce__foto">
-                <strong>Foto in arrivo</strong>
-                <span>{p.fotoAttesa}</span>
-              </div>
+              {p.copertina ? (
+                <Foto foto={p.copertina} larghezza={600} sizes="(width < 52rem) 100vw, 40vw" class="voce__foto voce__foto--vera" />
+              ) : (
+                <div class="foto-attesa voce__foto">
+                  <strong>Foto in arrivo</strong>
+                  <span>{p.fotoAttesa}</span>
+                </div>
+              )}
               <div class="voce__testo">
                 <p class="voce__meta">
                   {p.anni}, {p.ambito.toLowerCase()}
@@ -143,6 +148,13 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
 
   .voce__foto {
     min-block-size: 22rem;
+  }
+
+  :global(.voce__foto--vera) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .voce__testo {
