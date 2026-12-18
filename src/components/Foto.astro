@@ -1,0 +1,32 @@
+---
+// Una foto vera degli eventi, in AVIF/WebP ridimensionati.
+// Le foto sono scelte a mano: solo soci adulti, nessun minore riconoscibile.
+import { Picture } from 'astro:assets';
+import type { Foto } from '../data/foto';
+
+interface Props {
+  foto: Foto;
+  /** Larghezza massima mostrata, in px CSS. */
+  larghezza: number;
+  sizes: string;
+  priorita?: boolean;
+  class?: string;
+}
+
+const { foto, larghezza, sizes, priorita = false, class: classe } = Astro.props;
+const larghezze = [480, 800, larghezza, larghezza * 2].filter(
+  (w, i, tutte) => w <= foto.src.width && tutte.indexOf(w) === i,
+);
+---
+
+<Picture
+  src={foto.src}
+  alt={foto.alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={larghezze.length ? larghezze : [foto.src.width]}
+  sizes={sizes}
+  class:list={['foto', classe]}
+  loading={priorita ? 'eager' : 'lazy'}
+  fetchpriority={priorita ? 'high' : undefined}
+/>

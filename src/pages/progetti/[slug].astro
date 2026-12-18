@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import EventoRiga from '../../components/EventoRiga.astro';
 import Mascotte from '../../components/Mascotte.astro';
 import Icona from '../../components/Icona.astro';
+import Foto from '../../components/Foto.astro';
 import { progetti, type Progetto } from '../../data/progetti';
 import { tutti, oggi } from '../../lib/eventi';
 
@@ -38,7 +39,9 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
           }
         </div>
         {
-          p.immagine ? (
+          p.copertina ? (
+            <Foto foto={p.copertina} larghezza={560} sizes="(width < 52rem) 100vw, 35rem" priorita class="copertina__immagine" />
+          ) : p.immagine ? (
             <Mascotte posa="telefono" larghezza={260} sizes="(width < 48rem) 9rem, 16rem" priorita class="copertina__mascotte" />
           ) : (
             <div class="foto-attesa copertina__foto">
@@ -94,11 +97,23 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     <section class="sezione sezione--pietra" aria-labelledby="galleria-titolo">
       <div class="contenitore">
         <h2 id="galleria-titolo">Galleria</h2>
-        <div class="galleria">
-          <div class="foto-attesa"><strong>Foto</strong><span>Scelte a mano, nessun minore riconoscibile</span></div>
-          <div class="foto-attesa"><strong>Foto</strong><span>Un tavolo durante una partita</span></div>
-          <div class="foto-attesa"><strong>Foto o breve video</strong><span>La sala vista dall’alto</span></div>
-        </div>
+        {
+          p.galleria?.length ? (
+            <ul class="lista-pulita galleria galleria--foto">
+              {p.galleria.map((f) => (
+                <li>
+                  <Foto foto={f} larghezza={400} sizes="(width < 36rem) 100vw, (width < 72rem) 50vw, 25rem" class="galleria__foto" />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="galleria">
+              <div class="foto-attesa"><strong>Foto</strong><span>Scelte a mano, nessun minore riconoscibile</span></div>
+              <div class="foto-attesa"><strong>Foto</strong><span>Un tavolo durante una partita</span></div>
+              <div class="foto-attesa"><strong>Foto o breve video</strong><span>La sala vista dall’alto</span></div>
+            </div>
+          )
+        }
       </div>
     </section>
 
@@ -173,6 +188,13 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     border-color: var(--color-su-scuro-morbido);
   }
 
+  .copertina :global(.copertina__immagine) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
+  }
+
   .copertina :global(.copertina__mascotte) {
     justify-self: center;
     inline-size: 16rem;
@@ -239,6 +261,17 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--s-2);
     margin-block-start: var(--s-3);
+  }
+
+  .galleria--foto {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .galleria :global(.galleria__foto) {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .rete__lista {

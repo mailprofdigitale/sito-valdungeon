@@ -3,6 +3,7 @@
 // scheda mostra uno spazio da riempire.
 import type { ImageMetadata } from 'astro';
 import telefono from '../assets/mascotte/telefono.png';
+import { foto, type Foto } from './foto';
 
 export type Stato = 'in corso' | 'concluso';
 
@@ -27,6 +28,10 @@ export interface Progetto {
   altImmagine?: string;
   /** Cosa mostrerà la foto di copertina quando arriva. */
   fotoAttesa: string;
+  /** Foto vera di copertina, quando c'è. */
+  copertina?: Foto;
+  /** Altre foto per la galleria della scheda. */
+  galleria?: Foto[];
 }
 
 export const progetti: Progetto[] = [
@@ -59,6 +64,8 @@ export const progetti: Progetto[] = [
       { nome: 'Palomar, Casa della Cultura (in alternativa)', comune: 'San Giovanni Valdarno' },
     ],
     fotoAttesa: 'La Sala della Musica con i tavoli pieni, durante il talk o le partite',
+    copertina: foto.ludoCulture1,
+    galleria: [foto.ludoCulture4, foto.ludoCulture3, foto.ludoCulture2, foto.ludoCulture5],
   },
   {
     slug: 'biblioteche-in-gioco',
@@ -92,6 +99,8 @@ export const progetti: Progetto[] = [
       { nome: 'Biblioteca comunale “Marsilio Ficino”', comune: 'Figline e Incisa Valdarno' },
     ],
     fotoAttesa: 'Una sala di biblioteca la sera, con i tavoli pieni di giochi',
+    copertina: foto.bibliotecheInGioco3,
+    galleria: [foto.bibliotecheInGioco2],
   },
   {
     slug: 'playducators',

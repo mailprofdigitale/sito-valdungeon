@@ -7,6 +7,7 @@ import EventoRiga from '../components/EventoRiga.astro';
 import Icona from '../components/Icona.astro';
 import { prossimo, prossimi } from '../lib/eventi';
 import FederLudo from '../components/FederLudo.astro';
+import Foto from '../components/Foto.astro';
 import { attivi, passati } from '../data/progetti';
 import { associazione } from '../data/associazione';
 
@@ -108,10 +109,16 @@ const passi = [
       <h2 id="progetti-titolo" class="progetti__h">Dove portiamo il gioco</h2>
       <div class="progetti">
         <article class="progetto progetto--grande">
-          <div class="foto-attesa progetto__foto">
-            <strong>Foto in arrivo</strong>
-            <span>{principale.fotoAttesa}</span>
-          </div>
+          {
+            principale.copertina ? (
+              <Foto foto={principale.copertina} larghezza={640} sizes="(width < 52rem) 100vw, 40rem" class="progetto__foto progetto__foto--vera" />
+            ) : (
+              <div class="foto-attesa progetto__foto">
+                <strong>Foto in arrivo</strong>
+                <span>{principale.fotoAttesa}</span>
+              </div>
+            )
+          }
           <div class="progetto__testo">
             <p class="progetto__anni">In corso, {principale.anni}</p>
             <h3><a href={percorso(`/progetti/${principale.slug}/`)}>{principale.titolo}</a></h3>
@@ -424,6 +431,13 @@ const passi = [
 
   .progetto__foto {
     min-block-size: 20rem;
+  }
+
+  :global(.progetto__foto--vera) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .progetto__testo {
