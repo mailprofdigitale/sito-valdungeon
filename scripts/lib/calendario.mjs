@@ -21,6 +21,14 @@ const TIPO_DA_ETICHETTA = Object.freeze({
   'evento privato': 'privato',
 });
 
+/** Colonna "Ingresso" del Foglio: vuota = gratuito; un testo che non conosciamo non va mai spacciato per gratis. */
+export function parseIngresso(testo) {
+  const pulito = (testo ?? '').trim().toLowerCase();
+  if (VUOTI.test(pulito) || /^(ingresso )?(gratis|gratuit[oa]|liber[oa])$/.test(pulito)) return 'gratuito';
+  if (/^(solo |per i )?soci$/.test(pulito)) return 'soci';
+  return /^(a )?offerta( libera)?$/.test(pulito) ? 'offerta' : 'contributo';
+}
+
 const VUOTI = /^[\s\-*?]*$/;
 const SI = /^(true|vero|s[iì]|x|1)$/i;
 
@@ -149,6 +157,7 @@ export function normalizzaRiga(riga, indici, sedi) {
     tipi,
     descrizione: [vip ? 'Serata VIP' : '', specifica].filter(Boolean).join('. '),
     link: linkSicuro(cella(riga, indici, 'link')),
+    ingresso: parseIngresso(cella(riga, indici, 'ingresso')),
     annullato: SI.test(cella(riga, indici, 'annullato')),
     progetto: progettoDa(luogo),
   };

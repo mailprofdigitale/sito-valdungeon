@@ -4,11 +4,13 @@ import Base from '../layouts/Base.astro';
 import Mascotte from '../components/Mascotte.astro';
 import CartaSerata from '../components/CartaSerata.astro';
 import EventoRiga from '../components/EventoRiga.astro';
+import NovitaCoperta from '../components/NovitaCoperta.astro';
 import Icona from '../components/Icona.astro';
 import { prossimo, prossimi } from '../lib/eventi';
 import FederLudo from '../components/FederLudo.astro';
 import { attivi, passati } from '../data/progetti';
 import { associazione } from '../data/associazione';
+import { quotaOggi, avvisoQuota } from '../lib/quota';
 
 const inArrivo = prossimi.filter((e) => e.id !== prossimo?.id).slice(0, 4);
 const [principale] = attivi;
@@ -23,8 +25,8 @@ const passi = [
     testo: 'Puoi venire anche da solo: un posto a un tavolo te lo troviamo noi.',
   },
   {
-    titolo: 'È sempre gratis',
-    testo: 'Gli eventi pubblici sono aperti anche a chi non è socio.',
+    titolo: 'Non serve la tessera',
+    testo: 'Gli eventi pubblici sono gratuiti e aperti a tutti. Solo alcune serate per i soci possono chiedere un piccolo contributo.',
   },
 ];
 ---
@@ -32,7 +34,7 @@ const passi = [
 <Base
   senzaBarra
   titolo="Giochi da tavolo nel Valdarno Superiore"
-  descrizione="Serate gratuite di giochi da tavolo, di ruolo e di carte a San Giovanni Valdarno, Montevarchi, Cavriglia e dintorni. Aperte a tutti, anche a chi non ha mai giocato."
+  descrizione="Serate di giochi da tavolo, di ruolo e di carte a San Giovanni Valdarno, Montevarchi, Cavriglia e dintorni. Puoi venire anche se non hai mai giocato."
 >
   <section class="eroe trama" aria-labelledby="eroe-titolo">
     <div class="contenitore eroe__griglia">
@@ -102,6 +104,8 @@ const passi = [
       }
     </div>
   </section>
+
+  <NovitaCoperta />
 
   <section class="sezione" aria-labelledby="progetti-titolo">
     <div class="contenitore">
@@ -185,7 +189,7 @@ const passi = [
       <div>
         <h2 id="socio-titolo">Fai la tessera</h2>
         <p class="socio__testo">
-          Costa 10 € l’anno. Ci aiuti a tenere in piedi l’associazione e puoi venire anche alle attività riservate ai soci.
+          Costa {quotaOggi} € l’anno. {avvisoQuota} Ci aiuti a tenere in piedi l’associazione e puoi venire anche alle attività riservate ai soci.
         </p>
         <div class="socio__azioni">
           <a class="bottone" href={percorso('/diventa-socio/')}>Diventa socio</a>

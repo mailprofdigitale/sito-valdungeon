@@ -3,6 +3,7 @@ import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Mascotte from '../components/Mascotte.astro';
+import { quotaOggi, avvisoQuota } from '../lib/quota';
 
 const serata = [
   { quando: 'Arrivi', testo: 'Da solo, in coppia o con amici. Non serve prenotare, salvo dove la scheda della serata dice il contrario.' },
@@ -14,11 +15,11 @@ const serata = [
 const domande = [
   {
     d: 'Devo essere socio per venire?',
-    r: 'No. Gli eventi pubblici sono aperti a tutti: puoi provare quante volte vuoi prima di decidere se associarti.',
+    r: 'Agli eventi pubblici no, vieni quando vuoi. Alle serate per i soci puoi provare una volta gratis. Se ti trovi bene, fai domanda di ammissione al Direttivo.',
   },
   {
     d: 'Quanto costa?',
-    r: 'Niente: gli eventi pubblici sono sempre gratuiti. Se vuoi sostenerci e partecipare anche alle attività riservate ai soci, la tessera costa 10 € l’anno.',
+    r: `Gli eventi pubblici sono gratuiti. Alcune serate per i soci possono chiedere un piccolo contributo, e in quel caso lo trovi scritto nella scheda. La tessera costa ${quotaOggi} € l’anno. ${avvisoQuota ?? ''}`,
   },
   {
     d: 'Non conosco nessuno. È un problema?',

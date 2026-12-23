@@ -23,6 +23,7 @@ npm run preview    # guarda il sito finale
 | Cosa | File |
 |---|---|
 | Dati dell'associazione (sede, email, PEC, codice fiscale, social, direttivo, partner) | `src/data/associazione.ts` |
+| Quota associativa e data da cui vale | `quota` in `src/data/associazione.ts` |
 | Progetti e rassegne | `src/data/progetti.ts` |
 | Calendario: copia del Google Foglio | `src/data/calendario-foglio.json` |
 | Sedi delle serate (comune, indirizzo) | `src/data/sedi.json` |
@@ -41,7 +42,7 @@ Il Foglio "Calendario impegni ValDungeon" resta l'unica fonte. Al build il sito:
 3. ricava titolo, sede, comune e tipo dal testo di "Luogo" (es. `Mattatoio @ Figline Incisa GN#53` diventa "Game Night #53, Il Mattatoio, Figline e Incisa Valdarno");
 4. crea la pagina di ogni serata, il file `.ics` per "Aggiungi al calendario" e `/calendario.ics` per abbonarsi.
 
-Quando nel Foglio arriveranno le colonne proposte (**Pubblica**, **Tipo**, **Sede**, **Link**, **Annullato**) il sito le usa già: con "Pubblica" presente vanno online solo le righe spuntate; "Tipo" sostituisce l'indovinello sul testo.
+Quando nel Foglio arriveranno le colonne proposte (**Pubblica**, **Tipo**, **Sede**, **Link**, **Ingresso**, **Annullato**) il sito le usa già: con "Pubblica" presente vanno online solo le righe spuntate; "Tipo" sostituisce l'indovinello sul testo; "Ingresso" accetta `Gratuito`, `Offerta libera`, `Soci` (riservata, senza contributo) o `Contributo` (riservata, con contributo; vuota vale gratuito).
 
 Per leggerlo dal Foglio: in Google Fogli, *File › Condividi › Pubblica sul web › Foglio1 › CSV*, oppure un link di esportazione `.../export?format=csv&gid=0` se il foglio è condiviso in lettura. Poi:
 

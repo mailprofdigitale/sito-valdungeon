@@ -24,6 +24,13 @@ const progetto = evento.progetto
   : undefined;
 const linkProgetto = progetto && 'perche' in progetto ? `/progetti/${progetto.slug}/` : `/progetti/#${progetto?.slug}`;
 const altre = prossimi.filter((e) => e.id !== evento.id).slice(0, 3);
+const gratuito = evento.ingresso === 'gratuito';
+const INGRESSO = {
+  gratuito: 'Gratuito, aperto anche a chi non è socio.',
+  offerta: 'A offerta libera, aperto anche a chi non è socio.',
+  soci: 'Serata per i soci. Se non sei socio, puoi provare una volta gratis.',
+  contributo: 'Serata per i soci, con un piccolo contributo. Se non sei socio, la prima volta è gratis.',
+};
 const tempo = intervalloSchema(evento);
 const indirizzoPagina = new URL(Astro.url.pathname, SITO_URL).href;
 
@@ -50,15 +57,17 @@ const jsonLd = {
   },
   image: new URL('img/condivisione.jpg', SITO_URL).href,
   description: evento.descrizione || descrizione,
-  // Le serate pubbliche sono gratuite e aperte a tutti.
-  isAccessibleForFree: true,
-  offers: {
-    '@type': 'Offer',
-    price: 0,
-    priceCurrency: 'EUR',
-    availability: 'https://schema.org/InStock',
-    url: indirizzoPagina,
-  },
+  // Gratis ai motori di ricerca solo se la serata lo è.
+  ...(gratuito && {
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      url: indirizzoPagina,
+    },
+  }),
   organizer: { '@id': ID_ORGANIZZAZIONE },
 };
 ---
@@ -108,9 +117,7 @@ const jsonLd = {
           </div>
           <div>
             <dt><Icona nome="dado" />Ingresso</dt>
-            <dd>
-              Gratuito, aperto anche a chi non è socio.
-            </dd>
+            <dd>{INGRESSO[evento.ingresso]}</dd>
           </div>
         </dl>
 
