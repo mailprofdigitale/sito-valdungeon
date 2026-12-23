@@ -3,22 +3,23 @@
 // che cosa c'è sotto non va scritto qui, il repository è pubblico.
 import Mascotte from './Mascotte.astro';
 
-const risposte = [
-  'Ehi, piano! Non è ancora il momento.',
-  'Ancora tu? Il telo resta giù.',
-  'Va bene, un indizio: là sotto si gioca.',
+// A ogni clic: la scritta del bottone e la risposta che dà. Dopo l'ultima si ricomincia.
+const passi = [
+  { bottone: 'Sbircia sotto il telo', risposta: 'Ehi, piano! Non è ancora il momento.' },
+  { bottone: 'Non hai capito?', risposta: 'Ancora tu? Il telo resta giù.' },
+  { bottone: 'Vuoi un indizio?', risposta: 'Va bene, un indizio: là sotto si gioca.' },
 ];
 ---
 
 <section class="sezione sezione--scura novita trama" aria-labelledby="novita-titolo">
   <div class="contenitore novita__griglia">
     <div>
-      <h2 id="novita-titolo">Qui sotto c’è una novità</h2>
+      <h2 id="novita-titolo">Qui sotto c’è una bellissima novità</h2>
       <p class="novita__testo">
         È troppo grande per stare in una scatola, così ci abbiamo messo sopra un telo. Lo togliamo quando è il momento.
       </p>
-      <button class="bottone" type="button" data-sbircia data-risposte={JSON.stringify(risposte)} hidden>
-        Sbircia sotto il telo
+      <button class="bottone" type="button" data-sbircia data-passi={JSON.stringify(passi)} hidden>
+        {passi[0].bottone}
       </button>
       <p class="novita__risposta" role="status" data-risposta></p>
     </div>
@@ -65,14 +66,15 @@ const risposte = [
   const risposta = document.querySelector<HTMLElement>('[data-risposta]');
 
   if (bottone && scena && risposta) {
-    const risposte: string[] = JSON.parse(bottone.dataset.risposte ?? '[]');
-    let volte = 0;
+    const passi: { bottone: string; risposta: string }[] = JSON.parse(bottone.dataset.passi ?? '[]');
+    let passo = 0;
     let timer: number | undefined;
 
     bottone.hidden = false;
     bottone.addEventListener('click', () => {
-      risposta.textContent = risposte[volte % risposte.length] ?? '';
-      volte += 1;
+      risposta.textContent = passi[passo].risposta;
+      passo = (passo + 1) % passi.length;
+      bottone.textContent = passi[passo].bottone;
       scena.classList.add('sbirciata');
       window.clearTimeout(timer);
       timer = window.setTimeout(() => scena.classList.remove('sbirciata'), DURATA_SBIRCIATA);
