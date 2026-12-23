@@ -1,8 +1,6 @@
 // Progetti e rassegne. Testi dalla guida dell'associazione; i numeri sono
-// solo quelli scritti nella guida. Dove mancano le foto la
-// scheda mostra uno spazio da riempire.
-import type { ImageMetadata } from 'astro';
-import telefono from '../assets/mascotte/telefono.png';
+// solo quelli scritti nella guida.
+import { foto, type Foto } from './foto';
 
 export type Stato = 'in corso' | 'concluso';
 
@@ -22,11 +20,12 @@ export interface Progetto {
   linkEsterno?: { testo: string; url: string };
   /** Dicitura obbligatoria del finanziatore, riportata così com'è. */
   finanziamento?: string;
-  /** Illustrazione al posto della foto, finché non arrivano le foto vere. */
-  immagine?: ImageMetadata;
-  altImmagine?: string;
-  /** Cosa mostrerà la foto di copertina quando arriva. */
-  fotoAttesa: string;
+  /** Foto in testa alla scheda del progetto. */
+  copertina: Foto;
+  /** Foto per l'elenco dei progetti, se diversa dalla copertina. */
+  fotoElenco?: Foto;
+  /** Altre foto per la galleria della scheda. */
+  galleria?: Foto[];
 }
 
 export const progetti: Progetto[] = [
@@ -58,7 +57,8 @@ export const progetti: Progetto[] = [
       { nome: 'Sala della Musica “G. Fineschi”', comune: 'San Giovanni Valdarno' },
       { nome: 'Palomar, Casa della Cultura (in alternativa)', comune: 'San Giovanni Valdarno' },
     ],
-    fotoAttesa: 'La Sala della Musica con i tavoli pieni, durante il talk o le partite',
+    copertina: foto.ludoCulture1,
+    galleria: [foto.ludoCulture4, foto.ludoCulture3, foto.ludoCulture2, foto.ludoCulture5],
   },
   {
     slug: 'biblioteche-in-gioco',
@@ -91,7 +91,8 @@ export const progetti: Progetto[] = [
       { nome: 'Biblioteca comunale “Le Fornaci”', comune: 'Terranuova Bracciolini' },
       { nome: 'Biblioteca comunale “Marsilio Ficino”', comune: 'Figline e Incisa Valdarno' },
     ],
-    fotoAttesa: 'Una sala di biblioteca la sera, con i tavoli pieni di giochi',
+    copertina: foto.bibliotecheInGioco3,
+    galleria: [foto.bibliotecheInGioco1, foto.bibliotecheInGioco2],
   },
   {
     slug: 'playducators',
@@ -115,7 +116,7 @@ export const progetti: Progetto[] = [
     ],
     finanziamento:
       'Iniziativa realizzata grazie al bando “Siete Presente. Con i giovani per ripartire - 2024”, a valere sul progetto “Giovanisì.it” promosso dal Cesvot e finanziato da Regione Toscana - Giovanisì, in accordo con la Presidenza del Consiglio dei Ministri Dipartimento per le Politiche Giovanili e il Servizio Civile Universale, con il contributo della Fondazione CR Firenze.',
-    fotoAttesa: 'I giovani facilitatori che spiegano un gioco a un tavolo',
+    copertina: foto.playducators1,
   },
   {
     slug: 'dice-tales',
@@ -134,9 +135,8 @@ export const progetti: Progetto[] = [
     resta: null,
     rete: [{ ruolo: 'In onda su', nomi: ['RadioAnimati', 'Spotify', 'Apple Podcasts'] }],
     linkEsterno: { testo: 'Ascolta Dice Tales su RadioAnimati', url: 'https://radioanimati.it/shows/dice-tales/' },
-    fotoAttesa: 'La copertina del podcast o i conduttori al microfono',
-    immagine: telefono,
-    altImmagine: 'Il cinghiale di ValDungeon guarda il telefono sorridendo',
+    copertina: foto.diceTalesCopertina,
+    fotoElenco: foto.diceTalesConduttori,
   },
   {
     slug: 'gamin-palomar',
@@ -154,7 +154,8 @@ export const progetti: Progetto[] = [
     resta: null,
     rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri&LiberiScacchi'] }],
     luoghi: [{ nome: 'Palomar, Casa della Cultura', comune: 'San Giovanni Valdarno' }],
-    fotoAttesa: 'Un pomeriggio di gioco nelle sale di Palomar',
+    copertina: foto.gaminPalomar2,
+    galleria: [foto.gaminPalomar1, foto.gaminPalomar3],
   },
 ];
 

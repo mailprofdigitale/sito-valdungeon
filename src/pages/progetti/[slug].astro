@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EventoRiga from '../../components/EventoRiga.astro';
-import Mascotte from '../../components/Mascotte.astro';
 import Icona from '../../components/Icona.astro';
+import Foto from '../../components/Foto.astro';
 import { progetti, type Progetto } from '../../data/progetti';
 import { tutti, oggi } from '../../lib/eventi';
 
@@ -37,16 +37,7 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
             )
           }
         </div>
-        {
-          p.immagine ? (
-            <Mascotte posa="telefono" larghezza={260} sizes="(width < 48rem) 9rem, 16rem" priorita class="copertina__mascotte" />
-          ) : (
-            <div class="foto-attesa copertina__foto">
-              <strong>Foto di copertina</strong>
-              <span>{p.fotoAttesa}</span>
-            </div>
-          )
-        }
+        <Foto foto={p.copertina} larghezza={560} sizes="(width < 52rem) 100vw, 35rem" priorita class="copertina__immagine" />
       </div>
     </header>
 
@@ -91,16 +82,22 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
       </div>
     </section>
 
-    <section class="sezione sezione--pietra" aria-labelledby="galleria-titolo">
-      <div class="contenitore">
-        <h2 id="galleria-titolo">Galleria</h2>
-        <div class="galleria">
-          <div class="foto-attesa"><strong>Foto</strong><span>Scelte a mano, nessun minore riconoscibile</span></div>
-          <div class="foto-attesa"><strong>Foto</strong><span>Un tavolo durante una partita</span></div>
-          <div class="foto-attesa"><strong>Foto o breve video</strong><span>La sala vista dall’alto</span></div>
-        </div>
-      </div>
-    </section>
+    {
+      p.galleria && (
+        <section class="sezione sezione--pietra" aria-labelledby="galleria-titolo">
+          <div class="contenitore">
+            <h2 id="galleria-titolo">Galleria</h2>
+            <ul class="lista-pulita galleria">
+              {p.galleria.map((f) => (
+                <li>
+                  <Foto foto={f} larghezza={400} sizes="(width < 36rem) 100vw, (width < 72rem) 50vw, 25rem" class="galleria__foto" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
 
     <section class="sezione" aria-labelledby="rete-titolo">
       <div class="contenitore rete">
@@ -116,7 +113,6 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
               ))
             }
           </dl>
-          <p class="rete__loghi"><span class="da-completare">loghi di partner ed enti da ricevere</span></p>
         </div>
       </div>
     </section>
@@ -168,14 +164,11 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     margin-block-start: var(--s-3);
   }
 
-  .copertina__foto {
-    min-block-size: 20rem;
-    border-color: var(--color-su-scuro-morbido);
-  }
-
-  .copertina :global(.copertina__mascotte) {
-    justify-self: center;
-    inline-size: 16rem;
+  .copertina :global(.copertina__immagine) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .racconto__finanziamento {
@@ -236,9 +229,16 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
 
   .galleria {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     gap: var(--s-2);
     margin-block-start: var(--s-3);
+  }
+
+  .galleria :global(.galleria__foto) {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .rete__lista {
@@ -260,10 +260,6 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     font-weight: 700;
   }
 
-  .rete__loghi {
-    margin-block-start: var(--s-2);
-  }
-
   .date {
     display: grid;
     gap: 0.25rem;
@@ -274,14 +270,6 @@ const svolti = eventi.filter((e) => e.data < oggi).reverse();
     .copertina__griglia,
     .racconto__griglia {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .copertina__foto {
-      min-block-size: 12rem;
-    }
-
-    .copertina :global(.copertina__mascotte) {
-      inline-size: 9rem;
     }
 
     .numeri__lista {
