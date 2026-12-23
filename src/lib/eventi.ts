@@ -17,6 +17,7 @@ export interface Evento {
   tipi: (keyof typeof TIPI)[];
   descrizione: string;
   link: string | null;
+  ingresso: 'gratuito' | 'offerta' | 'soci' | 'contributo';
   annullato: boolean;
   progetto: string | null;
 }

@@ -1,0 +1,155 @@
+---
+// Una novità ancora sotto il telo. Il bottone alza l'orlo per un attimo e basta:
+// che cosa c'è sotto non va scritto qui, il repository è pubblico.
+import Mascotte from './Mascotte.astro';
+
+// A ogni clic: la scritta del bottone e la risposta che dà. Dopo l'ultima si ricomincia.
+const passi = [
+  { bottone: 'Sbircia sotto il telo', risposta: 'Ehi, piano! Non è ancora il momento.' },
+  { bottone: 'Non hai capito?', risposta: 'Ancora tu? Il telo resta giù.' },
+  { bottone: 'Vuoi un indizio?', risposta: 'Va bene, un indizio: là sotto si gioca.' },
+];
+---
+
+<section class="sezione sezione--scura novita trama" aria-labelledby="novita-titolo">
+  <div class="contenitore novita__griglia">
+    <div>
+      <h2 id="novita-titolo">Qui sotto c’è una bellissima novità</h2>
+      <p class="novita__testo">
+        È troppo grande per stare in una scatola, così ci abbiamo messo sopra un telo. Lo togliamo quando è il momento.
+      </p>
+      <button class="bottone" type="button" data-sbircia data-passi={JSON.stringify(passi)} hidden>
+        {passi[0].bottone}
+      </button>
+      <p class="novita__risposta" role="status" data-risposta></p>
+    </div>
+    <div class="novita__scena" data-scena>
+      <svg viewBox="0 0 480 400" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="novita-luce" cx="0.5" cy="1" r="0.75">
+            <stop offset="0" stop-color="var(--color-arancio-chiaro)" />
+            <stop offset="1" stop-color="var(--color-notte)" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="240" cy="374" rx="226" ry="20" fill="var(--color-notte)" />
+        <path d="M78 362V230H402V362Z" fill="url(#novita-luce)" />
+        <g class="novita__occhi" fill="var(--color-superficie)">
+          <circle cx="222" cy="336" r="11" />
+          <circle cx="258" cy="336" r="11" />
+          <g fill="var(--color-notte)">
+            <circle cx="224" cy="337" r="5" />
+            <circle cx="260" cy="337" r="5" />
+          </g>
+        </g>
+        <g class="novita__telo">
+          <path
+            d="M240 34C262 36 276 60 300 82C340 118 384 142 408 172C424 194 422 250 432 300C438 332 446 356 452 372C430 388 414 362 392 372C368 384 354 392 332 376C312 362 296 372 276 380C254 388 238 366 216 374C194 384 178 390 156 376C136 364 120 374 100 382C78 388 60 380 30 372C40 350 44 326 50 296C58 250 56 196 74 170C98 140 142 116 180 82C204 60 218 34 240 34Z"
+            fill="var(--color-arancio)"
+          />
+          <g fill="var(--color-notte)" opacity="0.2">
+            <path d="M240 34C234 130 206 260 216 374C194 384 178 390 156 376C176 270 214 130 240 34Z" />
+            <path d="M300 82C318 180 320 290 332 376C312 362 296 372 276 380C290 280 300 170 300 82Z" />
+            <path d="M408 172C396 240 384 310 392 372C414 362 430 388 452 372C440 340 434 316 430 284C422 240 424 194 408 172Z" />
+            <path d="M74 170C88 230 88 310 100 382C78 388 60 380 30 372C48 330 50 270 58 226C60 200 64 184 74 170Z" />
+          </g>
+        </g>
+      </svg>
+      <Mascotte posa="stupito" larghezza={190} sizes="(width < 48rem) 7rem, 12rem" decorativa class="novita__mascotte" />
+    </div>
+  </div>
+</section>
+
+<script>
+  const DURATA_SBIRCIATA = 2200;
+  const bottone = document.querySelector<HTMLButtonElement>('[data-sbircia]');
+  const scena = document.querySelector<HTMLElement>('[data-scena]');
+  const risposta = document.querySelector<HTMLElement>('[data-risposta]');
+
+  if (bottone && scena && risposta) {
+    const passi: { bottone: string; risposta: string }[] = JSON.parse(bottone.dataset.passi ?? '[]');
+    let passo = 0;
+    let timer: number | undefined;
+
+    bottone.hidden = false;
+    bottone.addEventListener('click', () => {
+      risposta.textContent = passi[passo].risposta;
+      passo = (passo + 1) % passi.length;
+      bottone.textContent = passi[passo].bottone;
+      scena.classList.add('sbirciata');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => scena.classList.remove('sbirciata'), DURATA_SBIRCIATA);
+    });
+  }
+</script>
+
+<style>
+  .novita__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .novita__testo {
+    margin-block: var(--s-3);
+    max-inline-size: 40ch;
+    font-size: 1.15rem;
+  }
+
+  .novita .bottone[hidden] {
+    display: none;
+  }
+
+  .novita__risposta {
+    min-block-size: 1.6em;
+    margin-block-start: var(--s-2);
+    color: var(--color-su-scuro-morbido);
+  }
+
+  .novita__scena {
+    position: relative;
+    padding-inline-start: 5rem;
+  }
+
+  .novita__scena svg {
+    inline-size: 100%;
+  }
+
+  .novita__telo {
+    transform-origin: 50% 0;
+    transition: transform 500ms var(--curva);
+  }
+
+  .sbirciata .novita__telo {
+    transform: scaleY(0.8);
+  }
+
+  .novita__scena :global(.novita__mascotte) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 10rem;
+    filter: var(--ombra-mascotte);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .novita__telo {
+      transition: none;
+    }
+  }
+
+  @media (width < 52rem) {
+    .novita__griglia {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-4);
+    }
+
+    .novita__scena {
+      padding-inline-start: 3rem;
+    }
+
+    .novita__scena :global(.novita__mascotte) {
+      inline-size: 7rem;
+    }
+  }
+</style>

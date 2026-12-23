@@ -17,6 +17,8 @@ export const associazione = {
   },
   statutoUrl:
     'https://docs.google.com/document/d/e/2PACX-1vSzO4zfnF8NIDbSQ1qwsygtdbw_a6SKstQxG_BNE7RCB34LUFZVWHg17sMkT79oyLQdZXRoeSxMOV4I/pub',
+  /** Quota associativa annuale in euro: quella nuova vale dalla data `dal`. */
+  quota: { precedente: 10, nuova: 25, dal: '2027-01-01' },
   tesseramentoUrl: 'https://valdungeon.s2.yapla.com/it/area-membri/adhesion/',
   social: {
     facebook: 'https://www.facebook.com/valdungeon',

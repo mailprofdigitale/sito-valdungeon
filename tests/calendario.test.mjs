@@ -87,6 +87,17 @@ test('con la colonna Pubblica passano solo le righe spuntate', () => {
   assert.deepEqual(eventi[0].tipi, ['gdr']);
 });
 
+test('senza indicazioni l’ingresso è gratuito, un testo sconosciuto non lo è mai', () => {
+  const riga = (ingresso) => ['11/12/2026', 'venerdì', 'Conkarma GN#', '', '', ingresso];
+  const eventi = eventiDaFoglio(
+    [[...INTESTAZIONI, 'Ingresso'], riga('Gratuito'), riga('offerta libera'), riga('Contributo'), riga(''), riga('5 euro'), riga('Soci'), riga('Ingresso gratuito')],
+    sedi,
+  );
+  assert.deepEqual(eventi.map((e) => e.ingresso), ['gratuito', 'offerta', 'contributo', 'gratuito', 'contributo', 'soci', 'gratuito']);
+  const [senzaColonna] = eventiDaFoglio([INTESTAZIONI, ['11/12/2026', 'venerdì', 'Conkarma GN#']], sedi);
+  assert.equal(senzaColonna.ingresso, 'gratuito');
+});
+
 test('gli id restano unici anche con due eventi uguali nello stesso giorno', () => {
   const riga = ['4/12/2026', 'venerdì', 'LudoCulture @ San Giovanni Valdarno'];
   const eventi = eventiDaFoglio([INTESTAZIONI, riga, riga], sedi);

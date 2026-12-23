@@ -1,5 +1,6 @@
 ---
 import { percorso } from '../lib/percorso';
+import { quotaOggi, avvisoQuota } from '../lib/quota';
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Icona from '../components/Icona.astro';
@@ -11,7 +12,7 @@ import { associazione } from '../data/associazione';
   descrizione="Come diventare soci di ValDungeon APS: perché associarsi, la quota, il modulo di adesione online, il volontariato come dimostratori e le donazioni."
 >
   <Intestazione titolo="Tieni aperto il tavolo" posa="regalo">
-    Giocare con noi non richiede la tessera. Associarsi vuol dire sostenere l’associazione e partecipare a tutte le sue attività.
+    Agli eventi pubblici si gioca anche senza tessera. Associarsi vuol dire sostenere l’associazione e partecipare a tutte le sue attività.
   </Intestazione>
 
   <section class="sezione" aria-labelledby="perche-titolo">
@@ -26,7 +27,11 @@ import { associazione } from '../data/associazione';
       </div>
       <aside class="iscrizione" aria-labelledby="iscrizione-titolo">
         <h2 id="iscrizione-titolo">Iscriviti online</h2>
-        <p class="iscrizione__quota">Quota annuale: <strong>10 €</strong></p>
+        <p class="iscrizione__quota">Quota annuale: <strong>{quotaOggi} €</strong></p>
+        {avvisoQuota && <p>{avvisoQuota}</p>}
+        <p>
+          Se vuoi prima provare, la prima serata è gratis.
+        </p>
         <p>Il modulo è su Yapla, la piattaforma che usiamo per il tesseramento, e si apre in una nuova scheda.</p>
         <a class="bottone" href={associazione.tesseramentoUrl} target="_blank" rel="noopener">
           Compila il modulo di adesione<span class="sr-only"> (nuova scheda, sito Yapla)</span>
