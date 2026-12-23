@@ -2,6 +2,7 @@
 import { percorso } from '../../lib/percorso';
 import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
+import Foto from '../../components/Foto.astro';
 import { attivi, passati, ricorrenti } from '../../data/progetti';
 ---
 
@@ -20,10 +21,7 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
         {
           attivi.map((p, i) => (
             <li class:list={['voce', { 'voce--rovescia': i % 2 === 1 }]}>
-              <div class="foto-attesa voce__foto">
-                <strong>Foto in arrivo</strong>
-                <span>{p.fotoAttesa}</span>
-              </div>
+              <Foto foto={p.fotoElenco ?? p.copertina} larghezza={600} sizes="(width < 52rem) 100vw, 40vw" class="voce__foto" />
               <div class="voce__testo">
                 <p class="voce__meta">
                   {p.anni}, {p.ambito.toLowerCase()}
@@ -91,7 +89,7 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
     margin-block-start: var(--s-4);
   }
 
-  .voce--rovescia .voce__foto {
+  .voce--rovescia :global(picture) {
     order: 2;
   }
 
@@ -141,8 +139,11 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
     gap: var(--s-5);
   }
 
-  .voce__foto {
-    min-block-size: 22rem;
+  .voce :global(.voce__foto) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .voce__testo {
@@ -197,12 +198,8 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
       gap: var(--s-3);
     }
 
-    .voce--rovescia .voce__foto {
+    .voce--rovescia :global(picture) {
       order: 0;
-    }
-
-    .voce__foto {
-      min-block-size: 13rem;
     }
   }
 </style>
