@@ -1,6 +1,7 @@
 // Foto degli eventi, scelte e approvate da Alessandro (dic 2026).
 // Regola dell'associazione: liberatorie solo per i soci adulti; dove servono,
-// i volti dei bambini sono sfocati nel file.
+// i volti dei bambini sono sfocati nel file. Il repository è pubblico: prima di
+// caricare una foto nuova, sfocare i minori.
 // I file in src/assets/foto sono già ridotti a 2000 px e senza dati EXIF.
 import type { ImageMetadata } from 'astro';
 import ludoCulture1 from '../assets/foto/ludo-culture-1.jpg';
@@ -52,12 +53,10 @@ export const foto = {
     src: gaminPalomar1,
     alt: 'La sala grande di Palomar vista dal ballatoio, con tanti tavoli di gioco e lo schermo con la locandina di GamIN’ Palomar',
   },
-  // Versione con i volti dei bambini sfocati, fornita da Alessandro.
   gaminPalomar2: {
     src: gaminPalomar2,
     alt: 'La sala di Palomar con il ballatoio in ferro, piena di persone sedute ai tavoli a giocare',
   },
-  // Volti dei bambini sfocati nel file, su richiesta di Alessandro.
   gaminPalomar3: {
     src: gaminPalomar3,
     alt: 'Tavoli di gioco di ruolo e da tavolo nella sala di Palomar, con la locandina di GamIN’ Palomar sullo schermo',
@@ -70,7 +69,6 @@ export const foto = {
     src: playducators1,
     alt: 'Ragazze e ragazzi ai tavoli di gioco in una sala con le pareti dipinte di arancio e di blu',
   },
-  // Versione con i volti dei bambini sfocati, fornita da Alessandro.
   bibliotecheInGioco2: {
     src: bibliotecheInGioco2,
     alt: 'Un volontario saluta a braccia alzate in una sala con le travi di legno, dietro di lui i tavoli pieni di giocatori',
