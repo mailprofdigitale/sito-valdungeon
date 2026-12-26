@@ -1,0 +1,126 @@
+---
+import { percorso } from '../lib/percorso';
+import Base from '../layouts/Base.astro';
+import Intestazione from '../components/Intestazione.astro';
+import SchedaGioco from '../components/SchedaGioco.astro';
+import { categorie } from '../data/ludoteca';
+---
+
+<Base
+  titolo="La nostra ludoteca"
+  descrizione="Alcuni dei giochi da tavolo che trovi alle serate di ValDungeon, divisi per tipo, con manuale e videotutorial in italiano per impararli prima."
+>
+  <Intestazione titolo="La nostra ludoteca" posa="pila-giochi">
+    Qui trovi solo alcuni dei nostri giochi, per farti un’idea di che cosa si gioca a una serata. Le regole te le spieghiamo noi al
+    tavolo, ma se vuoi puoi impararle prima.
+  </Intestazione>
+
+  <nav class="sezione tipi" aria-labelledby="tipi-titolo">
+    <div class="contenitore">
+      <h2 id="tipi-titolo">Che tipo di gioco cerchi?</h2>
+      <ul class="lista-pulita tipi__lista">
+        {categorie.map((c) => <li><a href={`#${c.id}`}>{c.nome}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  {
+    categorie.map((c, i) => (
+      <section id={c.id} class:list={['sezione', { 'sezione--pietra': i % 2 === 0 }]} aria-labelledby={`${c.id}-titolo`}>
+        <div class="contenitore">
+          <div class="tipo">
+            <h2 id={`${c.id}-titolo`}>{c.nome}</h2>
+            <div class="prosa">
+              {c.definizione.map((d) => (
+                <p>{d}</p>
+              ))}
+            </div>
+          </div>
+          <ul class="lista-pulita schede">
+            {c.giochi.map((g) => (
+              <li>
+                <SchedaGioco gioco={g} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="sezione sezione--scura" aria-labelledby="prova-titolo">
+    <div class="contenitore prova">
+      <h2 id="prova-titolo">Vuoi provarne uno?</h2>
+      <p>Guarda quando ci vediamo. Se c’è un gioco che ti incuriosisce, scrivici prima e cerchiamo di portarlo.</p>
+      <div class="prova__azioni">
+        <a class="bottone" href={percorso('/calendario/')}>Vai al calendario</a>
+        <a class="bottone bottone--contorno" href={percorso('/contatti/')}>Scrivici</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tipi {
+    padding-block-end: var(--s-5);
+  }
+
+  .tipi__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    margin-block-start: var(--s-3);
+  }
+
+  .tipi__lista a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 3rem;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid var(--color-scuro);
+    border-radius: var(--raggio-piccolo);
+    color: var(--color-scuro);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tipi__lista a:hover {
+    background: var(--color-scuro);
+    color: var(--color-su-scuro);
+  }
+
+  .tipo {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .schede {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--s-3);
+    margin-block-start: var(--s-4);
+  }
+
+  .schede > li {
+    display: grid;
+  }
+
+  .prova p {
+    margin-block: var(--s-2) var(--s-3);
+    max-inline-size: 52ch;
+    font-size: 1.15rem;
+  }
+
+  .prova__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  @media (width < 52rem) {
+    .tipo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+# Immagini della ludoteca
+
+Metti qui le immagini, il sito le mostra da solo nella scheda giusta:
+
+- `<id>-copertina.jpg`: la scatola del gioco
+- `<id>-tavolo-1.jpg`, `<id>-tavolo-2.jpg`: il gioco sul tavolo
+
+L'`<id>` è quello scritto in `src/data/ludoteca.ts` (es. `kingdomino-copertina.jpg`).
+
+Il repository è pubblico: solo foto nostre o immagini che abbiamo il permesso di usare, larghe al massimo 2000 px, senza dati EXIF e senza minori riconoscibili.
