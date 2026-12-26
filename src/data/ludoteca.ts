@@ -234,7 +234,7 @@ export const categorie: Categoria[] = [
     id: 'american',
     nome: 'American',
     definizione: [
-      'Qui conta soprattutto la storia. Sei un bandito, un esploratore, il capo di una casata, e al tavolo ci si attacca, ci si tradisce e si tifa per un colpo di fortuna.',
+      'Qui conta soprattutto la storia. Sei un bandito sul treno o un esploratore in fuga da un’isola, e al tavolo ci si attacca, ci si tradisce e si tifa per un colpo di fortuna.',
       'Il caso pesa più che negli altri giochi: un piano perfetto può saltare per una carta. Il nome viene dagli Stati Uniti, dove questo modo di giocare è nato, ma oggi se ne fanno ovunque.',
     ],
     giochi: [
@@ -258,15 +258,6 @@ export const categorie: Categoria[] = [
         ],
         video: { canale: 'Boardgamer di Montagna', url: youtube('3srolpRKO44') },
       },
-      {
-        id: 'dune-imperium',
-        titolo: 'Dune: Imperium',
-        giocatori: '1-4',
-        durata: '60-120 minuti',
-        descrizione: 'Le grandi casate si contendono il pianeta di Dune tra alleanze e battaglie. È il più impegnativo dei tre, con molta strategia alla tedesca.',
-        manuali: [italiano(`${ASMODEE}/2022/09/Dune_Imperium_ITA.pdf`)],
-        video: { canale: 'Tiki Cafe', url: youtube('mObFjs1_RpA') },
-      },
     ],
   },
   {
@@ -285,6 +276,15 @@ export const categorie: Categoria[] = [
         descrizione: 'Nella Spagna del Quattrocento mandi i tuoi cavalieri nelle regioni: in ognuna fa più punti chi ne ha di più.',
         manuali: [inglese(`${HANS}/wp-content/uploads/2023/07/ElGrande_2023_rule_EN_20-07-23-komprimiert.pdf`)],
         video: { canale: 'Miss Meeple', url: youtube('1PFGi4G7MiU') },
+      },
+      {
+        id: 'dune-imperium',
+        titolo: 'Dune: Imperium',
+        giocatori: '1-4',
+        durata: '60-120 minuti',
+        descrizione: 'Le grandi casate si contendono il pianeta di Dune. Mandi i tuoi agenti sul tabellone, compri carte sempre migliori e cerchi alleati prima della battaglia.',
+        manuali: [italiano(`${ASMODEE}/2022/09/Dune_Imperium_ITA.pdf`)],
+        video: { canale: 'Tiki Cafe', url: youtube('mObFjs1_RpA') },
       },
       {
         id: 'brass-birmingham',
