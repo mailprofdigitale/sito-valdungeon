@@ -10,9 +10,14 @@ interface Props {
 }
 const { gioco: g } = Astro.props;
 const { copertina, tavolo } = immaginiDi(g.id);
+const creditiFoto = tavolo.flatMap(({ credito }) => (credito ? [credito] : []));
 const immagini = [
   ...(copertina ? [{ src: copertina, alt: `La scatola di ${g.titolo}`, tipo: 'copertina' }] : []),
-  ...tavolo.map((src) => ({ src, alt: `${g.titolo} sul tavolo durante una partita`, tipo: 'tavolo' })),
+  ...tavolo.map(({ src, credito }) => ({
+    src,
+    alt: credito?.alt ?? `${g.titolo} sul tavolo durante una partita`,
+    tipo: 'tavolo',
+  })),
 ];
 ---
 
@@ -34,6 +39,20 @@ const immagini = [
         ))}
       </div>
     )
+  }
+  {
+    creditiFoto.map((c) => (
+      <p class="scheda__credito">
+        <a href={c.fonte} target="_blank" rel="noopener">
+          Foto<span class="sr-only"> di {g.titolo} (nuova scheda)</span>
+        </a>{' '}
+        di {c.autore},{' '}
+        <a href={c.licenzaUrl} target="_blank" rel="noopener">
+          {c.licenza}<span class="sr-only"> (nuova scheda)</span>
+        </a>
+        , ridimensionata e ritagliata
+      </p>
+    ))
   }
   <h3>{g.titolo}</h3>
   {g.livello && <p class="scheda__livello">{g.livello}</p>}
@@ -120,6 +139,11 @@ const immagini = [
 
   .scheda__immagini :global(.scheda__immagine--copertina) {
     object-fit: contain;
+  }
+
+  .scheda__credito {
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
   }
 
   .scheda__livello {

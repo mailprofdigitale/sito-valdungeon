@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import { crediti } from '../data/creditiLudoteca';
 
 const file = import.meta.glob<{ default: ImageMetadata }>('../assets/ludoteca/*.{jpg,jpeg,png,webp}', { eager: true });
 
@@ -13,6 +14,6 @@ const perNome = Object.entries(file)
 export function immaginiDi(id: string) {
   return {
     copertina: perNome.find((f) => f.nome === `${id}-copertina`)?.src,
-    tavolo: perNome.filter((f) => f.nome.startsWith(`${id}-tavolo`)).map((f) => f.src),
+    tavolo: perNome.filter((f) => f.nome.startsWith(`${id}-tavolo`)).map((f) => ({ src: f.src, credito: crediti[f.nome] })),
   };
 }
