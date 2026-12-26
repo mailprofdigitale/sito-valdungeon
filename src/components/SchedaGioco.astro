@@ -1,0 +1,209 @@
+---
+// Scheda di un gioco della ludoteca. Le immagini compaiono solo se ci sono i file.
+import { Picture } from 'astro:assets';
+import Icona from './Icona.astro';
+import { immaginiDi } from '../lib/immaginiLudoteca';
+import type { Gioco } from '../data/ludoteca';
+
+interface Props {
+  gioco: Gioco;
+}
+const { gioco: g } = Astro.props;
+const { copertina, tavolo } = immaginiDi(g.id);
+const creditiFoto = tavolo.flatMap(({ credito }) => (credito ? [credito] : []));
+const immagini = [
+  ...(copertina ? [{ src: copertina, alt: `La scatola di ${g.titolo}`, tipo: 'copertina' }] : []),
+  ...tavolo.map(({ src, credito }) => ({
+    src,
+    alt: credito?.alt ?? `${g.titolo} sul tavolo durante una partita`,
+    tipo: 'tavolo',
+  })),
+];
+---
+
+<article class="scheda" id={g.id}>
+  {
+    immagini.length > 0 && (
+      <div class="scheda__immagini">
+        {immagini.map((im) => (
+          <Picture
+            src={im.src}
+            alt={im.alt}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[360, 720].filter((w) => w <= im.src.width).concat(im.src.width < 360 ? [im.src.width] : [])}
+            sizes="(width < 48rem) 90vw, 22rem"
+            loading="lazy"
+            class={`scheda__immagine scheda__immagine--${im.tipo}`}
+          />
+        ))}
+      </div>
+    )
+  }
+  {
+    creditiFoto.map((c) => (
+      <p class="scheda__credito">
+        <a href={c.fonte} target="_blank" rel="noopener">
+          Foto<span class="sr-only"> di {g.titolo} (nuova scheda)</span>
+        </a>{' '}
+        di {c.autore},{' '}
+        <a href={c.licenzaUrl} target="_blank" rel="noopener">
+          {c.licenza}<span class="sr-only"> (nuova scheda)</span>
+        </a>
+        , ridimensionata e ritagliata
+      </p>
+    ))
+  }
+  <h3>{g.titolo}</h3>
+  {g.livello && <p class="scheda__livello">{g.livello}</p>}
+  <dl class="scheda__dati">
+    <div>
+      <dt><Icona nome="persone" /><span class="sr-only">Giocatori</span></dt>
+      <dd>{g.giocatori} giocatori</dd>
+    </div>
+    <div>
+      <dt><Icona nome="orologio" /><span class="sr-only">Durata di una partita</span></dt>
+      <dd>{g.durata}</dd>
+    </div>
+  </dl>
+  <p>{g.descrizione}</p>
+  <div class="scheda__impara">
+    <h4>Impara a giocarlo prima</h4>
+    <ul class="lista-pulita">
+      {
+        g.manuali.map((m) => (
+          <li>
+            <Icona nome="libro" />
+            <a href={m.url} target="_blank" rel="noopener">
+              {m.testo}
+              <span class="sr-only"> di {g.titolo} (nuova scheda)</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <Icona nome="video" />
+        <span>
+          <a href={g.video.url} target="_blank" rel="noopener">
+            Videotutorial in italiano<span class="sr-only"> di {g.titolo} (nuova scheda)</span>
+          </a>
+          <span class="scheda__canale">{g.video.canale}{g.video.nota && `, ${g.video.nota}`}</span>
+        </span>
+      </li>
+    </ul>
+  </div>
+</article>
+
+<style>
+  .scheda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-3);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--raggio);
+    background: var(--color-superficie);
+  }
+
+  .scheda > * {
+    margin: 0;
+  }
+
+  .scheda h3 {
+    font-size: 1.75rem;
+  }
+
+  .scheda__immagini {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    gap: var(--s-1);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    border-radius: var(--raggio-piccolo);
+  }
+
+  /* Con più immagini si intravede la seconda, così si capisce che si può scorrere. */
+  .scheda__immagini:has(> :nth-child(2)) {
+    grid-auto-columns: 88%;
+  }
+
+  .scheda__immagini :global(.scheda__immagine) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--raggio-piccolo);
+    background: var(--color-pietra);
+    object-fit: cover;
+    scroll-snap-align: start;
+  }
+
+  .scheda__immagini :global(.scheda__immagine--copertina) {
+    object-fit: contain;
+  }
+
+  .scheda__credito {
+    margin-block-start: calc(-0.5 * var(--s-1));
+    color: var(--color-testo-morbido);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .scheda__livello {
+    margin-block-start: calc(-1 * var(--s-1));
+    color: var(--color-arancio-testo);
+    font-weight: 700;
+  }
+
+  .scheda__dati {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem var(--s-3);
+    font-weight: 600;
+  }
+
+  .scheda__dati div {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .scheda__dati dd {
+    margin: 0;
+  }
+
+  .scheda :global(svg) {
+    flex: none;
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+    color: var(--color-arancio-testo);
+  }
+
+  /* In fondo alla scheda, così i link sono allineati lungo la riga. */
+  .scheda__impara {
+    margin-block-start: auto;
+    padding-block-start: var(--s-2);
+    border-block-start: 1px solid var(--color-linea);
+  }
+
+  .scheda h4 {
+    margin: 0 0 var(--s-1);
+    font-size: 1.0625rem;
+  }
+
+  .scheda__impara li {
+    display: flex;
+    align-items: start;
+    gap: 0.55rem;
+    padding-block: 0.3rem;
+  }
+
+  .scheda__impara li :global(svg) {
+    margin-block-start: 0.15rem;
+  }
+
+  .scheda__canale {
+    display: block;
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+  }
+</style>

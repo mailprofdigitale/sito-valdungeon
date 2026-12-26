@@ -97,9 +97,10 @@ const domande = [
           Centinaia di scatole che nessuno potrebbe comprare o provare tutte da solo: è la ludoteca dell’associazione, e viaggia
           con noi a ogni serata.
         </p>
-        <p class="ludoteca__presto">
-          <span class="da-completare">in seguito</span> qui l’elenco consultabile dei giochi, per sapere prima che cosa trovi al tavolo.
+        <p>
+          Abbiamo scelto una ventina di titoli, dai più svelti ai più impegnativi, con il manuale e un video per impararli prima.
         </p>
+        <a class="bottone ludoteca__link" href={percorso('/ludoteca/')}>Guarda la nostra ludoteca</a>
       </div>
     </div>
   </section>
@@ -179,8 +180,8 @@ const domande = [
     gap: var(--s-4);
   }
 
-  .ludoteca__presto {
-    color: var(--color-testo-morbido);
+  .ludoteca__link {
+    margin-block-start: var(--s-3);
   }
 
   @media (width < 52rem) {
