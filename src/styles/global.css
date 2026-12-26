@@ -216,27 +216,6 @@ a:hover {
   font-weight: 600;
 }
 
-.foto-attesa {
-  display: grid;
-  place-content: center;
-  gap: var(--s-1);
-  min-block-size: 14rem;
-  padding: var(--s-3);
-  border: 2px dashed var(--color-linea);
-  border-radius: var(--raggio);
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 14px, var(--color-trama) 14px 28px),
-    var(--color-superficie);
-  color: var(--color-testo-morbido);
-  text-align: center;
-  font-size: var(--fs-piccolo);
-}
-
-.foto-attesa strong {
-  color: var(--color-testo);
-  font-size: var(--fs-corpo);
-}
-
 /* ---------- Testo su più colonne e liste ---------- */
 .lista-pulita {
   margin: 0;

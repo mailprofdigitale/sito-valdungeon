@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Icona from '../components/Icona.astro';
 import { associazione } from '../data/associazione';
+import Foto from '../components/Foto.astro';
+import { foto } from '../data/foto';
 ---
 
 <Base
@@ -56,6 +58,7 @@ import { associazione } from '../data/associazione';
         <p>
           <a href={`mailto:${associazione.email}?subject=Vorrei%20fare%20il%20dimostratore`}>Scrivi a {associazione.email}</a>
         </p>
+        <Foto foto={foto.volontariRollup} larghezza={640} sizes="(width < 52rem) 100vw, 40rem" class="volontari__foto" />
       </div>
     </div>
   </section>
@@ -118,6 +121,14 @@ import { associazione } from '../data/associazione';
   .iscrizione__nota {
     color: var(--color-testo-morbido);
     font-size: var(--fs-piccolo);
+  }
+
+  .due :global(.volontari__foto) {
+    inline-size: 100%;
+    max-inline-size: 40rem;
+    block-size: auto;
+    margin-block-start: var(--s-3);
+    border-radius: var(--raggio);
   }
 
   .due {

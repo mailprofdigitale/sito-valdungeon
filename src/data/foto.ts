@@ -1,0 +1,98 @@
+// Foto degli eventi, scelte e approvate da Alessandro (dic 2026).
+// Regola dell'associazione: liberatorie solo per i soci adulti; dove servono,
+// i volti dei bambini sono sfocati nel file. Il repository è pubblico: prima di
+// caricare una foto nuova, sfocare i minori.
+// I file in src/assets/foto sono già ridotti a 2000 px e senza dati EXIF.
+import type { ImageMetadata } from 'astro';
+import ludoCulture1 from '../assets/foto/ludo-culture-1.jpg';
+import ludoCulture2 from '../assets/foto/ludo-culture-2.jpg';
+import ludoCulture3 from '../assets/foto/ludo-culture-3.jpg';
+import ludoCulture4 from '../assets/foto/ludo-culture-4.jpg';
+import ludoCulture5 from '../assets/foto/ludo-culture-5.jpg';
+import gaminPalomar1 from '../assets/foto/gamin-palomar-1.jpg';
+import gaminPalomar2 from '../assets/foto/gamin-palomar-2.jpg';
+import gaminPalomar3 from '../assets/foto/gamin-palomar-3.jpg';
+import bibliotecheInGioco1 from '../assets/foto/biblioteche-in-gioco-1.jpg';
+import playducators1 from '../assets/foto/playducators-1.jpg';
+import bibliotecheInGioco2 from '../assets/foto/biblioteche-in-gioco-2.jpg';
+import bibliotecheInGioco3 from '../assets/foto/biblioteche-in-gioco-3.jpg';
+import diceTalesCopertina from '../assets/foto/dice-tales-copertina.jpg';
+import diceTalesConduttori from '../assets/foto/dice-tales-conduttori.jpg';
+import volontariLudoteca from '../assets/foto/volontari-ludoteca.jpg';
+import volontariRollup from '../assets/foto/volontari-rollup.jpg';
+
+export interface Foto {
+  src: ImageMetadata;
+  alt: string;
+  /** Da mostrare per intero, senza ritaglio (grafiche con scritte o persone fino ai bordi). */
+  intera?: boolean;
+}
+
+export const foto = {
+  ludoCulture1: {
+    src: ludoCulture1,
+    alt: 'La Sala della Musica piena di tavoli con le tovaglie nere, gruppi di persone che giocano da tavolo',
+  },
+  ludoCulture2: {
+    src: ludoCulture2,
+    alt: 'Tavoli di gioco nella Sala della Musica, con i tamburi della banda sugli armadi sullo sfondo',
+  },
+  ludoCulture3: {
+    src: ludoCulture3,
+    alt: 'Quattro giocatori ridono durante una partita a un gioco di carte a tema spaziale',
+  },
+  ludoCulture4: {
+    src: ludoCulture4,
+    alt: 'Il pubblico seduto ascolta la chiacchierata iniziale, con i relatori dietro un tavolo pieno di giochi',
+  },
+  ludoCulture5: {
+    src: ludoCulture5,
+    alt: 'La Sala della Musica vista per lungo, con le bandiere alle pareti e i tavoli tutti occupati',
+  },
+  gaminPalomar1: {
+    src: gaminPalomar1,
+    alt: 'La sala grande di Palomar vista dal ballatoio, con tanti tavoli di gioco e lo schermo con la locandina di GamIN’ Palomar',
+  },
+  gaminPalomar2: {
+    src: gaminPalomar2,
+    alt: 'La sala di Palomar con il ballatoio in ferro, piena di persone sedute ai tavoli a giocare',
+  },
+  gaminPalomar3: {
+    src: gaminPalomar3,
+    alt: 'Tavoli di gioco di ruolo e da tavolo nella sala di Palomar, con la locandina di GamIN’ Palomar sullo schermo',
+  },
+  bibliotecheInGioco1: {
+    src: bibliotecheInGioco1,
+    alt: 'Tavoli con le tovaglie nere tra gli scaffali di una biblioteca, con le persone che giocano',
+  },
+  playducators1: {
+    src: playducators1,
+    alt: 'Ragazze e ragazzi ai tavoli di gioco in una sala con le pareti dipinte di arancio e di blu',
+  },
+  bibliotecheInGioco2: {
+    src: bibliotecheInGioco2,
+    alt: 'Un volontario saluta a braccia alzate in una sala con le travi di legno, dietro di lui i tavoli pieni di giocatori',
+  },
+  bibliotecheInGioco3: {
+    src: bibliotecheInGioco3,
+    alt: 'Due volontarie sorridenti dietro un tavolo di giochi da tavolo, sotto lo schermo con la locandina di Biblioteche in Gioco',
+  },
+  diceTalesCopertina: {
+    src: diceTalesCopertina,
+    alt: 'La copertina del podcast Dice Tales: i sette conduttori a braccia conserte, due grandi dadi rossi e l’indirizzo www.radioanimati.it',
+    intera: true,
+  },
+  diceTalesConduttori: {
+    src: diceTalesConduttori,
+    alt: 'I sette conduttori di Dice Tales su uno sfondo verde e arancio, quello al centro lancia due grandi dadi rossi',
+    intera: true,
+  },
+  volontariLudoteca: {
+    src: volontariLudoteca,
+    alt: 'Otto volontari di ValDungeon con la maglietta dell’associazione, in piedi dietro due tavoli pieni di scatole di giochi',
+  },
+  volontariRollup: {
+    src: volontariRollup,
+    alt: 'Cinque volontari di ValDungeon col cartellino al collo, abbracciati accanto al roll-up dell’associazione con il cinghiale',
+  },
+} satisfies Record<string, Foto>;

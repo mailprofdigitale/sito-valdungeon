@@ -8,6 +8,7 @@ import NovitaCoperta from '../components/NovitaCoperta.astro';
 import Icona from '../components/Icona.astro';
 import { prossimo, prossimi } from '../lib/eventi';
 import FederLudo from '../components/FederLudo.astro';
+import Foto from '../components/Foto.astro';
 import { attivi, passati } from '../data/progetti';
 import { associazione } from '../data/associazione';
 import { quotaOggi, avvisoQuota } from '../lib/quota';
@@ -112,10 +113,7 @@ const passi = [
       <h2 id="progetti-titolo" class="progetti__h">Dove portiamo il gioco</h2>
       <div class="progetti">
         <article class="progetto progetto--grande">
-          <div class="foto-attesa progetto__foto">
-            <strong>Foto in arrivo</strong>
-            <span>{principale.fotoAttesa}</span>
-          </div>
+          <Foto foto={principale.copertina} larghezza={640} sizes="(width < 52rem) 100vw, 40rem" class="progetto__foto" />
           <div class="progetto__testo">
             <p class="progetto__anni">In corso, {principale.anni}</p>
             <h3><a href={percorso(`/progetti/${principale.slug}/`)}>{principale.titolo}</a></h3>
@@ -426,8 +424,11 @@ const passi = [
     font-size: var(--fs-h2);
   }
 
-  .progetto__foto {
-    min-block-size: 20rem;
+  .progetto :global(.progetto__foto) {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .progetto__testo {
@@ -486,10 +487,6 @@ const passi = [
     .progetti,
     .progetto--grande {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .progetto__foto {
-      min-block-size: 12rem;
     }
   }
 

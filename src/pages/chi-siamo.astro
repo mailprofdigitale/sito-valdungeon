@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import FederLudo from '../components/FederLudo.astro';
+import Foto from '../components/Foto.astro';
+import { foto } from '../data/foto';
 import { associazione } from '../data/associazione';
 
 const ragioni = [
@@ -44,6 +46,11 @@ const ragioni = [
     </div>
   </section>
 
+  <figure class="contenitore volontari">
+    <Foto foto={foto.volontariLudoteca} larghezza={1100} sizes="(width < 72rem) 100vw, 69rem" class="volontari__foto" />
+    <figcaption>Alcuni dei nostri volontari con una parte della ludoteca.</figcaption>
+  </figure>
+
   <section class="sezione sezione--pietra" aria-labelledby="perche-titolo">
     <div class="contenitore">
       <h2 id="perche-titolo">Perché un tavolo, e non uno schermo</h2>
@@ -68,9 +75,6 @@ const ragioni = [
         {
           associazione.direttivo.map((m) => (
             <li class="persona">
-              <div class="foto-attesa persona__foto" aria-hidden="true">
-                <span>Foto</span>
-              </div>
               <p class="persona__nome">{m.nome}</p>
               <p class="persona__ruolo">{m.ruolo}</p>
             </li>
@@ -109,6 +113,24 @@ const ragioni = [
 </Base>
 
 <style>
+  .volontari {
+    margin-block: 0 var(--s-5);
+  }
+
+  .volontari :global(.volontari__foto) {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 75%;
+    border-radius: var(--raggio);
+  }
+
+  .volontari figcaption {
+    margin-block-start: var(--s-1);
+    color: var(--color-testo-morbido);
+    font-size: var(--fs-piccolo);
+  }
+
   .missione {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -169,11 +191,9 @@ const ragioni = [
     gap: var(--s-4) var(--s-3);
   }
 
-  .persona__foto {
-    aspect-ratio: 1;
-    min-block-size: 0;
-    margin-block-end: var(--s-2);
-    border-radius: 50%;
+  .persona {
+    padding-block-start: var(--s-2);
+    border-block-start: 2px solid var(--color-scuro);
   }
 
   .persona__nome {
