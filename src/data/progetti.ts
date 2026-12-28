@@ -171,6 +171,7 @@ export interface Ricorrente {
   grafica?: Foto;
 }
 
+// Dalla più recente alla meno recente, secondo l'ultima edizione già svolta.
 export const ricorrenti: Ricorrente[] = [
   {
     slug: 'paleofest',
@@ -187,16 +188,6 @@ export const ricorrenti: Ricorrente[] = [
     testo:
       'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
     galleria: [foto.firenzegioca1, foto.firenzegioca2, foto.firenzegioca3],
-  },
-  {
-    slug: 'varchi-comics',
-    titolo: 'Varchi Comics',
-    sito: 'https://varchicomics.wordpress.com/',
-    dove: 'Montevarchi',
-    testo:
-      'Un fine settimana di primavera in cui portiamo i nostri giochi a Varchi Comics. Li prepariamo sui tavoli, li spieghiamo e giochiamo con chi passa a trovarci.',
-    galleria: [foto.varchiComics1, foto.varchiComics2, foto.varchiComics3, foto.varchiComics4],
-    grafica: foto.varchiComicsLogo,
   },
   {
     slug: 'giochi-sotto-le-stelle',
@@ -216,13 +207,22 @@ export const ricorrenti: Ricorrente[] = [
     grafica: foto.thinkFestivalLogo,
   },
   {
-    slug: 'fornaci-ludiche',
-    titolo: 'Fornaci Ludiche',
-    dove: 'Terranuova Bracciolini, 2024',
+    slug: 'festa-delle-fragole',
+    titolo: 'Festa delle Fragole',
+    dove: 'Matassino, 2025 e 2026',
     testo:
-      'Due sabati pomeriggio alla biblioteca Le Fornaci, organizzati dal Comune con la nostra collaborazione. Si giocava tra gli scaffali, a ingresso gratuito.',
-    galleria: [foto.fornaciLudiche1, foto.fornaciLudiche2],
-    grafica: foto.fornaciLudicheLocandina,
+      'Durante la festa abbiamo apparecchiato i tavoli con i nostri giochi, per chi aveva voglia di fermarsi a fare una partita.',
+    galleria: [foto.festaFragole1, foto.festaFragole2, foto.festaFragole3],
+  },
+  {
+    slug: 'varchi-comics',
+    titolo: 'Varchi Comics',
+    sito: 'https://varchicomics.wordpress.com/',
+    dove: 'Montevarchi',
+    testo:
+      'Un fine settimana di primavera in cui portiamo i nostri giochi a Varchi Comics. Li prepariamo sui tavoli, li spieghiamo e giochiamo con chi passa a trovarci.',
+    galleria: [foto.varchiComics1, foto.varchiComics2, foto.varchiComics3, foto.varchiComics4],
+    grafica: foto.varchiComicsLogo,
   },
   {
     slug: 'libera-ludum',
@@ -233,12 +233,13 @@ export const ricorrenti: Ricorrente[] = [
     galleria: [foto.liberaLudum1, foto.liberaLudum2, foto.liberaLudum3],
   },
   {
-    slug: 'festa-delle-fragole',
-    titolo: 'Festa delle Fragole',
-    dove: 'Matassino, 2025 e 2026',
+    slug: 'fornaci-ludiche',
+    titolo: 'Fornaci Ludiche',
+    dove: 'Terranuova Bracciolini, 2024',
     testo:
-      'Durante la festa abbiamo apparecchiato i tavoli con i nostri giochi, per chi aveva voglia di fermarsi a fare una partita.',
-    galleria: [foto.festaFragole1, foto.festaFragole2, foto.festaFragole3],
+      'Due sabati pomeriggio alla biblioteca Le Fornaci, organizzati dal Comune con la nostra collaborazione. Si giocava tra gli scaffali, a ingresso gratuito.',
+    galleria: [foto.fornaciLudiche1, foto.fornaciLudiche2],
+    grafica: foto.fornaciLudicheLocandina,
   },
 ];
 
