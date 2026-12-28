@@ -44,9 +44,10 @@ jobs:
         env:
           SITO_ORIGINE: ${{ steps.pages.outputs.origin }}
           SITO_BASE: ${{ steps.pages.outputs.base_path || '/' }}
-          # Link CSV del Google Foglio del calendario (Settings › Secrets and variables › Actions › Variables).
+          # Link CSV del Google Foglio del calendario (Settings › Secrets and variables › Actions › Secrets).
+          # È un secret perché i log sono pubblici e il link mostra anche le righe senza spunta.
           # Se manca, il sito usa la copia in src/data/calendario-foglio.json.
-          CALENDARIO_CSV_URL: ${{ vars.CALENDARIO_CSV_URL }}
+          CALENDARIO_CSV_URL: ${{ secrets.CALENDARIO_CSV_URL }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
