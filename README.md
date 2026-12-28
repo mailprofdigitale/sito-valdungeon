@@ -25,6 +25,7 @@ npm run preview    # guarda il sito finale
 | Dati dell'associazione (sede, email, PEC, codice fiscale, social, direttivo, partner) | `src/data/associazione.ts` |
 | Quota associativa e data da cui vale | `quota` in `src/data/associazione.ts` |
 | Progetti e rassegne | `src/data/progetti.ts` |
+| Giochi della pagina Ludoteca (copertine e foto in `src/assets/ludoteca/`) | `src/data/ludoteca.ts` |
 | Calendario: copia del Google Foglio | `src/data/calendario-foglio.json` |
 | Sedi delle serate (comune, indirizzo) | `src/data/sedi.json` |
 | Colori, caratteri, spazi | `src/styles/tokens.css` |
