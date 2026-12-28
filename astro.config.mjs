@@ -2,17 +2,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { oggiARoma } from './scripts/lib/calendario.mjs';
-import { paginaDaIndicizzare } from './scripts/lib/seo.mjs';
+import { origineSicura, paginaDaIndicizzare } from './scripts/lib/seo.mjs';
 
 // Indirizzo del sito, in due pezzi:
 // - SITO_ORIGINE: il dominio (https://...), senza barra finale;
 // - SITO_BASE: la cartella in cui sta il sito ('/' se è alla radice del dominio).
 // Su GitHub Pages il workflow li passa da solo (vedi .github/workflows/deploy.yml):
-// oggi valgono https://mailprofdigitale.github.io e /sito-valdungeon;
-// quando colleghi un dominio proprio a Pages diventano https://dominio e '/' senza toccare nulla.
+// con il dominio collegato valgono https://valdungeon.org e '/'.
 // I valori qui sotto servono solo per `npm run dev` e `npm run build` sul tuo computer.
-const SITO_ORIGINE = process.env.SITO_ORIGINE || 'https://mailprofdigitale.github.io';
-const SITO_BASE = process.env.SITO_BASE || '/sito-valdungeon';
+const SITO_ORIGINE = origineSicura(process.env.SITO_ORIGINE || 'https://valdungeon.org');
+const SITO_BASE = process.env.SITO_BASE || '/';
 
 // Sito statico: `npm run build` produce la cartella dist/.
 export default defineConfig({

@@ -10,6 +10,15 @@ export function riassunto(testo, massimo = 155) {
 }
 
 /**
+ * Indirizzo del sito sempre in https, tranne quando si prova in locale.
+ * GitHub Pages comunica http://dominio finché "Enforce HTTPS" non è attivo, e quell'indirizzo
+ * finirebbe in canonical, sitemap e anteprime dei link.
+ */
+export function origineSicura(origine) {
+  return origine.replace(/^http:\/\/(?!localhost\b|127\.0\.0\.1\b)/i, 'https://');
+}
+
+/**
  * false per le schede delle serate già passate: hanno noindex, quindi non vanno nella sitemap.
  * Il sito si ripubblica ogni mattina, così una serata esce dalla sitemap il giorno dopo.
  */
