@@ -57,16 +57,15 @@ Su GitHub Pages il sito si ricostruisce ogni mattina, così le date si aggiornan
 
 Ogni modifica unita su `main` rimette online il sito da sola, con il workflow `.github/workflows/deploy.yml` (scheda **Actions** del repository). Il workflow gira anche ogni mattina, per prendere le nuove date dal Foglio, e si può lanciare a mano da *Actions › Pubblica il sito › Run workflow*.
 
-- Indirizzo attuale: https://mailprofdigitale.github.io/sito-valdungeon/
+- Indirizzo: https://valdungeon.org/ (il vecchio https://mailprofdigitale.github.io/sito-valdungeon/ rimanda lì)
 - Calendario dal Foglio: in *Settings › Secrets and variables › Actions › Secrets* crea il secret `CALENDARIO_CSV_URL` con il link CSV del Foglio. Non usare una variabile: finirebbe nei log, che sono pubblici, e chi ha il link legge tutto il Foglio, anche le righe senza spunta.
 
-**Link interni.** Il sito oggi sta nella cartella `/sito-valdungeon/`, quindi nel codice i link interni passano da `percorso()` (in `src/lib/percorso.ts`): si scrive `href={percorso('/calendario/')}` e la cartella viene aggiunta da sola. Un `href="/calendario/"` scritto a mano funzionerebbe solo sul dominio vero.
+**Link interni.** Nel codice i link interni passano da `percorso()` (in `src/lib/percorso.ts`): si scrive `href={percorso('/calendario/')}` e l'eventuale cartella viene aggiunta da sola. Così il sito funziona anche se un giorno tornasse in una cartella.
 
-**Passaggio al dominio proprio** (es. valdungeon.org). Nel codice non c'è niente da cambiare: il workflow chiede a GitHub l'indirizzo del sito e lo passa ad Astro (`SITO_ORIGINE` e `SITO_BASE` in `astro.config.mjs`).
+**Dominio.** valdungeon.org è registrato su Register.it e collegato a Pages dal 28 dicembre 2026. Il workflow chiede a GitHub l'indirizzo del sito e lo passa ad Astro (`SITO_ORIGINE` e `SITO_BASE` in `astro.config.mjs`).
 
-1. Da chi gestisce il dominio, aggiungi i record DNS di GitHub Pages: per il dominio nudo i quattro record `A` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; per `www` un `CNAME` verso `mailprofdigitale.github.io`.
-2. In *Settings › Pages › Custom domain* scrivi il dominio e salva; quando il controllo DNS è verde spunta *Enforce HTTPS*.
-3. Lancia il workflow a mano (o unisci una modifica qualsiasi): il sito si ricostruisce con il nuovo indirizzo.
+- Su Register.it: quattro record `A` di valdungeon.org (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), un `CNAME` di `www` verso `mailprofdigitale.github.io` e il `TXT` `_github-pages-challenge-mailprofdigitale`, che va lasciato per sempre. Gli altri record servono a posta e PEC.
+- Su GitHub, in *Settings › Pages*: *Source* su **GitHub Actions**, *Custom domain* su valdungeon.org, *Enforce HTTPS* spuntato.
 
 ## Pubblicazione su un VPS (alternativa)
 

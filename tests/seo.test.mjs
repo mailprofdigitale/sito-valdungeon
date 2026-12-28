@@ -1,7 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scartoRoma, intervalloSchema } from '../scripts/lib/calendario.mjs';
-import { riassunto, paginaDaIndicizzare } from '../scripts/lib/seo.mjs';
+import { origineSicura, riassunto, paginaDaIndicizzare } from '../scripts/lib/seo.mjs';
+
+test('origineSicura porta il dominio in https e lascia stare il resto', () => {
+  assert.equal(origineSicura('http://valdungeon.org'), 'https://valdungeon.org');
+  assert.equal(origineSicura('https://valdungeon.org'), 'https://valdungeon.org');
+  assert.equal(origineSicura('http://localhost:4321'), 'http://localhost:4321');
+});
 
 test('scartoRoma distingue ora solare e ora legale', () => {
   assert.equal(scartoRoma('2026-12-04'), '+01:00');
