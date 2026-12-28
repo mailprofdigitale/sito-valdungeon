@@ -137,7 +137,10 @@ export const categorie: Categoria[] = [
         giocatori: '3-6',
         durata: '15 minuti',
         descrizione: 'Devi trovare tre carte uguali, un po’ sul tavolo e un po’ in mano agli altri. Serve memoria, e anche fortuna.',
-        manuali: [inglese('https://www.cocktailgames.com/wp-content/uploads/2022/11/regle_trio_0722_EN_v3.pdf')],
+        manuali: [
+          inglese('https://www.cocktailgames.com/wp-content/uploads/2022/11/regle_trio_0722_EN_v3.pdf'),
+          { testo: 'Regole spiegate in italiano (Balena Ludens)', url: 'https://www.bigcream.it/upload/riviste/articolo/file_28648.pdf' },
+        ],
         video: { canale: 'Board Games Francesco', url: youtube('kT0BWA9FaVw') },
       },
       {
@@ -337,7 +340,7 @@ export const categorie: Categoria[] = [
         titolo: 'Maple Valley',
         livello: 'Family Plus',
         giocatori: '1-5',
-        durata: '45-75 minuti',
+        durata: '60 minuti',
         descrizione: 'La festa di primavera è vicina e gli animali del bosco cercano nella foresta quello che serve ai compaesani.',
         manuali: [italiano('https://www.meeple.it/upload/documents/prodotti/1122/maple-valley-regolamento-italiano.pdf')],
         video: { canale: 'Shareingame', url: youtube('WuRFaaeXTBs') },
