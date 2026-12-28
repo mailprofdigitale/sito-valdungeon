@@ -1,35 +1,35 @@
 {
-  "_nota": "Luoghi degli eventi ricavati dai nomi nel Foglio (non sono sedi dell'associazione, che ha solo la sede legale di Cavriglia). L'indirizzo è facoltativo: se vuoto, la scheda mostra nome, comune e il link alla mappa.",
+  "_nota": "Luoghi degli eventi ricavati dai nomi nel Foglio (non sono sedi dell'associazione, che ha solo la sede legale di Cavriglia). L'indirizzo è facoltativo: se vuoto, la scheda mostra nome e comune. Il link alla mappa cerca indirizzo e comune; \"mappa\" serve solo quando OpenStreetMap non trova l'indirizzo (testo da cercare al suo posto) o per togliere il link (testo vuoto).",
   "sedi": [
     {
       "chiave": "conkarma",
       "nome": "Conkarma APS",
       "comune": "Montevarchi",
-      "indirizzo": ""
+      "indirizzo": "Via Amerigo Vespucci 14"
     },
     {
       "chiave": "ludoculture",
       "nome": "Sala della Musica “G. Fineschi”",
       "comune": "San Giovanni Valdarno",
-      "indirizzo": ""
+      "indirizzo": "Piazza della Libertà 1"
     },
     {
       "chiave": "mattatoio",
-      "nome": "Il Mattatoio",
+      "nome": "Centro Giovani “Il Mattatoio”",
       "comune": "Figline e Incisa Valdarno",
-      "indirizzo": ""
+      "indirizzo": "Via Torquato Toti"
     },
     {
       "chiave": "sala soci coop",
       "nome": "Sala Soci Coop",
       "comune": "San Giovanni Valdarno",
-      "indirizzo": ""
+      "indirizzo": "Via Napoli 21"
     },
     {
       "chiave": "gamin' palomar",
       "nome": "Palomar, Casa della Cultura",
       "comune": "San Giovanni Valdarno",
-      "indirizzo": ""
+      "indirizzo": "Piazza della Libertà 15"
     },
     {
       "chiave": "late night",
@@ -41,7 +41,8 @@
       "chiave": "fornaci ludiche",
       "nome": "Biblioteca Le Fornaci",
       "comune": "Terranuova Bracciolini",
-      "indirizzo": ""
+      "indirizzo": "Piazza Le Fornaci 37",
+      "mappa": "Biblioteca comunale, Terranuova Bracciolini"
     },
     {
       "chiave": "varchi comics",
@@ -53,25 +54,25 @@
       "chiave": "paleofest",
       "nome": "Museo Paleontologico",
       "comune": "Montevarchi",
-      "indirizzo": ""
+      "indirizzo": "Via Poggio Bracciolini 36/40"
     },
     {
       "chiave": "minigolf",
       "nome": "Minigolf San Cipriano",
       "comune": "Cavriglia",
-      "indirizzo": ""
+      "indirizzo": "Via del Campo 17"
     },
     {
       "chiave": "giochi sotto le stelle",
       "nome": "Minigolf San Cipriano",
       "comune": "Cavriglia",
-      "indirizzo": ""
+      "indirizzo": "Via del Campo 17"
     },
     {
       "chiave": "torneo minigolf",
       "nome": "Minigolf San Cipriano",
       "comune": "Cavriglia",
-      "indirizzo": ""
+      "indirizzo": "Via del Campo 17"
     },
     {
       "chiave": "think festival",
@@ -107,7 +108,8 @@
       "chiave": "libera ludum",
       "nome": "Biblioteca di Sesto Fiorentino",
       "comune": "Sesto Fiorentino",
-      "indirizzo": ""
+      "indirizzo": "Piazza della Biblioteca 4",
+      "mappa": "Biblioteca Ragionieri, Sesto Fiorentino"
     },
     {
       "chiave": "cavriglia",
@@ -119,7 +121,8 @@
       "chiave": "compleanno valdungeon",
       "nome": "",
       "comune": "Valdarno",
-      "indirizzo": ""
+      "indirizzo": "",
+      "mappa": ""
     }
   ],
   "comuni": {
@@ -140,23 +143,30 @@
   "biblioteche": {
     "san giovanni valdarno": {
       "nome": "Palomar, Casa della Cultura",
-      "comune": "San Giovanni Valdarno"
+      "comune": "San Giovanni Valdarno",
+      "indirizzo": "Piazza della Libertà 15"
     },
     "pian di scò": {
       "nome": "Biblioteca comunale Ilaria Alpi",
-      "comune": "Castelfranco Piandiscò"
+      "comune": "Castelfranco Piandiscò",
+      "indirizzo": "Piazzale Cuccoli 1",
+      "mappa": "Biblioteca Ilaria Alpi, Castelfranco Piandiscò"
     },
     "montevarchi": {
       "nome": "Ginestra, Fabbrica della Conoscenza",
-      "comune": "Montevarchi"
+      "comune": "Montevarchi",
+      "indirizzo": "Via della Ginestra 21"
     },
     "terranuova bracciolini": {
       "nome": "Biblioteca comunale Le Fornaci",
-      "comune": "Terranuova Bracciolini"
+      "comune": "Terranuova Bracciolini",
+      "indirizzo": "Piazza Le Fornaci 37",
+      "mappa": "Biblioteca comunale, Terranuova Bracciolini"
     },
     "figline valdarno": {
       "nome": "Biblioteca comunale Marsilio Ficino",
-      "comune": "Figline e Incisa Valdarno"
+      "comune": "Figline e Incisa Valdarno",
+      "indirizzo": ""
     }
   }
 }
