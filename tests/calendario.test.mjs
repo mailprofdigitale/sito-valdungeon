@@ -9,6 +9,7 @@ import {
   intervallo,
   linkSicuro,
   ricercaMappa,
+  righePubbliche,
 } from '../scripts/lib/calendario.mjs';
 import { calendarioICS, piega } from '../scripts/lib/ics.mjs';
 import { parseCsv } from '../scripts/lib/csv.mjs';
@@ -108,6 +109,44 @@ test('con la colonna Pubblica passano solo le righe spuntate', () => {
   );
   assert.equal(eventi.length, 1);
   assert.deepEqual(eventi[0].tipi, ['gdr']);
+});
+
+test('con la colonna Pubblica la cella vuota vale solo per le serate prima del 2027', () => {
+  const riga = (data, pubblica) => [data, 'venerdì', 'Conkarma GN#', '', '', pubblica];
+  const eventi = eventiDaFoglio(
+    [
+      [...INTESTAZIONI, 'Pubblica'],
+      riga('4/12/2026', ''),
+      riga('11/12/2026', 'FALSE'),
+      riga('31/12/2026'),
+      riga('1/1/2027', ''),
+      riga('15/1/2027'),
+      riga('22/1/2027', 'TRUE'),
+    ],
+    sedi,
+  );
+  assert.deepEqual(eventi.map((e) => e.data), ['2026-12-04', '2026-12-31', '2027-01-22']);
+});
+
+test('righePubbliche toglie serate nascoste, righe vuote e colonne sconosciute', () => {
+  const righe = righePubbliche([
+    ['Data', 'Luogo', 'Pubblica', 'Note', 'Specifica'],
+    ['8/1/2027', 'Serata nascosta', 'FALSE', 'nota', ''],
+    ['15/1/2027', 'Conkarma GN#', ' true ', 'nota', ''],
+    ['22/1/2027', '', 'TRUE', '', ''],
+    ['4/12/2026', 'Conkarma GN#', '', 'nota', 'Tavolo GDR'],
+  ]);
+  assert.deepEqual(righe, [
+    ['Data', 'Luogo', 'Pubblica', 'Specifica'],
+    ['15/1/2027', 'Conkarma GN#', 'true'],
+    ['4/12/2026', 'Conkarma GN#', '', 'Tavolo GDR'],
+  ]);
+});
+
+test('senza la colonna Pubblica il Foglio viene rifiutato e le serate dal 2027 restano nascoste', () => {
+  const righe = [['Data', 'Luogo', 'Pubblicare'], ['15/1/2027', 'Conkarma GN#', 'FALSE']];
+  assert.throws(() => righePubbliche(righe), /pubblica/);
+  assert.deepEqual(eventiDaFoglio(righe, sedi), []);
 });
 
 test('senza indicazioni l’ingresso è gratuito, un testo sconosciuto non lo è mai', () => {

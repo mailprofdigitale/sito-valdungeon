@@ -32,6 +32,10 @@ export function parseIngresso(testo) {
 const VUOTI = /^[\s\-*?]*$/;
 const SI = /^(true|vero|s[iì]|x|1)$/i;
 
+// La colonna "Pubblica" si usa dal 2027: le serate prima di questa data hanno la cella vuota e restano online.
+// La data è fissa apposta: una serata nascosta non deve comparire da sola quando diventa passata.
+const PUBBLICA_DAL = '2027-01-01';
+
 export function slugify(testo) {
   return testo
     .normalize('NFD')
@@ -119,16 +123,46 @@ function progettoDa(luogo) {
   return null;
 }
 
+function daPubblicare(data, pubblica) {
+  if (SI.test(pubblica)) return true;
+  return pubblica === '' && data < PUBBLICA_DAL;
+}
+
+const COLONNE = ['data', 'giorno', 'luogo', 'orario', 'pubblica', 'specifica', 'tipo', 'sede', 'link', 'ingresso', 'annullato'];
+
+function senzaVuotiInFondo(celle) {
+  const ultima = celle.findLastIndex((c) => c !== '');
+  return celle.slice(0, ultima + 1);
+}
+
+/**
+ * Il CSV del Foglio ridotto a ciò che può stare nel repository, che è pubblico:
+ * solo le righe da pubblicare e solo le colonne che il sito usa.
+ */
+export function righePubbliche(righe) {
+  const [intestazioni = [], ...dati] = righe;
+  const indici = indiciColonne(intestazioni);
+  const mancanti = ['data', 'luogo', 'pubblica'].filter((nome) => !(nome in indici));
+  if (mancanti.length > 0) throw new Error(`nel Foglio mancano le colonne: ${mancanti.join(', ')}`);
+
+  const tenute = intestazioni.map((_, i) => i).filter((i) => COLONNE.includes(intestazioni[i].trim().toLowerCase()));
+  const visibili = dati.filter((riga) => {
+    const data = parseData(cella(riga, indici, 'data'));
+    return data && !VUOTI.test(cella(riga, indici, 'luogo')) && daPubblicare(data, cella(riga, indici, 'pubblica'));
+  });
+  return [intestazioni, ...visibili].map((riga) => senzaVuotiInFondo(tenute.map((i) => (riga[i] ?? '').trim())));
+}
+
 /**
  * Una riga del Foglio → evento, o null se la riga non va pubblicata.
- * Se il Foglio ha la colonna "Pubblica", vale solo quella; altrimenti si
- * scartano righe senza data valida o senza luogo (venerdì vuoti, "---", "***").
+ * Serve la spunta in "Pubblica" (tranne che per le serate prima del 2027 con
+ * la cella vuota o senza colonna); in ogni caso si scartano le righe senza data valida o senza luogo (venerdì vuoti, "---", "***").
  */
 export function normalizzaRiga(riga, indici, sedi) {
   const data = parseData(cella(riga, indici, 'data'));
   const luogo = cella(riga, indici, 'luogo').replace(/\s+/g, ' ');
   if (!data || VUOTI.test(luogo)) return null;
-  if ('pubblica' in indici && !SI.test(cella(riga, indici, 'pubblica'))) return null;
+  if (!daPubblicare(data, cella(riga, indici, 'pubblica'))) return null;
 
   const [primaParte, dopoChiocciola = ''] = luogo.split('@').map((p) => p.trim());
   const gn = /\bGN#\s*(\d+)?\?*/i.exec(luogo);
