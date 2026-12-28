@@ -207,13 +207,6 @@ export const ricorrenti: Ricorrente[] = [
     galleria: [foto.giochiStelle1, foto.giochiStelle2, foto.giochiStelle3],
   },
   {
-    slug: 'game-night',
-    titolo: 'Game night itineranti',
-    dove: 'Montevarchi, Figline, San Giovanni Valdarno',
-    testo:
-      'Serate di gioco libero nei circoli, negli spazi giovanili e nelle sedi delle associazioni amiche. Ci si ritrova per provare i giochi nuovi e, a volte, per qualche piccolo torneo tra amici.',
-  },
-  {
     slug: 'think-festival',
     titolo: 'Think Festival',
     dove: 'Figline e Incisa Valdarno',

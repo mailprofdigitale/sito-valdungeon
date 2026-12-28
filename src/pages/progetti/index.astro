@@ -70,7 +70,7 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
       <ul class="lista-pulita ricorrenti">
         {
           ricorrenti.map((r) => (
-            <li id={r.slug} class:list={['ricorrente', { 'ricorrente--foto': r.galleria }]}>
+            <li id={r.slug} class="ricorrente">
               <div>
                 <h3>
                   {r.sito ? <a href={r.sito} target="_blank" rel="noopener">{r.titolo}</a> : r.titolo}
@@ -194,12 +194,14 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
 
   .ricorrenti {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--s-4) var(--s-3);
+    gap: var(--s-4);
   }
 
   .ricorrente {
-    padding-block-start: var(--s-2);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--s-3) var(--s-4);
+    padding-block: var(--s-2);
     border-block-start: 2px solid var(--color-scuro);
     scroll-margin-block-start: 7rem;
   }
@@ -208,14 +210,6 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
     margin-block: 0.25rem var(--s-1);
     color: var(--color-arancio-testo);
     font-weight: 600;
-  }
-
-  .ricorrente--foto {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: var(--s-3) var(--s-4);
-    padding-block-end: var(--s-2);
   }
 
   .ricorrente__galleria {
@@ -255,7 +249,7 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
   }
 
   @media (width < 52rem) {
-    .ricorrente--foto {
+    .ricorrente {
       grid-template-columns: minmax(0, 1fr);
     }
 
