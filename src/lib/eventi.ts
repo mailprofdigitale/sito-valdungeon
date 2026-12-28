@@ -5,6 +5,7 @@ import {
   eventiDaFoglio,
   dividiPerData,
   oggiARoma,
+  ricercaMappa,
   TIPI,
 } from '../../scripts/lib/calendario.mjs';
 
@@ -12,7 +13,7 @@ export interface Evento {
   id: string;
   data: string;
   titolo: string;
-  sede: { nome: string; comune: string; indirizzo: string };
+  sede: { nome: string; comune: string; indirizzo: string; mappa?: string };
   orario: { testo: string; inizio: string | null; fine: string | null } | null;
   tipi: (keyof typeof TIPI)[];
   descrizione: string;
@@ -82,8 +83,8 @@ export function quando(iso: string): string {
 }
 
 export function linkMappa(evento: Evento): string | null {
-  const q = [evento.sede.indirizzo, evento.sede.nome, evento.sede.comune].filter(Boolean).join(', ');
-  if (!evento.sede.comune) return null;
+  const q = ricercaMappa(evento.sede);
+  if (!q) return null;
   return `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`;
 }
 

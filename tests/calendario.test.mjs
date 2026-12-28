@@ -8,6 +8,7 @@ import {
   dividiPerData,
   intervallo,
   linkSicuro,
+  ricercaMappa,
 } from '../scripts/lib/calendario.mjs';
 import { calendarioICS, piega } from '../scripts/lib/ics.mjs';
 import { parseCsv } from '../scripts/lib/csv.mjs';
@@ -72,6 +73,28 @@ test('le serate LudoCulture portano al progetto Ludo-Culture', () => {
   assert.equal(evento.progetto, 'ludo-culture');
   assert.equal(evento.sede.comune, 'San Giovanni Valdarno');
   assert.match(evento.sede.nome, /Sala della Musica/);
+});
+
+test('la scheda porta l’indirizzo del luogo, anche per le biblioteche', () => {
+  const [ludo, biblioteca] = eventiDaFoglio(
+    [
+      INTESTAZIONI,
+      ['11/12/2026', 'venerdì', 'LudoCulture @ San Giovanni Valdarno'],
+      ['12/12/2026', 'sabato', 'Biblioteche in gioco @ Montevarchi (?)'],
+    ],
+    sedi,
+  );
+  assert.equal(ludo.sede.indirizzo, 'Piazza della Libertà 1/a');
+  assert.equal(biblioteca.sede.indirizzo, 'Via della Ginestra 21');
+});
+
+test('la mappa cerca indirizzo e comune, senza il nome della sala', () => {
+  const base = { nome: 'Sala', comune: 'Montevarchi', indirizzo: 'Via Roma 1' };
+  assert.equal(ricercaMappa(base), 'Via Roma 1, Montevarchi');
+  assert.equal(ricercaMappa({ ...base, indirizzo: '' }), 'Montevarchi');
+  assert.equal(ricercaMappa({ ...base, mappa: 'Biblioteca, Montevarchi' }), 'Biblioteca, Montevarchi');
+  assert.equal(ricercaMappa({ ...base, mappa: '' }), null);
+  assert.equal(ricercaMappa({ ...base, comune: '' }), null);
 });
 
 test('con la colonna Pubblica passano solo le righe spuntate', () => {
