@@ -66,7 +66,7 @@ const domande = [
           <ul class="lista-pulita immagini">
             {fotoSerate.map((f) => (
               <li>
-                <Foto foto={f} larghezza={400} sizes="(width < 40rem) 50vw, (width < 72rem) 33vw, 25rem" class="immagini__foto" />
+                <Foto foto={f} larghezza={320} sizes="(width < 40rem) 50vw, (width < 72rem) 25vw, 18rem" class="immagini__foto" />
               </li>
             ))}
           </ul>
@@ -148,14 +148,20 @@ const domande = [
 
   .immagini {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(max(9rem, 30%), 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--s-2);
     margin-block-start: var(--s-4);
   }
 
+  @media (width >= 40rem) {
+    .immagini {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
   .immagini :global(.immagini__foto) {
     inline-size: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--raggio);
   }
