@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import FederLudo from '../components/FederLudo.astro';
 import LoghiAmiche from '../components/LoghiAmiche.astro';
+import Direttivo from '../components/Direttivo.astro';
 import Foto from '../components/Foto.astro';
 import { foto } from '../data/foto';
 import { associazione } from '../data/associazione';
@@ -72,16 +73,7 @@ const ragioni = [
     <div class="contenitore">
       <h2 id="direttivo-titolo">Il Consiglio Direttivo</h2>
       <p class="direttivo__intro">Tutti volontari, eletti dai soci. Le cariche sono gratuite.</p>
-      <ul class="lista-pulita direttivo">
-        {
-          associazione.direttivo.map((m) => (
-            <li class="persona">
-              <p class="persona__nome">{m.nome}</p>
-              <p class="persona__ruolo">{m.ruolo}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <Direttivo />
     </div>
   </section>
 
@@ -177,26 +169,6 @@ const ragioni = [
 
   .direttivo__intro {
     margin-block: var(--s-2) var(--s-4);
-    color: var(--color-testo-morbido);
-  }
-
-  .direttivo {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
-    gap: var(--s-4) var(--s-3);
-  }
-
-  .persona {
-    padding-block-start: var(--s-2);
-    border-block-start: 2px solid var(--color-scuro);
-  }
-
-  .persona__nome {
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .persona__ruolo {
     color: var(--color-testo-morbido);
   }
 
