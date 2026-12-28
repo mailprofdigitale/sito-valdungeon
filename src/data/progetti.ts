@@ -164,7 +164,10 @@ export interface Ricorrente {
   titolo: string;
   dove: string;
   testo: string;
+  /** Sito della manifestazione, collegato al nome. */
+  sito?: string;
   galleria?: Foto[];
+  /** Logo della manifestazione, prima delle foto. */
   logo?: Foto;
 }
 
@@ -202,6 +205,7 @@ export const ricorrenti: Ricorrente[] = [
   {
     slug: 'varchi-comics',
     titolo: 'Varchi Comics',
+    sito: 'https://varchicomics.wordpress.com/',
     dove: 'Montevarchi',
     testo:
       'Un fine settimana di primavera in cui portiamo i nostri giochi a Varchi Comics. Li prepariamo sui tavoli, li spieghiamo e giochiamo con chi passa a trovarci.',

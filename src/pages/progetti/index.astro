@@ -75,16 +75,22 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
           rassegne.map((r) => (
             <li id={r.slug} class:list={['ricorrente', { 'ricorrente--foto': r.galleria }]}>
               <div>
-                <h3>{r.titolo}</h3>
+                <h3>
+                  {r.sito ? <a href={r.sito} target="_blank" rel="noopener">{r.titolo}</a> : r.titolo}
+                </h3>
                 <p class="ricorrente__dove">{r.dove}</p>
                 <p>{r.testo}</p>
-                {r.logo && <Foto foto={r.logo} larghezza={128} sizes="8rem" class="ricorrente__logo" />}
               </div>
               {r.galleria && (
-                <ul class:list={['lista-pulita', 'ricorrente__galleria', { 'ricorrente__galleria--quattro': r.galleria.length === 4 }]}>
-                  {r.galleria.map((f, _, tutte) => (
+                <ul class:list={['lista-pulita', 'ricorrente__galleria', { 'ricorrente__galleria--logo': r.logo }]}>
+                  {r.logo && (
                     <li>
-                      <Foto foto={f} larghezza={280} sizes={tutte.length === 4 ? '(width < 52rem) 50vw, 12rem' : '(width < 52rem) 33vw, 17rem'} class="ricorrente__foto" />
+                      <Foto foto={r.logo} larghezza={280} sizes="(width < 52rem) 33vw, 17rem" class="ricorrente__foto ricorrente__logo" />
+                    </li>
+                  )}
+                  {r.galleria.map((f) => (
+                    <li>
+                      <Foto foto={f} larghezza={400} sizes={r.logo ? '(width < 52rem) 50vw, 25rem' : '(width < 52rem) 33vw, 17rem'} class="ricorrente__foto" />
                     </li>
                   ))}
                 </ul>
@@ -227,15 +233,28 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
     border-radius: var(--raggio);
   }
 
-  .ricorrente__galleria--quattro {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Logo e quattro foto: tre riquadri sopra, due più grandi sotto. */
+  .ricorrente__galleria--logo {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ricorrente__galleria--logo > li {
+    grid-column: span 2;
+  }
+
+  .ricorrente__galleria--logo > li:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .ricorrente :global(.ricorrente__logo) {
-    inline-size: 8rem;
-    block-size: auto;
-    margin-block-start: var(--s-2);
-    border-radius: var(--raggio);
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .ricorrente h3 a {
+    color: var(--color-testo);
+    text-decoration-color: var(--color-arancio);
   }
 
   @media (width < 52rem) {
@@ -245,10 +264,6 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
 
     .ricorrente__galleria {
       gap: var(--s-1);
-    }
-
-    .ricorrente__galleria--quattro {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .voce {
