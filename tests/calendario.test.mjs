@@ -46,7 +46,7 @@ test('una game night diventa titolo, sede e comune leggibili', () => {
     sedi,
   );
   assert.equal(evento.titolo, 'Game Night #53');
-  assert.equal(evento.sede.nome, 'Il Mattatoio');
+  assert.equal(evento.sede.nome, 'Centro Giovani “Il Mattatoio”');
   assert.equal(evento.sede.comune, 'Figline e Incisa Valdarno');
   assert.equal(evento.descrizione, 'Serata VIP');
   assert.deepEqual(evento.tipi, ['game-night']);
@@ -84,7 +84,7 @@ test('la scheda porta l’indirizzo del luogo, anche per le biblioteche', () => 
     ],
     sedi,
   );
-  assert.equal(ludo.sede.indirizzo, 'Piazza della Libertà 1/a');
+  assert.equal(ludo.sede.indirizzo, 'Piazza della Libertà 1');
   assert.equal(biblioteca.sede.indirizzo, 'Via della Ginestra 21');
 });
 
