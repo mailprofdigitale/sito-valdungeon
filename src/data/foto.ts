@@ -26,6 +26,14 @@ import paleofest3 from '../assets/foto/paleofest-3.jpg';
 import firenzegioca1 from '../assets/foto/firenzegioca-1.jpg';
 import firenzegioca2 from '../assets/foto/firenzegioca-2.jpg';
 import firenzegioca3 from '../assets/foto/firenzegioca-3.jpg';
+import varchiComics1 from '../assets/foto/varchi-comics-1.jpg';
+import varchiComics2 from '../assets/foto/varchi-comics-2.jpg';
+import varchiComics3 from '../assets/foto/varchi-comics-3.jpg';
+import varchiComics4 from '../assets/foto/varchi-comics-4.jpg';
+import varchiComicsLogo from '../assets/foto/varchi-comics-logo.jpg';
+import giochiStelle1 from '../assets/foto/giochi-sotto-le-stelle-1.jpg';
+import giochiStelle2 from '../assets/foto/giochi-sotto-le-stelle-2.jpg';
+import giochiStelle3 from '../assets/foto/giochi-sotto-le-stelle-3.jpg';
 
 export interface Foto {
   src: ImageMetadata;
@@ -124,5 +132,37 @@ export const foto = {
   firenzegioca3: {
     src: firenzegioca3,
     alt: 'Il grande tendone di FirenzeGioca con il cartello «Giochi da tavolo» e i tavoli pieni di persone',
+  },
+  varchiComics1: {
+    src: varchiComics1,
+    alt: 'Cinque persone sorridono attorno a un tavolo con un gioco di carte, dietro di loro il roll-up di ValDungeon',
+  },
+  varchiComics2: {
+    src: varchiComics2,
+    alt: 'Un tavolo pieno di scatole di giochi da tavolo a Varchi Comics, altri tavoli già apparecchiati sullo sfondo',
+  },
+  varchiComics3: {
+    src: varchiComics3,
+    alt: 'Tre volontari di ValDungeon in posa accanto al roll-up dell’associazione, vicino al tavolo dei giochi',
+  },
+  varchiComics4: {
+    src: varchiComics4,
+    alt: 'Due persone giocano a carte a un tavolo di Varchi Comics, accanto a un grande tabellone',
+  },
+  varchiComicsLogo: {
+    src: varchiComicsLogo,
+    alt: 'Il logo di Varchi Comics: un galletto rosso con la maschera nera',
+  },
+  giochiStelle1: {
+    src: giochiStelle1,
+    alt: 'Tre giocatori studiano le proprie carte a un lungo tavolo giallo, all’aperto al Minigolf San Cipriano',
+  },
+  giochiStelle2: {
+    src: giochiStelle2,
+    alt: 'Di sera, sotto la tettoia del Minigolf San Cipriano, due tavoli di persone che giocano',
+  },
+  giochiStelle3: {
+    src: giochiStelle3,
+    alt: 'Quattro persone sorridono attorno a una partita a Dewan, dietro di loro un altro tavolo saluta',
   },
 } satisfies Record<string, Foto>;

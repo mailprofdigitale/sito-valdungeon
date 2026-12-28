@@ -165,6 +165,7 @@ export interface Ricorrente {
   dove: string;
   testo: string;
   galleria?: Foto[];
+  logo?: Foto;
 }
 
 export const ricorrenti: Ricorrente[] = [
@@ -197,6 +198,23 @@ export const ricorrenti: Ricorrente[] = [
     testo:
       'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
     galleria: [foto.firenzegioca1, foto.firenzegioca2, foto.firenzegioca3],
+  },
+  {
+    slug: 'varchi-comics',
+    titolo: 'Varchi Comics',
+    dove: 'Montevarchi',
+    testo:
+      'Un fine settimana di primavera in cui portiamo i nostri giochi a Varchi Comics. Li prepariamo sui tavoli, li spieghiamo e giochiamo con chi passa a trovarci.',
+    galleria: [foto.varchiComics1, foto.varchiComics2, foto.varchiComics3, foto.varchiComics4],
+    logo: foto.varchiComicsLogo,
+  },
+  {
+    slug: 'giochi-sotto-le-stelle',
+    titolo: 'Giochi Sotto le Stelle',
+    dove: 'Minigolf San Cipriano, Cavriglia',
+    testo:
+      'D’estate si gioca all’aperto. Per qualche venerdì sera ci troviamo al Minigolf San Cipriano, dalle nove fino a dopo mezzanotte.',
+    galleria: [foto.giochiStelle1, foto.giochiStelle2, foto.giochiStelle3],
   },
 ];
 

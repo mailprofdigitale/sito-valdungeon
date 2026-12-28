@@ -78,12 +78,13 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
                 <h3>{r.titolo}</h3>
                 <p class="ricorrente__dove">{r.dove}</p>
                 <p>{r.testo}</p>
+                {r.logo && <Foto foto={r.logo} larghezza={128} sizes="8rem" class="ricorrente__logo" />}
               </div>
               {r.galleria && (
-                <ul class="lista-pulita ricorrente__galleria">
+                <ul class:list={['lista-pulita', 'ricorrente__galleria', { 'ricorrente__galleria--quattro': r.galleria.length === 4 }]}>
                   {r.galleria.map((f) => (
                     <li>
-                      <Foto foto={f} larghezza={280} sizes="(width < 52rem) 33vw, 17rem" class="ricorrente__foto" />
+                      <Foto foto={f} larghezza={280} sizes={r.galleria.length === 4 ? '(width < 52rem) 50vw, 12rem' : '(width < 52rem) 33vw, 17rem'} class="ricorrente__foto" />
                     </li>
                   ))}
                 </ul>
@@ -222,8 +223,18 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
 
   .ricorrente__galleria :global(.ricorrente__foto) {
     inline-size: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    block-size: auto;
+    border-radius: var(--raggio);
+  }
+
+  .ricorrente__galleria--quattro {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ricorrente :global(.ricorrente__logo) {
+    inline-size: 8rem;
+    block-size: auto;
+    margin-block-start: var(--s-2);
     border-radius: var(--raggio);
   }
 
@@ -234,6 +245,10 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
 
     .ricorrente__galleria {
       gap: var(--s-1);
+    }
+
+    .ricorrente__galleria--quattro {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .voce {
