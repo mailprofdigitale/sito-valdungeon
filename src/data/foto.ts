@@ -20,6 +20,12 @@ import diceTalesCopertina from '../assets/foto/dice-tales-copertina.jpg';
 import diceTalesConduttori from '../assets/foto/dice-tales-conduttori.jpg';
 import volontariLudoteca from '../assets/foto/volontari-ludoteca.jpg';
 import volontariRollup from '../assets/foto/volontari-rollup.jpg';
+import paleofest1 from '../assets/foto/paleofest-1.jpg';
+import paleofest2 from '../assets/foto/paleofest-2.jpg';
+import paleofest3 from '../assets/foto/paleofest-3.jpg';
+import firenzegioca1 from '../assets/foto/firenzegioca-1.jpg';
+import firenzegioca2 from '../assets/foto/firenzegioca-2.jpg';
+import firenzegioca3 from '../assets/foto/firenzegioca-3.jpg';
 
 export interface Foto {
   src: ImageMetadata;
@@ -94,5 +100,29 @@ export const foto = {
   volontariRollup: {
     src: volontariRollup,
     alt: 'Cinque volontari di ValDungeon col cartellino al collo, abbracciati accanto al roll-up dell’associazione con il cinghiale',
+  },
+  paleofest1: {
+    src: paleofest1,
+    alt: 'Il chiostro del Paleofest con i gazebo bianchi sul prato e il roll-up di ValDungeon accanto a un tavolo di gioco',
+  },
+  paleofest2: {
+    src: paleofest2,
+    alt: 'Un volontario spiega un gioco di carte a due persone sedute di spalle, sotto un gazebo del Paleofest',
+  },
+  paleofest3: {
+    src: paleofest3,
+    alt: 'Un volontario di ValDungeon con cappellino e maglietta gialla sorride dietro un tavolo con il gioco Paleo',
+  },
+  firenzegioca1: {
+    src: firenzegioca1,
+    alt: 'Quattro volontari con la maglietta di ValDungeon provano un gioco di carte a un tavolo rosso, sotto un tendone',
+  },
+  firenzegioca2: {
+    src: firenzegioca2,
+    alt: 'La ludoteca di FirenzeGioca, una casetta di legno coperta di viti con gli scaffali pieni di giochi',
+  },
+  firenzegioca3: {
+    src: firenzegioca3,
+    alt: 'Il grande tendone di FirenzeGioca con il cartello «Giochi da tavolo» e i tavoli pieni di persone',
   },
 } satisfies Record<string, Foto>;

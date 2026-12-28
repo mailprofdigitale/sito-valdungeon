@@ -4,6 +4,9 @@ import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
 import Foto from '../../components/Foto.astro';
 import { attivi, passati, ricorrenti } from '../../data/progetti';
+
+// Prima le rassegne con le foto, a tutta larghezza; sotto le altre, affiancate.
+const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter((r) => !r.galleria)];
 ---
 
 <Base
@@ -69,11 +72,22 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
       <p class="ricorrenti__intro">Gli appuntamenti che tornano ogni anno, o ogni mese, nel calendario della vallata.</p>
       <ul class="lista-pulita ricorrenti">
         {
-          ricorrenti.map((r) => (
-            <li id={r.slug} class="ricorrente">
-              <h3>{r.titolo}</h3>
-              <p class="ricorrente__dove">{r.dove}</p>
-              <p>{r.testo}</p>
+          rassegne.map((r) => (
+            <li id={r.slug} class:list={['ricorrente', { 'ricorrente--foto': r.galleria }]}>
+              <div>
+                <h3>{r.titolo}</h3>
+                <p class="ricorrente__dove">{r.dove}</p>
+                <p>{r.testo}</p>
+              </div>
+              {r.galleria && (
+                <ul class="lista-pulita ricorrente__galleria">
+                  {r.galleria.map((f) => (
+                    <li>
+                      <Foto foto={f} larghezza={280} sizes="(width < 52rem) 33vw, 17rem" class="ricorrente__foto" />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -192,7 +206,36 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
     font-weight: 600;
   }
 
+  .ricorrente--foto {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--s-3) var(--s-4);
+    padding-block-end: var(--s-2);
+  }
+
+  .ricorrente__galleria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+
+  .ricorrente__galleria :global(.ricorrente__foto) {
+    inline-size: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--raggio);
+  }
+
   @media (width < 52rem) {
+    .ricorrente--foto {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ricorrente__galleria {
+      gap: var(--s-1);
+    }
+
     .voce {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-3);

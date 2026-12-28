@@ -164,6 +164,7 @@ export interface Ricorrente {
   titolo: string;
   dove: string;
   testo: string;
+  galleria?: Foto[];
 }
 
 export const ricorrenti: Ricorrente[] = [
@@ -180,6 +181,7 @@ export const ricorrenti: Ricorrente[] = [
     dove: 'Montevarchi',
     testo:
       'Con il Comune di Montevarchi e il Museo Paleontologico: giochi da tavolo e di ruolo a tema preistorico e scientifico per tutte le età.',
+    galleria: [foto.paleofest1, foto.paleofest2, foto.paleofest3],
   },
   {
     slug: 'think-festival',
@@ -194,6 +196,7 @@ export const ricorrenti: Ricorrente[] = [
     dove: 'Firenze',
     testo:
       'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
+    galleria: [foto.firenzegioca1, foto.firenzegioca2, foto.firenzegioca3],
   },
 ];
 
