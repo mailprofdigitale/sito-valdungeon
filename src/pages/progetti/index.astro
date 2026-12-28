@@ -4,9 +4,6 @@ import Base from '../../layouts/Base.astro';
 import Intestazione from '../../components/Intestazione.astro';
 import Foto from '../../components/Foto.astro';
 import { attivi, passati, ricorrenti } from '../../data/progetti';
-
-// Prima le rassegne con le foto, a tutta larghezza; sotto le altre, affiancate.
-const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter((r) => !r.galleria)];
 ---
 
 <Base
@@ -69,10 +66,10 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
   <section class="sezione sezione--pietra" aria-labelledby="ricorrenti-titolo">
     <div class="contenitore">
       <h2 id="ricorrenti-titolo">Rassegne e festival</h2>
-      <p class="ricorrenti__intro">Gli appuntamenti che tornano ogni anno, o ogni mese, nel calendario della vallata.</p>
+      <p class="ricorrenti__intro">Gli appuntamenti che tornano e le altre occasioni in cui abbiamo portato i nostri giochi.</p>
       <ul class="lista-pulita ricorrenti">
         {
-          rassegne.map((r) => (
+          ricorrenti.map((r) => (
             <li id={r.slug} class:list={['ricorrente', { 'ricorrente--foto': r.galleria }]}>
               <div>
                 <h3>
@@ -82,15 +79,15 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
                 <p>{r.testo}</p>
               </div>
               {r.galleria && (
-                <ul class:list={['lista-pulita', 'ricorrente__galleria', { 'ricorrente__galleria--logo': r.logo }]}>
-                  {r.logo && (
+                <ul class:list={['lista-pulita', 'ricorrente__galleria', { 'ricorrente__galleria--grafica': r.grafica }]}>
+                  {r.grafica && (
                     <li>
-                      <Foto foto={r.logo} larghezza={280} sizes="(width < 52rem) 33vw, 17rem" class="ricorrente__foto ricorrente__logo" />
+                      <Foto foto={r.grafica} larghezza={280} sizes="(width < 52rem) 33vw, 17rem" class="ricorrente__foto ricorrente__grafica" />
                     </li>
                   )}
                   {r.galleria.map((f) => (
                     <li>
-                      <Foto foto={f} larghezza={400} sizes={r.logo ? '(width < 52rem) 50vw, 25rem' : '(width < 52rem) 33vw, 17rem'} class="ricorrente__foto" />
+                      <Foto foto={f} larghezza={400} sizes={r.grafica ? '(width < 52rem) 50vw, 25rem' : '(width < 52rem) 33vw, 17rem'} class="ricorrente__foto" />
                     </li>
                   ))}
                 </ul>
@@ -233,20 +230,20 @@ const rassegne = [...ricorrenti.filter((r) => r.galleria), ...ricorrenti.filter(
     border-radius: var(--raggio);
   }
 
-  /* Logo e quattro foto: tre riquadri sopra, due più grandi sotto. */
-  .ricorrente__galleria--logo {
+  /* La grafica e le foto: tre riquadri sopra; se le foto sono quattro, due più grandi sotto. */
+  .ricorrente__galleria--grafica {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .ricorrente__galleria--logo > li {
+  .ricorrente__galleria--grafica > li {
     grid-column: span 2;
   }
 
-  .ricorrente__galleria--logo > li:nth-child(n + 4) {
+  .ricorrente__galleria--grafica > li:nth-child(n + 4) {
     grid-column: span 3;
   }
 
-  .ricorrente :global(.ricorrente__logo) {
+  .ricorrente :global(.ricorrente__grafica) {
     aspect-ratio: 1;
     object-fit: contain;
     background: #fff;

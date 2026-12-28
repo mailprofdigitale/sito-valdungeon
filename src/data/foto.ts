@@ -34,6 +34,15 @@ import varchiComicsLogo from '../assets/foto/varchi-comics-logo.jpg';
 import giochiStelle1 from '../assets/foto/giochi-sotto-le-stelle-1.jpg';
 import giochiStelle2 from '../assets/foto/giochi-sotto-le-stelle-2.jpg';
 import giochiStelle3 from '../assets/foto/giochi-sotto-le-stelle-3.jpg';
+import fornaciLudicheLocandina from '../assets/foto/fornaci-ludiche-locandina.jpg';
+import fornaciLudiche1 from '../assets/foto/fornaci-ludiche-1.jpg';
+import fornaciLudiche2 from '../assets/foto/fornaci-ludiche-2.jpg';
+import liberaLudum1 from '../assets/foto/libera-ludum-1.jpg';
+import liberaLudum2 from '../assets/foto/libera-ludum-2.jpg';
+import liberaLudum3 from '../assets/foto/libera-ludum-3.jpg';
+import festaFragole1 from '../assets/foto/festa-delle-fragole-1.jpg';
+import festaFragole2 from '../assets/foto/festa-delle-fragole-2.jpg';
+import festaFragole3 from '../assets/foto/festa-delle-fragole-3.jpg';
 
 export interface Foto {
   src: ImageMetadata;
@@ -164,5 +173,41 @@ export const foto = {
   giochiStelle3: {
     src: giochiStelle3,
     alt: 'Quattro persone sorridono attorno a una partita a Dewan, dietro di loro un altro tavolo saluta',
+  },
+  fornaciLudicheLocandina: {
+    src: fornaciLudicheLocandina,
+    alt: 'La locandina di Fornaci Ludiche: sabato 6 aprile, ore 15-19, alla Biblioteca Le Fornaci di Terranuova Bracciolini, ingresso gratuito',
+  },
+  fornaciLudiche1: {
+    src: fornaciLudiche1,
+    alt: 'Due tavoli di gioco tra gli scaffali della biblioteca Le Fornaci, un volontario segue la partita di tre ragazzi',
+  },
+  fornaciLudiche2: {
+    src: fornaciLudiche2,
+    alt: 'Quattro persone giocano a carte a un tavolo della biblioteca, davanti a una libreria',
+  },
+  liberaLudum1: {
+    src: liberaLudum1,
+    alt: 'La sala di Libera Ludum con il soffitto affrescato, i tavoli di gioco e il roll-up di ValDungeon',
+  },
+  liberaLudum2: {
+    src: liberaLudum2,
+    alt: 'Tavoli pieni di persone che giocano sotto il soffitto affrescato, viste di spalle',
+  },
+  liberaLudum3: {
+    src: liberaLudum3,
+    alt: 'La sala di Libera Ludum affollata, con adulti e bambini attorno ai tavoli di gioco',
+  },
+  festaFragole1: {
+    src: festaFragole1,
+    alt: 'Cinque volontari di ValDungeon in posa tra i tavoli con i giochi pronti',
+  },
+  festaFragole2: {
+    src: festaFragole2,
+    alt: 'Tre tavoli di gioco occupati in una sala luminosa, con un albero verde dipinto sulla parete',
+  },
+  festaFragole3: {
+    src: festaFragole3,
+    alt: 'Un gruppo gioca attorno a un tavolo con la tovaglia nera, altri giocatori sullo sfondo',
   },
 } satisfies Record<string, Foto>;
