@@ -182,14 +182,6 @@ export const ricorrenti: Ricorrente[] = [
     galleria: [foto.paleofest1, foto.paleofest2, foto.paleofest3],
   },
   {
-    slug: 'firenzegioca',
-    titolo: 'FirenzeGioca',
-    dove: 'Firenze',
-    testo:
-      'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
-    galleria: [foto.firenzegioca1, foto.firenzegioca2, foto.firenzegioca3],
-  },
-  {
     slug: 'giochi-sotto-le-stelle',
     titolo: 'Giochi Sotto le Stelle',
     dove: 'Minigolf San Cipriano, Cavriglia',
@@ -223,6 +215,14 @@ export const ricorrenti: Ricorrente[] = [
       'Un fine settimana di primavera in cui portiamo i nostri giochi a Varchi Comics. Li prepariamo sui tavoli, li spieghiamo e giochiamo con chi passa a trovarci.',
     galleria: [foto.varchiComics1, foto.varchiComics2, foto.varchiComics3, foto.varchiComics4],
     grafica: foto.varchiComicsLogo,
+  },
+  {
+    slug: 'firenzegioca',
+    titolo: 'FirenzeGioca',
+    dove: 'Firenze',
+    testo:
+      'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
+    galleria: [foto.firenzegioca1, foto.firenzegioca2, foto.firenzegioca3],
   },
   {
     slug: 'libera-ludum',
