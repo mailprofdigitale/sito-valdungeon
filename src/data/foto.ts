@@ -226,3 +226,6 @@ export const foto = {
     alt: 'Tre persone giocano a Flip 7 davanti agli scaffali di una biblioteca, sul tavolo il cartello di ValDungeon',
   },
 } satisfies Record<string, Foto>;
+
+/** Foto delle game night, in "Gioca con noi". Finché è vuoto la sezione non compare. */
+export const fotoSerate: Foto[] = [];
