@@ -141,7 +141,10 @@ const immagini = [
     scroll-snap-align: start;
   }
 
+  /* Le scatole sono fotografate su bianco. */
   .scheda__immagini :global(.scheda__immagine--copertina) {
+    padding: var(--s-1);
+    background: var(--color-bianco);
     object-fit: contain;
   }
 
