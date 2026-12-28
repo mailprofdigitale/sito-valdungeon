@@ -131,7 +131,7 @@ export const foto = {
   },
   volontariLudoteca: {
     src: volontariLudoteca,
-    alt: 'Otto volontari di ValDungeon con la maglietta dell’associazione, in piedi dietro due tavoli pieni di scatole di giochi',
+    alt: 'Otto volontari di ValDungeon, quasi tutti con la maglietta dell’associazione, in piedi dietro un lungo tavolo pieno di scatole di giochi',
   },
   volontariRollup: {
     src: volontariRollup,
