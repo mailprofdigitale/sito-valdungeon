@@ -32,13 +32,14 @@ export const associazione = {
   presidente: 'Michelangelo “Magichellone” Raimondi',
   citazione:
     'Lo scopo di ValDungeon è quello di diffondere il gioco intelligente. L’unico modo per farlo è intavolare un gioco ed invitare quante più persone a giocare. Molte di loro sono appassionate quanto noi, solo che ancora non lo sanno.',
+  // `foto` è il nome del file in src/assets/direttivo (quadrata, persona scontornata su sfondo neutro).
   direttivo: [
-    { ruolo: 'Presidente', nome: 'Michelangelo “Magichellone” Raimondi' },
-    { ruolo: 'Vicepresidente', nome: 'Alessandro Bencivenni' },
-    { ruolo: 'Segretario', nome: 'Riccardo Rossi' },
-    { ruolo: 'Tesoriere', nome: 'Emanuele Del Cucina' },
-    { ruolo: 'Consigliera', nome: 'Elisa Pasquini' },
-    { ruolo: 'Consigliere', nome: 'Gianmario Marrelli' },
+    { ruolo: 'Presidente', nome: 'Michelangelo “Magichellone” Raimondi', foto: 'michelangelo' },
+    { ruolo: 'Vicepresidente', nome: 'Alessandro Bencivenni', foto: 'alessandro' },
+    { ruolo: 'Segretario', nome: 'Riccardo Rossi', foto: 'riccardo' },
+    { ruolo: 'Tesoriere', nome: 'Emanuele Del Cucina', foto: 'emanuele' },
+    { ruolo: 'Consigliera', nome: 'Elisa Pasquini', foto: 'elisa' },
+    { ruolo: 'Consigliere', nome: 'Gianmario Marrelli', foto: 'gianmario' },
   ],
   // Associazioni amiche, nell'ordine in cui compaiono. `logo` è il nome del file in src/assets/amiche.
   partner: [
