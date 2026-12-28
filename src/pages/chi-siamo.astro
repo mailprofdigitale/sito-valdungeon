@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import FederLudo from '../components/FederLudo.astro';
+import LoghiAmiche from '../components/LoghiAmiche.astro';
 import Foto from '../components/Foto.astro';
 import { foto } from '../data/foto';
 import { associazione } from '../data/associazione';
@@ -94,16 +95,10 @@ const ragioni = [
         </p>
         <FederLudo class="rete__federludo" />
       </div>
-      <ul class="lista-pulita rete__lista">
-        {
-          associazione.partner.map((p) => (
-            <li>
-              <strong>{p.nome}</strong>
-              <span>{p.nota}</span>
-            </li>
-          ))
-        }
-      </ul>
+      <div>
+        <h3>Le associazioni amiche</h3>
+        <LoghiAmiche conNote class="rete__loghi" />
+      </div>
       <div class="rete__comuni">
         <h3>Dove ci trovi</h3>
         <p>{associazione.comuni.join(', ')}, e nelle grandi fiere della Toscana.</p>
@@ -220,14 +215,8 @@ const ragioni = [
     color: var(--color-su-scuro-morbido);
   }
 
-  .rete__lista li {
-    display: grid;
-    padding-block: var(--s-2);
-    border-block-end: 1px solid var(--color-linea-notte);
-  }
-
-  .rete__lista li span {
-    color: var(--color-su-scuro-morbido);
+  .rete :global(.rete__loghi) {
+    margin-block-start: var(--s-3);
   }
 
   .rete__comuni {

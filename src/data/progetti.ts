@@ -149,10 +149,10 @@ export const progetti: Progetto[] = [
     obiettivo:
       'Far scoprire e approfondire il mondo dei giochi da tavolo a giovani e adulti, insieme alle altre associazioni ludiche del territorio.',
     racconto: [
-      'Un ciclo di incontri a Palomar, Casa della Cultura, con From Beyond, Kraken GDR e LiberiLibri&LiberiScacchi: giochi da tavolo, di ruolo, scacchi e attività culturali per famiglie e ragazzi.',
+      'Un ciclo di incontri a Palomar, Casa della Cultura, con From Beyond, Kraken GDR e LiberiLibri LiberiScacchi: giochi da tavolo, di ruolo, scacchi e attività culturali per famiglie e ragazzi.',
     ],
     resta: null,
-    rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri&LiberiScacchi'] }],
+    rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri LiberiScacchi'] }],
     luoghi: [{ nome: 'Palomar, Casa della Cultura', comune: 'San Giovanni Valdarno' }],
     copertina: foto.gaminPalomar2,
     galleria: [foto.gaminPalomar1, foto.gaminPalomar3],
