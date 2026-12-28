@@ -3,6 +3,8 @@ import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import Intestazione from '../components/Intestazione.astro';
 import Mascotte from '../components/Mascotte.astro';
+import Foto from '../components/Foto.astro';
+import { fotoSerate } from '../data/foto';
 import { quotaOggi, avvisoQuota } from '../lib/quota';
 
 const serata = [
@@ -55,6 +57,23 @@ const domande = [
       </ol>
     </div>
   </section>
+
+  {
+    fotoSerate.length > 0 && (
+      <section class="sezione sezione--pietra" aria-labelledby="immagini-titolo">
+        <div class="contenitore">
+          <h2 id="immagini-titolo">Alcune immagini delle nostre serate</h2>
+          <ul class="lista-pulita immagini">
+            {fotoSerate.map((f) => (
+              <li>
+                <Foto foto={f} larghezza={320} sizes="(width < 40rem) 50vw, (width < 72rem) 25vw, 18rem" class="immagini__foto" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <section class="sezione sezione--scura" aria-labelledby="gdr-titolo">
     <div class="contenitore gdr">
@@ -125,6 +144,26 @@ const domande = [
 
   .serata__passo p {
     margin-block-start: var(--s-1);
+  }
+
+  .immagini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-2);
+    margin-block-start: var(--s-4);
+  }
+
+  @media (width >= 40rem) {
+    .immagini {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .immagini :global(.immagini__foto) {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--raggio);
   }
 
   .gdr {

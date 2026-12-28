@@ -46,6 +46,22 @@ import festaFragole3 from '../assets/foto/festa-delle-fragole-3.jpg';
 import thinkFestivalLogo from '../assets/foto/think-festival-logo.jpg';
 import thinkFestival1 from '../assets/foto/think-festival-1.jpg';
 import thinkFestival2 from '../assets/foto/think-festival-2.jpg';
+import gameNight0 from '../assets/foto/game-night-0.jpg';
+import gameNight1 from '../assets/foto/game-night-1.jpg';
+import gameNight2 from '../assets/foto/game-night-2.jpg';
+import gameNight3 from '../assets/foto/game-night-3.jpg';
+import gameNight4 from '../assets/foto/game-night-4.jpg';
+import gameNight5 from '../assets/foto/game-night-5.jpg';
+import gameNight6 from '../assets/foto/game-night-6.jpg';
+import gameNight7 from '../assets/foto/game-night-7.jpg';
+import gameNight8 from '../assets/foto/game-night-8.jpg';
+import gameNight9 from '../assets/foto/game-night-9.jpg';
+import gameNight10 from '../assets/foto/game-night-10.jpg';
+import gameNight11 from '../assets/foto/game-night-11.jpg';
+import gameNight12 from '../assets/foto/game-night-12.jpg';
+import gameNight13 from '../assets/foto/game-night-13.jpg';
+import gameNight14 from '../assets/foto/game-night-14.jpg';
+import gameNight15 from '../assets/foto/game-night-15.jpg';
 
 export interface Foto {
   src: ImageMetadata;
@@ -226,3 +242,23 @@ export const foto = {
     alt: 'Tre persone giocano a Flip 7 davanti agli scaffali di una biblioteca, sul tavolo il cartello di ValDungeon',
   },
 } satisfies Record<string, Foto>;
+
+/** Foto delle game night, in "Gioca con noi": 16, per riempire la griglia da quattro o da due. */
+export const fotoSerate: Foto[] = [
+  { src: gameNight2, alt: 'Una sala piena di tavoli, con gruppi di persone impegnate in giochi diversi' },
+  { src: gameNight6, alt: 'Cinque persone attorno al tabellone di Ra' },
+  { src: gameNight1, alt: "Serata all'aperto sotto il gazebo, con i tavoli occupati e lo striscione di ValDungeon" },
+  { src: gameNight12, alt: 'Tre persone sorridono durante una partita a Sagrada' },
+  { src: gameNight11, alt: "Quattro persone giocano a K2 accanto all'albero di Natale" },
+  { src: gameNight4, alt: 'Un tavolo di gioco di ruolo con una mappa in primo piano e, dietro, altri tavoli pieni di gente' },
+  { src: gameNight7, alt: 'Cinque persone sorridono attorno a un grande gioco con la mappa' },
+  { src: gameNight0, alt: 'Tre soci attorno a The Breach, uno tiene in mano il manuale del gioco' },
+  { src: gameNight5, alt: 'Quattro persone sorridono attorno a un tavolo durante una partita a Cardia' },
+  { src: gameNight3, alt: 'Sala affollata durante una game night, una persona in piedi alza le braccia davanti allo schermo' },
+  { src: gameNight14, alt: 'Tre persone attorno a un gioco con un obelisco, una alza i pollici' },
+  { src: gameNight8, alt: 'Un tavolo di gioco di ruolo con lo schermo del master in legno' },
+  { src: gameNight13, alt: 'Tre tavoli di persone concentrate sul gioco in una sala con le sedie rosse' },
+  { src: gameNight10, alt: 'Scatole di giochi da tavolo pronte per la serata' },
+  { src: gameNight9, alt: 'Tavoli pieni in una sala, in primo piano le scatole di Azul e di altri giochi' },
+  { src: gameNight15, alt: 'Un tavolo con un gioco di biglie colorate e carte' },
+];
