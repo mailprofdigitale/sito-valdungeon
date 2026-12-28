@@ -68,7 +68,7 @@ export const associazione = {
     },
     {
       nome: 'ASD Minigolf Valdarno',
-      nota: 'Serate al Minigolf San Cipriano',
+      nota: 'Giochi sotto le stelle',
       sito: 'https://www.minigolf-valdarno.org/',
       logo: 'minigolf-valdarno',
     },
