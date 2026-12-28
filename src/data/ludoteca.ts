@@ -1,11 +1,8 @@
 // I giochi mostrati in "La nostra ludoteca": i titoli dell'inventario dell'associazione.
 // Giocatori e durata vengono dagli editori. Dei video sono stati controllati titolo e canale (dic 2026).
 //
-// Copertine e foto: basta mettere i file in src/assets/ludoteca, la scheda li prende da sola.
-//   <id>-copertina.jpg     la scatola
-//   <id>-tavolo-1.jpg, -2  il gioco sul tavolo
-// Il repository è pubblico: solo foto nostre o immagini che abbiamo il permesso di usare,
-// senza minori riconoscibili.
+// Copertine: basta mettere <id>-copertina.jpg in src/assets/ludoteca, la scheda la prende da sola.
+// Il repository è pubblico: solo immagini che abbiamo il permesso di usare.
 
 export interface Manuale {
   testo: string;
