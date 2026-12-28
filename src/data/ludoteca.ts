@@ -1,4 +1,4 @@
-// I giochi mostrati in "La nostra ludoteca": una scelta dall'inventario dell'associazione.
+// I giochi mostrati in "La nostra ludoteca": i titoli dell'inventario dell'associazione.
 // Giocatori e durata vengono dagli editori. Dei video sono stati controllati titolo e canale (dic 2026).
 //
 // Copertine e foto: basta mettere i file in src/assets/ludoteca, la scheda li prende da sola.
@@ -21,7 +21,8 @@ export interface Gioco {
   durata: string;
   descrizione: string;
   manuali: Manuale[];
-  video: { canale: string; url: string; nota?: string };
+  /** Manca se non esiste un video in italiano. `testo` serve quando non è un tutorial. */
+  video?: { canale: string; url: string; nota?: string; testo?: string };
 }
 
 export interface Categoria {
@@ -34,6 +35,7 @@ export interface Categoria {
 const youtube = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const italiano = (url: string): Manuale => ({ testo: 'Manuale in italiano', url });
 const inglese = (url: string): Manuale => ({ testo: 'Manuale in inglese', url });
+const RECENSIONE = 'Videorecensione in italiano';
 const ASMODEE = 'https://cdn.svc.asmodee.net/production-asmodeeit/uploads';
 const HANS = 'https://www.hans-im-glueck.de';
 
@@ -71,7 +73,7 @@ export const categorie: Categoria[] = [
         giocatori: '2-8',
         durata: '10 minuti',
         descrizione: 'Si gira una carta e si dice una parola. Quando coincidono, tutti a battere la mano sul mazzo: l’ultimo si prende le carte.',
-        manuali: [inglese('https://blueorangegames.eu/wp-content/uploads/2023/05/TacoBack-Rules-EN.pdf')],
+        manuali: [italiano('https://blueorangegames.eu/wp-content/uploads/2023/05/TacoBack-Rules-IT.pdf')],
         video: { canale: 'Board Games Francesco', url: youtube('Vut4ji-Cvvo'), nota: 'spiega Taco Gatto, che ha le stesse regole di base' },
       },
       {
@@ -82,6 +84,42 @@ export const categorie: Categoria[] = [
         descrizione: 'Si pesca una carta a testa sperando che non sia il gattino esplosivo. Chi lo trova e non sa disinnescarlo è fuori.',
         manuali: [italiano(`${ASMODEE}/2022/09/ITA-EKG-instructions-1.pdf`)],
         video: { canale: 'Dr. Cthulhu', url: youtube('5rqhPOoJ4h0') },
+      },
+      {
+        id: 'dobble',
+        titolo: 'Dobble',
+        giocatori: '2-8',
+        durata: '15 minuti',
+        descrizione: 'Due carte qualsiasi hanno sempre un solo simbolo in comune. Chi lo vede per primo lo grida.',
+        manuali: [italiano(`${ASMODEE}/2022/09/Dobble_regole_ITA.pdf`)],
+        video: { canale: 'Miss Meeple', url: youtube('C1MAVMdvtYc') },
+      },
+      {
+        id: 'pero-pera',
+        titolo: 'Pero Pera',
+        giocatori: '2-8',
+        durata: '15 minuti',
+        descrizione: 'Tutti giocano insieme, senza turni, per liberarsi delle carte. Chi finisce deve anche afferrare la pera prima degli altri.',
+        manuali: [italiano(`${ASMODEE}/2024/05/PeroPera_ITA.pdf`)],
+        video: { canale: 'Amicidigiula', url: youtube('zpjyLmg-4F0'), nota: 'video breve' },
+      },
+      {
+        id: 'pazza-parola',
+        titolo: 'Pazza Parola',
+        giocatori: '3-8',
+        durata: '20-30 minuti',
+        descrizione: 'Esce un tema e con le lettere che ti passano gli altri devi comporre la parola che vale di più. I temi sono spesso buffi.',
+        manuali: [italiano('https://www.gateongames.com/wp-content/uploads/2021/05/pazzaparola-gog-v1.pdf')],
+        video: { canale: 'Drago Mattia', url: youtube('RcSIgBeJes8') },
+      },
+      {
+        id: 'bang-dice-game',
+        titolo: 'Bang! The Dice Game',
+        giocatori: '3-8',
+        durata: '15 minuti',
+        descrizione: 'Sparatoria nel Far West a colpi di dadi. Si sa chi è lo Sceriffo, tutti gli altri hanno un ruolo segreto.',
+        manuali: [italiano('https://bang.dvgiochi.com/content/8/docs/08_bang_the_dice_game_rules_IT.pdf')],
+        video: { canale: 'Drago Mattia', url: youtube('kIGVIFZ_7Vg') },
       },
     ],
   },
@@ -133,6 +171,33 @@ export const categorie: Categoria[] = [
         ],
         video: { canale: 'Giochi Uniti', url: youtube('iB-h8bEkdCo') },
       },
+      {
+        id: 'timeline-twist-pop',
+        titolo: 'Timeline Twist Pop Culture',
+        giocatori: '2-6',
+        durata: '20 minuti',
+        descrizione: 'Come Timeline Twist, ma con la cultura pop. Si discute insieme su quale carta viene prima.',
+        manuali: [italiano(`${ASMODEE}/2023/06/Timeline-Twist-Pop-Culture-Regolamento.pdf`)],
+        video: { canale: 'Dice Games Italia', url: youtube('_UiqwBwfTIk'), nota: 'spiega Timeline Twist' },
+      },
+      {
+        id: 'bananagrams',
+        titolo: 'Bananagrams',
+        giocatori: '1-8',
+        durata: '15 minuti',
+        descrizione: 'Ognuno costruisce il suo cruciverba con le tessere, tutti nello stesso momento. Chi le usa tutte grida “Banana!”.',
+        manuali: [italiano('https://www.dvgiochi.com/giochi/Bananagrams/download/Bananagrams_ITA-Rules.pdf')],
+        video: { canale: 'DV Games', url: youtube('7C9FCF_ASWo') },
+      },
+      {
+        id: 'deep-sea-adventure',
+        titolo: 'Deep Sea Adventure',
+        giocatori: '2-6',
+        durata: '30 minuti',
+        descrizione: 'Ti immergi a cercare tesori, ma l’aria è una sola per tutti. Più roba porti su, più in fretta finisce.',
+        manuali: [inglese('https://cdn.1j1ju.com/medias/57/db/4b-deep-sea-adventure-rulebook.pdf')],
+        video: { canale: 'Miss Meeple', url: youtube('zXNQVaOB964') },
+      },
     ],
   },
   {
@@ -166,10 +231,10 @@ export const categorie: Categoria[] = [
         durata: '30-45 minuti',
         descrizione: 'Una tessera a testa e la mappa cresce: strade, città, monasteri. Decidi tu dove mandare i tuoi omini a fare punti.',
         manuali: [
-          inglese(`${HANS}/wp-content/uploads/2024/11/Carcassonne-v3_Rulesheet_EN_web.pdf`),
+          { testo: 'Manuale in italiano (vecchia edizione)', url: 'https://parpignol.info/wp-content/uploads/2017/09/Carcassonne.pdf' },
           {
-            testo: 'Regole della demo in italiano (ridotte)',
-            url: 'https://www.giochiuniti.it/wp-content/uploads/2026/07/Carcassonne-Demo.pdf',
+            testo: 'Manuale in inglese (edizione nuova)',
+            url: `${HANS}/wp-content/uploads/2024/11/Carcassonne-v3_Rulesheet_EN_web.pdf`,
           },
         ],
         video: { canale: 'Attorno al Tavolo', url: youtube('0pHEoPk-YxA') },
@@ -209,6 +274,45 @@ export const categorie: Categoria[] = [
         video: { canale: 'Boardgamer di Montagna', url: youtube('hLB1K4_SJNg'), nota: 'con sottotitoli in italiano' },
       },
       {
+        id: 'draftosaurus',
+        titolo: 'Draftosaurus',
+        livello: 'Family',
+        giocatori: '2-5',
+        durata: '15 minuti',
+        descrizione: 'Costruisci uno zoo di dinosauri: ne tieni uno, passi gli altri al vicino e un dado ti dice in quale recinto metterlo.',
+        manuali: [inglese('https://cdn.1j1ju.com/medias/e1/9f/12-draftosaurus-rulebook.pdf')],
+        video: { canale: 'Boardgamer di Montagna', url: youtube('D8xyR1SPhrM') },
+      },
+      {
+        id: 'pikit',
+        titolo: 'Pikit',
+        livello: 'Family',
+        giocatori: '2-4',
+        durata: '20 minuti',
+        descrizione: 'Tiri due dadi e con il risultato ti porti a casa i mostri giganti sul tavolo. Se fai doppio, arriva un robot.',
+        manuali: [italiano(`${ASMODEE}/2024/04/Pikit_ITA.pdf`)],
+        video: { canale: 'I Gioco Libero', url: youtube('Uk97KCANosg') },
+      },
+      {
+        id: 'quicksand',
+        titolo: 'Quicksand',
+        livello: 'Family',
+        giocatori: '1-7',
+        durata: '15 minuti',
+        descrizione: 'Tutti insieme contro il tempo: giocate le carte per girare le clessidre e farle arrivare in fondo prima che la sabbia finisca.',
+        manuali: [italiano(`${ASMODEE}/2024/05/Quicksnad_ITA.pdf`)],
+      },
+      {
+        id: 'jamaica',
+        titolo: 'Jamaica',
+        livello: 'Family',
+        giocatori: '2-6',
+        durata: '45 minuti',
+        descrizione: 'Corsa di pirati intorno all’isola. Riempi la stiva, cerchi tesori e prendi a cannonate chi ti raggiunge.',
+        manuali: [italiano(`${ASMODEE}/2022/09/Jamaica_ITA.pdf`)],
+        video: { canale: 'Recensioni di Chiara', url: youtube('fkXScA44eoo'), nota: 'con anche l’espansione The Crew' },
+      },
+      {
         id: 'heat',
         titolo: 'Heat',
         livello: 'Family Plus',
@@ -227,6 +331,26 @@ export const categorie: Categoria[] = [
         descrizione: 'Siete una tribù dell’età della pietra: si caccia, si inventano attrezzi e si decide insieme chi rischia, per arrivare a domani.',
         manuali: [{ testo: 'Manuale in inglese (dalla pagina dell’editore)', url: `${HANS}/en/game/paleo/` }],
         video: { canale: 'Miss Meeple', url: youtube('mQQXIkYyBn8') },
+      },
+      {
+        id: 'maple-valley',
+        titolo: 'Maple Valley',
+        livello: 'Family Plus',
+        giocatori: '1-5',
+        durata: '45-75 minuti',
+        descrizione: 'La festa di primavera è vicina e gli animali del bosco cercano nella foresta quello che serve ai compaesani.',
+        manuali: [italiano('https://www.meeple.it/upload/documents/prodotti/1122/maple-valley-regolamento-italiano.pdf')],
+        video: { canale: 'Shareingame', url: youtube('WuRFaaeXTBs') },
+      },
+      {
+        id: 'challengers-beach-cup',
+        titolo: 'Challengers! Beach Cup',
+        livello: 'Family Plus',
+        giocatori: '1-8',
+        durata: '45 minuti',
+        descrizione: 'Un torneo di rubabandiera in spiaggia. A ogni giro cambi avversario e aggiungi carte alla tua squadra, poi i migliori due vanno in finale.',
+        manuali: [italiano(`${ASMODEE}/2023/12/Challengers_Beach_Cup_ITA.pdf`)],
+        video: { canale: 'Il Puzzillo del Sud', url: youtube('JzqCNO2r-Ok') },
       },
     ],
   },
@@ -307,6 +431,36 @@ export const categorie: Categoria[] = [
           italiano('https://thundergryph.com/wp-content/uploads/2023/02/it_darwins_journey_rulebook_Guido-NV-15-9-GHENOS.pdf'),
         ],
         video: { canale: 'Miss Meeple', url: youtube('DNtXtiAOKNs') },
+      },
+    ],
+  },
+  {
+    id: 'giochi-di-ruolo',
+    nome: 'Giochi di ruolo da tavolo',
+    definizione: [
+      'Qui si racconta una storia insieme. Ognuno interpreta un personaggio, dice che cosa fa e quando la situazione è incerta si tirano i dadi. Chi fa il Master descrive il mondo e tutti quelli che ci abitano.',
+      'Questi stanno in una scatola e si fanno guidare dalle carte. Vanno bene anche se non hai mai giocato di ruolo.',
+    ],
+    giochi: [
+      {
+        id: 'critical-sanctuary',
+        titolo: 'Critical: Sanctuary',
+        giocatori: '2-5',
+        durata: '30 minuti a episodio',
+        descrizione: 'Un’avventura fantasy divisa in nove episodi, come una serie TV. Uno fa il Master, gli altri sono gli eroi.',
+        manuali: [italiano(
+            'https://grumpybearstuff.com/giochi/critical-sanctuary-primastagione/?attachment_id=5825&download_file=v10a4b5t64h46',
+          )],
+        video: { canale: 'Recensioni Minute', url: youtube('gfSB31EM5MU'), testo: RECENSIONE },
+      },
+      {
+        id: 'nobi-nobi',
+        titolo: 'Nobi Nobi GDR (serie)',
+        giocatori: '1-5',
+        durata: '30 minuti',
+        descrizione: 'Peschi una carta e reciti la scena che ti capita. Il Master cambia a ogni turno. Ogni scatola ha un’ambientazione diversa, per esempio horror o cyberpunk.',
+        manuali: [{ testo: 'Pagina dell’editore (le regole sono nella scatola)', url: 'https://www.studiosupernova.it/collections/nobi-nobi-gdr' }],
+        video: { canale: 'Recensioni Minute', url: youtube('E0fS_RUC3wA'), testo: RECENSIONE, nota: 'parla di Spada e Magia' },
       },
     ],
   },

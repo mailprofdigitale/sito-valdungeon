@@ -81,15 +81,19 @@ const immagini = [
           </li>
         ))
       }
-      <li>
-        <Icona nome="video" />
-        <span>
-          <a href={g.video.url} target="_blank" rel="noopener">
-            Videotutorial in italiano<span class="sr-only"> di {g.titolo} (nuova scheda)</span>
-          </a>
-          <span class="scheda__canale">{g.video.canale}{g.video.nota && `, ${g.video.nota}`}</span>
-        </span>
-      </li>
+      {
+        g.video && (
+          <li>
+            <Icona nome="video" />
+            <span>
+              <a href={g.video.url} target="_blank" rel="noopener">
+                {g.video.testo ?? 'Videotutorial in italiano'}<span class="sr-only"> di {g.titolo} (nuova scheda)</span>
+              </a>
+              <span class="scheda__canale">{g.video.canale}{g.video.nota && `, ${g.video.nota}`}</span>
+            </span>
+          </li>
+        )
+      }
     </ul>
   </div>
 </article>
