@@ -40,11 +40,38 @@ export const associazione = {
     { ruolo: 'Consigliera', nome: 'Elisa Pasquini' },
     { ruolo: 'Consigliere', nome: 'Gianmario Marrelli' },
   ],
+  // Associazioni amiche, nell'ordine in cui compaiono. `logo` è il nome del file in src/assets/amiche.
   partner: [
-    { nome: 'Conkarma APS', nota: 'Playducators e le game night di Montevarchi' },
-    { nome: 'From Beyond APS', nota: 'Biblioteche in Gioco, GamIN’ Palomar' },
-    { nome: 'Kraken APS', nota: 'Biblioteche in Gioco, GamIN’ Palomar' },
-    { nome: 'LiberiLibri&LiberiScacchi', nota: 'GamIN’ Palomar' },
+    {
+      nome: 'Conkarma APS',
+      nota: 'Playducators e le game night di Montevarchi',
+      sito: 'https://www.conkarma.it/',
+      logo: 'conkarma',
+    },
+    {
+      nome: 'From Beyond APS',
+      nota: 'Biblioteche in Gioco, GamIN’ Palomar',
+      sito: 'https://www.frombeyond.it/',
+      logo: 'from-beyond',
+    },
+    {
+      nome: 'Kraken APS',
+      nota: 'Biblioteche in Gioco, GamIN’ Palomar',
+      sito: 'https://www.krakengdr.it/',
+      logo: 'kraken',
+    },
+    {
+      nome: 'LiberiLibri LiberiScacchi',
+      nota: 'GamIN’ Palomar',
+      sito: 'https://liberilibri-liberiscacchi.it/',
+      logo: 'liberilibri-liberiscacchi',
+    },
+    {
+      nome: 'ASD Minigolf Valdarno',
+      nota: 'Giochi sotto le stelle',
+      sito: 'https://www.minigolf-valdarno.org/',
+      logo: 'minigolf-valdarno',
+    },
   ],
   comuni: [
     'San Giovanni Valdarno',

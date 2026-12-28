@@ -167,12 +167,22 @@ function sedeDa({ base, dove, luogo, sedi }) {
   const minuscolo = luogo.toLowerCase();
   if (minuscolo.startsWith('biblioteche in gioco') && dove) {
     const biblioteca = sedi.biblioteche[dove.toLowerCase()];
-    if (biblioteca) return { ...biblioteca, indirizzo: '' };
+    if (biblioteca) return { ...biblioteca };
   }
   const nota = trovaSede(minuscolo, sedi);
   const comune = (dove && comuneDa(dove, sedi)) || nota?.comune || '';
   const nome = nota?.nome || (dove && !comuneDa(dove, sedi) ? dove : base);
-  return { nome, comune, indirizzo: nota?.indirizzo ?? '' };
+  return { nome, comune, indirizzo: nota?.indirizzo ?? '', mappa: nota?.mappa };
+}
+
+/**
+ * Testo da cercare su OpenStreetMap, o null se il luogo non si può indicare.
+ * Il nome della sala resta fuori: insieme all'indirizzo la ricerca non trova niente.
+ */
+export function ricercaMappa(sede) {
+  if (sede.mappa !== undefined) return sede.mappa || null;
+  if (!sede.comune) return null;
+  return [sede.indirizzo, sede.comune].filter(Boolean).join(', ');
 }
 
 /** Tutte le righe → eventi pubblicabili, in ordine di data, con un id unico. */

@@ -1,0 +1,113 @@
+---
+// Loghi delle associazioni amiche, su fondo bianco, ognuno con il link al proprio sito.
+// Ordine, nomi e indirizzi stanno in src/data/associazione.ts; i file in src/assets/amiche.
+import { Image } from 'astro:assets';
+import conkarma from '../assets/amiche/conkarma.png';
+import fromBeyond from '../assets/amiche/from-beyond.png';
+import kraken from '../assets/amiche/kraken.png';
+import liberi from '../assets/amiche/liberilibri-liberiscacchi.png';
+import minigolf from '../assets/amiche/minigolf-valdarno.png';
+import { associazione } from '../data/associazione';
+
+interface Props {
+  /** Mostra sotto ogni logo il nome e i progetti fatti insieme. */
+  conNote?: boolean;
+  class?: string;
+}
+const { conNote = false, class: classe } = Astro.props;
+
+const loghi = {
+  conkarma,
+  'from-beyond': fromBeyond,
+  kraken,
+  'liberilibri-liberiscacchi': liberi,
+  'minigolf-valdarno': minigolf,
+};
+---
+
+<ul class:list={['lista-pulita', 'amiche', { 'amiche--note': conNote }, classe]}>
+  {
+    associazione.partner.map((p) => (
+      <li>
+        <a class="amiche__logo" href={p.sito} target="_blank" rel="noopener">
+          <Image src={loghi[p.logo]} alt={p.nome} width={400} densities={[1, 2]} loading="lazy" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+        {conNote && (
+          <p class="amiche__testo">
+            <strong>{p.nome}</strong>
+            <span>{p.nota}</span>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .amiche {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+
+  .amiche--note {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .amiche__logo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    padding: var(--s-2);
+    border-radius: var(--raggio-piccolo);
+    background: white;
+    box-shadow: var(--ombra);
+    transition: transform var(--durata) var(--curva);
+  }
+
+  .amiche__logo:hover {
+    transform: translateY(-2px);
+  }
+
+  .amiche__logo img {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: contain;
+  }
+
+  .amiche__testo {
+    overflow-wrap: anywhere;
+    display: grid;
+    margin-block-start: var(--s-2);
+  }
+
+  .amiche__testo span {
+    color: var(--color-su-scuro-morbido);
+  }
+
+  @media (width < 52rem) {
+    .amiche {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-2);
+    }
+
+    .amiche--note {
+      gap: var(--s-3) var(--s-2);
+    }
+
+    /* Con un numero dispari di loghi l'ultimo resta da solo: lo si centra, largo come gli altri. */
+    .amiche:not(.amiche--note) li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      inline-size: calc(50% - var(--s-2) / 2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amiche__logo:hover {
+      transform: none;
+    }
+  }
+</style>

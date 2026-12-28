@@ -20,6 +20,32 @@ import diceTalesCopertina from '../assets/foto/dice-tales-copertina.jpg';
 import diceTalesConduttori from '../assets/foto/dice-tales-conduttori.jpg';
 import volontariLudoteca from '../assets/foto/volontari-ludoteca.jpg';
 import volontariRollup from '../assets/foto/volontari-rollup.jpg';
+import paleofest1 from '../assets/foto/paleofest-1.jpg';
+import paleofest2 from '../assets/foto/paleofest-2.jpg';
+import paleofest3 from '../assets/foto/paleofest-3.jpg';
+import firenzegioca1 from '../assets/foto/firenzegioca-1.jpg';
+import firenzegioca2 from '../assets/foto/firenzegioca-2.jpg';
+import firenzegioca3 from '../assets/foto/firenzegioca-3.jpg';
+import varchiComics1 from '../assets/foto/varchi-comics-1.jpg';
+import varchiComics2 from '../assets/foto/varchi-comics-2.jpg';
+import varchiComics3 from '../assets/foto/varchi-comics-3.jpg';
+import varchiComics4 from '../assets/foto/varchi-comics-4.jpg';
+import varchiComicsLogo from '../assets/foto/varchi-comics-logo.jpg';
+import giochiStelle1 from '../assets/foto/giochi-sotto-le-stelle-1.jpg';
+import giochiStelle2 from '../assets/foto/giochi-sotto-le-stelle-2.jpg';
+import giochiStelle3 from '../assets/foto/giochi-sotto-le-stelle-3.jpg';
+import fornaciLudicheLocandina from '../assets/foto/fornaci-ludiche-locandina.jpg';
+import fornaciLudiche1 from '../assets/foto/fornaci-ludiche-1.jpg';
+import fornaciLudiche2 from '../assets/foto/fornaci-ludiche-2.jpg';
+import liberaLudum1 from '../assets/foto/libera-ludum-1.jpg';
+import liberaLudum2 from '../assets/foto/libera-ludum-2.jpg';
+import liberaLudum3 from '../assets/foto/libera-ludum-3.jpg';
+import festaFragole1 from '../assets/foto/festa-delle-fragole-1.jpg';
+import festaFragole2 from '../assets/foto/festa-delle-fragole-2.jpg';
+import festaFragole3 from '../assets/foto/festa-delle-fragole-3.jpg';
+import thinkFestivalLogo from '../assets/foto/think-festival-logo.jpg';
+import thinkFestival1 from '../assets/foto/think-festival-1.jpg';
+import thinkFestival2 from '../assets/foto/think-festival-2.jpg';
 
 export interface Foto {
   src: ImageMetadata;
@@ -94,5 +120,109 @@ export const foto = {
   volontariRollup: {
     src: volontariRollup,
     alt: 'Cinque volontari di ValDungeon col cartellino al collo, abbracciati accanto al roll-up dell’associazione con il cinghiale',
+  },
+  paleofest1: {
+    src: paleofest1,
+    alt: 'Il chiostro del Paleofest con i gazebo bianchi sul prato e il roll-up di ValDungeon accanto a un tavolo di gioco',
+  },
+  paleofest2: {
+    src: paleofest2,
+    alt: 'Un volontario spiega un gioco di carte a due persone sedute di spalle, sotto un gazebo del Paleofest',
+  },
+  paleofest3: {
+    src: paleofest3,
+    alt: 'Un volontario di ValDungeon con cappellino e maglietta gialla sorride dietro un tavolo con il gioco Paleo',
+  },
+  firenzegioca1: {
+    src: firenzegioca1,
+    alt: 'Quattro volontari con la maglietta di ValDungeon provano un gioco di carte a un tavolo rosso, sotto un tendone',
+  },
+  firenzegioca2: {
+    src: firenzegioca2,
+    alt: 'La ludoteca di FirenzeGioca, una casetta di legno coperta di viti con gli scaffali pieni di giochi',
+  },
+  firenzegioca3: {
+    src: firenzegioca3,
+    alt: 'Il grande tendone di FirenzeGioca con il cartello «Giochi da tavolo» e i tavoli pieni di persone',
+  },
+  varchiComics1: {
+    src: varchiComics1,
+    alt: 'Cinque persone sorridono attorno a un tavolo con un gioco di carte, dietro di loro il roll-up di ValDungeon',
+  },
+  varchiComics2: {
+    src: varchiComics2,
+    alt: 'Un tavolo pieno di scatole di giochi da tavolo a Varchi Comics, altri tavoli già apparecchiati sullo sfondo',
+  },
+  varchiComics3: {
+    src: varchiComics3,
+    alt: 'Tre volontari di ValDungeon in posa accanto al roll-up dell’associazione, vicino al tavolo dei giochi',
+  },
+  varchiComics4: {
+    src: varchiComics4,
+    alt: 'Due persone giocano a carte a un tavolo di Varchi Comics, accanto a un grande tabellone',
+  },
+  varchiComicsLogo: {
+    src: varchiComicsLogo,
+    alt: 'Il logo di Varchi Comics: un galletto rosso con la maschera nera',
+  },
+  giochiStelle1: {
+    src: giochiStelle1,
+    alt: 'Tre giocatori studiano le proprie carte a un lungo tavolo giallo, all’aperto al Minigolf San Cipriano',
+  },
+  giochiStelle2: {
+    src: giochiStelle2,
+    alt: 'Di sera, sotto la tettoia del Minigolf San Cipriano, due tavoli di persone che giocano',
+  },
+  giochiStelle3: {
+    src: giochiStelle3,
+    alt: 'Quattro persone sorridono attorno a una partita a Dewan, dietro di loro un altro tavolo saluta',
+  },
+  fornaciLudicheLocandina: {
+    src: fornaciLudicheLocandina,
+    alt: 'La locandina di Fornaci Ludiche: sabato 6 aprile, ore 15-19, alla Biblioteca Le Fornaci di Terranuova Bracciolini, ingresso gratuito',
+  },
+  fornaciLudiche1: {
+    src: fornaciLudiche1,
+    alt: 'Due tavoli di gioco tra gli scaffali della biblioteca Le Fornaci, un volontario segue la partita di tre ragazzi',
+  },
+  fornaciLudiche2: {
+    src: fornaciLudiche2,
+    alt: 'Quattro persone giocano a carte a un tavolo della biblioteca, davanti a una libreria',
+  },
+  liberaLudum1: {
+    src: liberaLudum1,
+    alt: 'La sala di Libera Ludum con il soffitto affrescato, i tavoli di gioco e il roll-up di ValDungeon',
+  },
+  liberaLudum2: {
+    src: liberaLudum2,
+    alt: 'Tavoli pieni di persone che giocano sotto il soffitto affrescato, viste di spalle',
+  },
+  liberaLudum3: {
+    src: liberaLudum3,
+    alt: 'La sala di Libera Ludum affollata, con adulti e bambini attorno ai tavoli di gioco',
+  },
+  festaFragole1: {
+    src: festaFragole1,
+    alt: 'Cinque volontari di ValDungeon in posa tra i tavoli con i giochi pronti',
+  },
+  festaFragole2: {
+    src: festaFragole2,
+    alt: 'Tre tavoli di gioco occupati in una sala luminosa, con un albero verde dipinto sulla parete',
+  },
+  festaFragole3: {
+    src: festaFragole3,
+    alt: 'Un gruppo gioca attorno a un tavolo con la tovaglia nera, altri giocatori sullo sfondo',
+  },
+  thinkFestivalLogo: {
+    src: thinkFestivalLogo,
+    alt: 'Il logo di Think, il festival della cultura digitale di Figline e Incisa Valdarno',
+  },
+  thinkFestival1: {
+    src: thinkFestival1,
+    alt: 'Quattro giocatori attorno a un gioco da tavolo in una biblioteca, tra gli scaffali pieni di libri',
+  },
+  thinkFestival2: {
+    src: thinkFestival2,
+    alt: 'Tre persone giocano a Flip 7 davanti agli scaffali di una biblioteca, sul tavolo il cartello di ValDungeon',
   },
 } satisfies Record<string, Foto>;

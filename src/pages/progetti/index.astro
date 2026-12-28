@@ -66,14 +66,32 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
   <section class="sezione sezione--pietra" aria-labelledby="ricorrenti-titolo">
     <div class="contenitore">
       <h2 id="ricorrenti-titolo">Rassegne e festival</h2>
-      <p class="ricorrenti__intro">Gli appuntamenti che tornano ogni anno, o ogni mese, nel calendario della vallata.</p>
+      <p class="ricorrenti__intro">Gli appuntamenti che tornano e le altre occasioni in cui abbiamo portato i nostri giochi.</p>
       <ul class="lista-pulita ricorrenti">
         {
           ricorrenti.map((r) => (
             <li id={r.slug} class="ricorrente">
-              <h3>{r.titolo}</h3>
-              <p class="ricorrente__dove">{r.dove}</p>
-              <p>{r.testo}</p>
+              <div>
+                <h3>
+                  {r.sito ? <a href={r.sito} target="_blank" rel="noopener">{r.titolo}</a> : r.titolo}
+                </h3>
+                <p class="ricorrente__dove">{r.dove}</p>
+                <p>{r.testo}</p>
+              </div>
+              {r.galleria && (
+                <ul class:list={['lista-pulita', 'ricorrente__galleria', { 'ricorrente__galleria--grafica': r.grafica }]}>
+                  {r.grafica && (
+                    <li>
+                      <Foto foto={r.grafica} larghezza={280} sizes="(width < 52rem) 33vw, 17rem" class="ricorrente__foto ricorrente__grafica" />
+                    </li>
+                  )}
+                  {r.galleria.map((f) => (
+                    <li>
+                      <Foto foto={f} larghezza={400} sizes={r.grafica ? '(width < 52rem) 50vw, 25rem' : '(width < 52rem) 33vw, 17rem'} class="ricorrente__foto" />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -176,12 +194,14 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
 
   .ricorrenti {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--s-4) var(--s-3);
+    gap: var(--s-4);
   }
 
   .ricorrente {
-    padding-block-start: var(--s-2);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--s-3) var(--s-4);
+    padding-block: var(--s-2);
     border-block-start: 2px solid var(--color-scuro);
     scroll-margin-block-start: 7rem;
   }
@@ -192,7 +212,57 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
     font-weight: 600;
   }
 
+  .ricorrente__galleria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+
+  .ricorrente__galleria :global(.ricorrente__foto) {
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--raggio);
+  }
+
+  /* La grafica e le foto: tre riquadri sopra; se le foto sono quattro, due più grandi sotto. */
+  .ricorrente__galleria--grafica {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ricorrente__galleria--grafica > li {
+    grid-column: span 2;
+  }
+
+  .ricorrente__galleria--grafica > li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  /* Il riquadro della grafica prende l'altezza delle foto accanto. */
+  .ricorrente__galleria--grafica > li {
+    display: grid;
+  }
+
+  .ricorrente :global(.ricorrente__grafica) {
+    block-size: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .ricorrente h3 a {
+    color: var(--color-testo);
+    text-decoration-color: var(--color-arancio);
+  }
+
   @media (width < 52rem) {
+    .ricorrente {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ricorrente__galleria {
+      gap: var(--s-1);
+    }
+
     .voce {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-3);

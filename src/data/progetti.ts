@@ -149,10 +149,10 @@ export const progetti: Progetto[] = [
     obiettivo:
       'Far scoprire e approfondire il mondo dei giochi da tavolo a giovani e adulti, insieme alle altre associazioni ludiche del territorio.',
     racconto: [
-      'Un ciclo di incontri a Palomar, Casa della Cultura, con From Beyond, Kraken GDR e LiberiLibri&LiberiScacchi: giochi da tavolo, di ruolo, scacchi e attività culturali per famiglie e ragazzi.',
+      'Un ciclo di incontri a Palomar, Casa della Cultura, con From Beyond, Kraken GDR e LiberiLibri LiberiScacchi: giochi da tavolo, di ruolo, scacchi e attività culturali per famiglie e ragazzi.',
     ],
     resta: null,
-    rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri&LiberiScacchi'] }],
+    rete: [{ ruolo: 'Con', nomi: ['From Beyond APS', 'Kraken GDR', 'LiberiLibri LiberiScacchi'] }],
     luoghi: [{ nome: 'Palomar, Casa della Cultura', comune: 'San Giovanni Valdarno' }],
     copertina: foto.gaminPalomar2,
     galleria: [foto.gaminPalomar1, foto.gaminPalomar3],
@@ -164,22 +164,30 @@ export interface Ricorrente {
   titolo: string;
   dove: string;
   testo: string;
+  /** Sito della manifestazione, collegato al nome. */
+  sito?: string;
+  galleria?: Foto[];
+  /** Logo o locandina della manifestazione, prima delle foto. */
+  grafica?: Foto;
 }
 
+// Dalla più recente alla meno recente, secondo l'ultima edizione già svolta.
 export const ricorrenti: Ricorrente[] = [
-  {
-    slug: 'game-night',
-    titolo: 'Game night itineranti',
-    dove: 'Montevarchi, Figline, San Giovanni Valdarno',
-    testo:
-      'Serate di gioco libero nei circoli, negli spazi giovanili e nelle sedi delle associazioni amiche. Ci si ritrova per provare i giochi nuovi e, a volte, per qualche piccolo torneo tra amici.',
-  },
   {
     slug: 'paleofest',
     titolo: 'Paleofest',
     dove: 'Montevarchi',
     testo:
       'Con il Comune di Montevarchi e il Museo Paleontologico: giochi da tavolo e di ruolo a tema preistorico e scientifico per tutte le età.',
+    galleria: [foto.paleofest1, foto.paleofest2, foto.paleofest3],
+  },
+  {
+    slug: 'giochi-sotto-le-stelle',
+    titolo: 'Giochi Sotto le Stelle',
+    dove: 'Minigolf San Cipriano, Cavriglia',
+    testo:
+      'D’estate si gioca all’aperto. Per qualche venerdì sera ci troviamo al Minigolf San Cipriano, dalle nove fino a dopo mezzanotte.',
+    galleria: [foto.giochiStelle1, foto.giochiStelle2, foto.giochiStelle3],
   },
   {
     slug: 'think-festival',
@@ -187,6 +195,26 @@ export const ricorrenti: Ricorrente[] = [
     dove: 'Figline e Incisa Valdarno',
     testo:
       'A un festival sulla cultura digitale portiamo giochi senza schermi: carte, dadi e tabelloni.',
+    galleria: [foto.thinkFestival1, foto.thinkFestival2],
+    grafica: foto.thinkFestivalLogo,
+  },
+  {
+    slug: 'festa-delle-fragole',
+    titolo: 'Festa delle Fragole',
+    dove: 'Matassino, 2025 e 2026',
+    testo:
+      'Durante la festa abbiamo apparecchiato i tavoli con i nostri giochi, per chi aveva voglia di fermarsi a fare una partita.',
+    galleria: [foto.festaFragole1, foto.festaFragole2, foto.festaFragole3],
+  },
+  {
+    slug: 'varchi-comics',
+    titolo: 'Varchi Comics',
+    sito: 'https://varchicomics.wordpress.com/',
+    dove: 'Montevarchi',
+    testo:
+      'Un fine settimana di primavera in cui portiamo i nostri giochi a Varchi Comics. Li prepariamo sui tavoli, li spieghiamo e giochiamo con chi passa a trovarci.',
+    galleria: [foto.varchiComics1, foto.varchiComics2, foto.varchiComics3, foto.varchiComics4],
+    grafica: foto.varchiComicsLogo,
   },
   {
     slug: 'firenzegioca',
@@ -194,6 +222,24 @@ export const ricorrenti: Ricorrente[] = [
     dove: 'Firenze',
     testo:
       'La fiera la organizza Progioco Firenze. I nostri volontari danno una mano alla ludoteca centrale: montano i tavoli e spiegano i giochi a centinaia di visitatori.',
+    galleria: [foto.firenzegioca1, foto.firenzegioca2, foto.firenzegioca3],
+  },
+  {
+    slug: 'libera-ludum',
+    titolo: 'Libera Ludum',
+    dove: 'Sesto Fiorentino, 2024 e 2025',
+    testo:
+      'Per due anni abbiamo portato i nostri giochi a Libera Ludum, in una sala con il soffitto affrescato. Ai tavoli c’erano sia adulti che bambini.',
+    galleria: [foto.liberaLudum1, foto.liberaLudum2, foto.liberaLudum3],
+  },
+  {
+    slug: 'fornaci-ludiche',
+    titolo: 'Fornaci Ludiche',
+    dove: 'Terranuova Bracciolini, 2024',
+    testo:
+      'Due sabati pomeriggio alla biblioteca Le Fornaci, organizzati dal Comune con la nostra collaborazione. Si giocava tra gli scaffali, a ingresso gratuito.',
+    galleria: [foto.fornaciLudiche1, foto.fornaciLudiche2],
+    grafica: foto.fornaciLudicheLocandina,
   },
 ];
 
