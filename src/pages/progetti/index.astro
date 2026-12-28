@@ -237,7 +237,13 @@ import { attivi, passati, ricorrenti } from '../../data/progetti';
     grid-column: span 3;
   }
 
+  /* Il riquadro della grafica prende l'altezza delle foto accanto. */
+  .ricorrente__galleria--grafica > li {
+    display: grid;
+  }
+
   .ricorrente :global(.ricorrente__grafica) {
+    block-size: 100%;
     aspect-ratio: 1;
     object-fit: contain;
     background: #fff;

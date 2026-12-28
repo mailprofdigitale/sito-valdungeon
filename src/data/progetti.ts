@@ -212,6 +212,8 @@ export const ricorrenti: Ricorrente[] = [
     dove: 'Figline e Incisa Valdarno',
     testo:
       'A un festival sulla cultura digitale portiamo giochi senza schermi: carte, dadi e tabelloni.',
+    galleria: [foto.thinkFestival1, foto.thinkFestival2],
+    grafica: foto.thinkFestivalLogo,
   },
   {
     slug: 'fornaci-ludiche',

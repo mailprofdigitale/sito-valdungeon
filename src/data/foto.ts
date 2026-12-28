@@ -43,6 +43,9 @@ import liberaLudum3 from '../assets/foto/libera-ludum-3.jpg';
 import festaFragole1 from '../assets/foto/festa-delle-fragole-1.jpg';
 import festaFragole2 from '../assets/foto/festa-delle-fragole-2.jpg';
 import festaFragole3 from '../assets/foto/festa-delle-fragole-3.jpg';
+import thinkFestivalLogo from '../assets/foto/think-festival-logo.jpg';
+import thinkFestival1 from '../assets/foto/think-festival-1.jpg';
+import thinkFestival2 from '../assets/foto/think-festival-2.jpg';
 
 export interface Foto {
   src: ImageMetadata;
@@ -209,5 +212,17 @@ export const foto = {
   festaFragole3: {
     src: festaFragole3,
     alt: 'Un gruppo gioca attorno a un tavolo con la tovaglia nera, altri giocatori sullo sfondo',
+  },
+  thinkFestivalLogo: {
+    src: thinkFestivalLogo,
+    alt: 'Il logo di Think, il festival della cultura digitale di Figline e Incisa Valdarno',
+  },
+  thinkFestival1: {
+    src: thinkFestival1,
+    alt: 'Quattro giocatori attorno a un gioco da tavolo in una biblioteca, tra gli scaffali pieni di libri',
+  },
+  thinkFestival2: {
+    src: thinkFestival2,
+    alt: 'Tre persone giocano a Flip 7 davanti agli scaffali di una biblioteca, sul tavolo il cartello di ValDungeon',
   },
 } satisfies Record<string, Foto>;
